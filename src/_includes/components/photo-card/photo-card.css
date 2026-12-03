@@ -5,7 +5,6 @@
   align-items: center;
   min-height: 360px;
   padding-bottom: 0;
-  overflow: hidden;
 }
 
 .photo-card__arch {
@@ -24,4 +23,71 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+/* Download CV: a tilted sticker that sticks out over the card's left edge. */
+.photo-card__cv {
+  position: absolute;
+  left: -14px;
+  bottom: 26px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 22px 10px 12px;
+  border: var(--border) solid var(--color-ink);
+  border-radius: 20px;
+  background-color: var(--color-teal);
+  box-shadow: 5px 5px 0 var(--color-ink);
+  color: var(--color-ink);
+  text-decoration: none;
+  transform: rotate(5deg);
+  transition:
+    transform 0.24s var(--ease-out),
+    box-shadow 0.24s var(--ease-out);
+}
+
+.photo-card__cv:hover {
+  transform: rotate(3deg) translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+/* Pressed: the sticker drops onto its shadow. */
+.photo-card__cv:active {
+  transform: rotate(3deg) translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  transition-duration: 0.1s;
+}
+
+.photo-card__cv:focus-visible {
+  outline-offset: 4px;
+}
+
+.photo-card__cv-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  color: var(--color-teal);
+}
+
+.photo-card__cv-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+}
+
+.photo-card__cv-label {
+  font: 800 var(--text-sticker)/1 var(--font-sans);
+  text-transform: uppercase;
+}
+
+.photo-card__cv-note {
+  font: 600 var(--text-sticker-note)/1 var(--font-sans);
 }

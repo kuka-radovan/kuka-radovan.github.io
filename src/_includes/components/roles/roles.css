@@ -1,47 +1,91 @@
-/* Headline: role labels separated by dots. */
+/* Roles: a tilted ink band with the role labels scrolling sideways. */
 .roles {
-  --roles-gap: 28px;
+  --band-overhang: 12px;
 
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px var(--roles-gap);
-  padding: 0 8px;
-  /* Clips the separator dot in front of the first label on each line. */
-  overflow: hidden;
-}
-
-.roles__item {
   position: relative;
+  z-index: 3;
+  /* Runs from one inner edge of the frame to the other. */
+  margin: 6px calc(-1 * var(--frame-pad)) 14px;
+  /* Cuts the band straight along the frame, while its tilt stays free to show. */
+  overflow-x: clip;
 }
 
-.roles__item::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: calc(var(--roles-gap) / -2 - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+/* Wider than the clip, so the slanted ends of the tilted band never show. */
+.roles__band {
+  margin-inline: calc(-1 * var(--band-overhang));
+  padding: 14px 0;
+  overflow: hidden;
   background-color: var(--color-ink);
-  transform: translateY(-50%);
+  transform: rotate(-1.6deg);
+}
+
+.roles__track {
+  display: flex;
+  width: max-content;
+}
+
+.roles__list,
+.roles__item {
+  display: flex;
+  align-items: center;
 }
 
 .roles__label {
-  display: block;
-  padding: 2px 8px;
-  background-color: var(--role-bg, transparent);
-  font: 800 var(--text-title)/1.3 var(--font-sans);
-  font-stretch: 108%;
+  padding: 0 22px;
+  color: var(--color-paper);
+  font: 700 var(--text-title)/1 var(--font-sans);
+  font-stretch: 112%;
   letter-spacing: -0.005em;
   text-transform: uppercase;
-  /* Halo in the page color, so the dot grid behind does not cut into the letters. */
-  --halo: var(--color-bg);
-  text-shadow:
-    1px 0 var(--halo), -1px 0 var(--halo), 0 1px var(--halo), 0 -1px var(--halo),
-    1px 1px var(--halo), -1px 1px var(--halo), 1px -1px var(--halo), -1px -1px var(--halo);
+  white-space: nowrap;
 }
 
-/* Highlighted labels have a solid background, so they need no halo. */
-.roles__label--yellow { --role-bg: var(--color-yellow); text-shadow: none; }
-.roles__label--orange { --role-bg: var(--color-orange); text-shadow: none; }
+.roles__star {
+  flex: 0 0 auto;
+  fill: var(--color-yellow);
+}
+
+/* Moving by half the track shows the second copy exactly where the first began. */
+@media (prefers-reduced-motion: no-preference) {
+  .roles__track {
+    animation: roles-scroll 38s linear infinite;
+  }
+
+  /* One copy must cover the whole band, or a blank strip shows before the loop restarts. */
+  .roles__list {
+    justify-content: space-around;
+    min-width: calc(min(100cqw, var(--frame-max)) + 2 * var(--band-overhang));
+  }
+
+  .roles:hover .roles__track {
+    animation-play-state: paused;
+  }
+}
+
+/* No scrolling: show every role at once, wrapped. */
+@media (prefers-reduced-motion: reduce) {
+  .roles__track {
+    width: auto;
+  }
+
+  .roles__list {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 0;
+    padding-inline: var(--band-overhang);
+  }
+
+  .roles__list[aria-hidden] {
+    display: none;
+  }
+
+  .roles__label {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@keyframes roles-scroll {
+  to { transform: translateX(-50%); }
+}

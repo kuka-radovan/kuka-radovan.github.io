@@ -19,17 +19,23 @@
    * Type scale. Width-based (cqw); on wide screens also capped by the window
    * height (--fit) so the hero fits. Use these instead of one-off sizes.
    */
-  --text-display: clamp(26px, 3cqw, 40px); /* section titles (below the hero, so width-only) */
-  --text-heading: clamp(22px, min(2.3cqw, calc(3 * var(--fit))), 34px); /* card titles */
-  --text-stat: clamp(36px, min(3.8cqw, calc(5 * var(--fit))), 56px); /* stat numbers */
-  --text-title: clamp(16px, min(1.6cqw, calc(2 * var(--fit))), 22px); /* roles */
-  --text-body: clamp(15px, min(1.15cqw, calc(1.7 * var(--fit))), 17px); /* running text, stat labels */
+  --text-display: clamp(28px, 4cqw, 48px); /* section titles (below the hero, so width-only) */
+  --text-heading: clamp(24px, min(2.6cqw, calc(3.2 * var(--fit))), 36px); /* card titles */
+  --text-card-title: clamp(20px, 1.8cqw, 24px); /* service cards (below the hero, so width-only) */
+  --text-stat: clamp(32px, min(3.2cqw, calc(4.2 * var(--fit))), 48px); /* stat numbers */
+  --text-title: clamp(17px, min(1.8cqw, calc(2.4 * var(--fit))), 26px); /* roles band */
+  --text-stat-label: clamp(16px, min(1.35cqw, calc(2 * var(--fit))), 19px);
+  --text-body: clamp(15px, min(1.15cqw, calc(1.7 * var(--fit))), 17px); /* running text */
   --text-ui: 14px; /* nav, buttons */
+  --text-ui-large: 16px; /* nav links, mobile menu, skill chips */
+  --text-sticker: 17px; /* CV sticker */
+  --text-sticker-note: 13px;
 
   /* Borders and radii */
   --border: 3px;
-  --border-frame: 3px;
-  --radius-card: 22px;
+  --border-frame: 4px;
+  --radius-card: 30px;
+  --radius-panel: 26px;
   --radius-pill: 999px;
 
   /* Layout (cqw resolves against .page, the page container) */
@@ -43,6 +49,7 @@
   --card-pad: clamp(14px, min(1.8cqw, calc(2.2 * var(--fit))), 24px);
   --site-header-height: 56px;
   --tap-target: 44px;
+  --chip-height: 40px;
 
   /*
    * Height-based fitting. On wide screens 1 fit-unit ≈ 1svh, so type and spacing

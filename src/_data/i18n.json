@@ -1,6 +1,6 @@
 {
   "sk": {
-    "description": "",
+    "description": "Radovan Kuka, senior TypeScript developer a softvérový architekt s 15+ rokmi praxe. Webové a mobilné aplikácie na mieru, UI/UX dizajn a IT poradenstvo.",
     "nav": {
       "label": "Hlavné menu",
       "menu": "Menu",
@@ -37,8 +37,8 @@
     "photoAlt": "Radovan Kuka",
     "stats": {
       "label": "V číslach",
-      "experience": "rokov skúseností",
-      "projects": "projektov"
+      "experience": "Rokov skúseností",
+      "projects": "Úspešných projektov"
     },
     "about": {
       "title": "O mne",
@@ -49,9 +49,9 @@
       ]
     },
     "skills": {
-      "title": "Zručnosti",
-      "filterLabel": "Filter zručností",
-      "listLabel": "Zoznam zručností",
+      "title": "Technológie",
+      "filterLabel": "Filter technológií",
+      "listLabel": "Zoznam technológií",
       "all": "Všetko",
       "categories": {
         "fe": "Frontend",
@@ -60,10 +60,17 @@
         "op": "DevOps a nástroje",
         "ld": "Vedenie a proces"
       }
+    },
+    "services": {
+      "title": "Služby"
+    },
+    "cv": {
+      "label": "Stiahni CV",
+      "note": "PDF · SK / EN"
     }
   },
   "en": {
-    "description": "",
+    "description": "Radovan Kuka, senior TypeScript developer and software architect with 15+ years of experience. Custom web and mobile apps, UI/UX design and IT consulting.",
     "nav": {
       "label": "Main menu",
       "menu": "Menu",
@@ -100,8 +107,8 @@
     "photoAlt": "Radovan Kuka",
     "stats": {
       "label": "In numbers",
-      "experience": "years of experience",
-      "projects": "projects"
+      "experience": "Years of experience",
+      "projects": "Successful projects"
     },
     "about": {
       "title": "About me",
@@ -112,9 +119,9 @@
       ]
     },
     "skills": {
-      "title": "Skills",
-      "filterLabel": "Filter skills",
-      "listLabel": "List of skills",
+      "title": "Technologies",
+      "filterLabel": "Filter technologies",
+      "listLabel": "List of technologies",
       "all": "All",
       "categories": {
         "fe": "Frontend",
@@ -123,6 +130,13 @@
         "op": "DevOps & tooling",
         "ld": "Leadership & process"
       }
+    },
+    "services": {
+      "title": "Services"
+    },
+    "cv": {
+      "label": "Download CV",
+      "note": "PDF · SK / EN"
     }
   }
 }

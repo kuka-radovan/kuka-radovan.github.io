@@ -1,0 +1,16 @@
+---
+permalink: /humans.txt
+# Tells browsers the file is UTF-8 even when the server sends no charset.
+byteOrderMark: "\uFEFF"
+---
+{{ byteOrderMark }}/* TEAM */
+Name: {{ site.name }}
+From: Bratislava, Slovakia
+{%- for link in site.social %}
+{{ link.label }}: {{ link.url }}
+{%- endfor %}
+
+/* SITE */
+Languages: {% for code, language in site.languages %}{{ language.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+Built with: Eleventy, Nunjucks
+Font: Archivo
