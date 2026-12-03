@@ -1,0 +1,27 @@
+{%- set t = i18n[lang].skills -%}
+{% css %}{% include "components/section/section.css" %}{% endcss %}
+{% css %}{% include "components/skills/skills.css" %}{% endcss %}
+{% js %}{% include "components/skills/skills.js" %}{% endjs %}
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <h2 class="section__title" id="skills-title">{{ t.title }}</h2>
+
+  {#- The filter needs JavaScript, so it stays hidden until the script shows it. #}
+  <div class="skills__filter" role="group" aria-label="{{ t.filterLabel }}" hidden>
+    <button type="button" class="skills__filter-button" data-filter="all" aria-pressed="true">
+      {{- t.all }}<span class="skills__count">{{ skills.items | length }}</span>
+    </button>
+    {%- for category in skills.categories %}
+    <button type="button" class="skills__filter-button" data-filter="{{ category.key }}" aria-pressed="false">
+      <span class="skills__dot skills__dot--{{ category.color }}" aria-hidden="true"></span>
+      {{- t.categories[category.key] }}<span class="skills__count">{{ skills.items | where("category", category.key) | length }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+
+  <ul class="skills__list" aria-label="{{ t.listLabel }}">
+    {%- for item in skills.items %}
+    {%- set color = (skills.categories | where("key", item.category) | first).color %}
+    <li class="skills__chip skills__chip--{{ color }}" data-category="{{ item.category }}">{{ item.label[lang] if item.label[lang] else item.label }}</li>
+    {%- endfor %}
+  </ul>
+</section>

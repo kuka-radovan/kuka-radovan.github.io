@@ -1,0 +1,89 @@
+/* Skills: category filter and a cloud of colored chips. */
+.skills__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 8px;
+  margin-bottom: 14px;
+}
+
+.skills__filter[hidden] {
+  display: none;
+}
+
+.skills__filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: 800 14px/1 var(--font-sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.25s var(--ease-out);
+}
+
+.skills__filter-button:hover {
+  transform: translateY(-2px);
+}
+
+.skills__filter-button[aria-pressed="true"] {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.skills__count {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.skills__dot {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background-color: var(--dot-bg);
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 3px;
+}
+
+.skills__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 5px;
+  padding: 0 18px;
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--dot-bg);
+  font: 800 var(--text-body)/1 var(--font-sans);
+  font-stretch: 110%;
+  white-space: nowrap;
+}
+
+.skills__chip[hidden] {
+  display: none;
+}
+
+/* Category colors, shared by the filter dots and the chips. */
+.skills__dot--yellow, .skills__chip--yellow { --dot-bg: var(--color-yellow); }
+.skills__dot--teal, .skills__chip--teal { --dot-bg: var(--color-teal); }
+.skills__dot--pink, .skills__chip--pink { --dot-bg: var(--color-pink); }
+.skills__dot--blue, .skills__chip--blue { --dot-bg: var(--color-blue); }
+.skills__dot--orange, .skills__chip--orange { --dot-bg: var(--color-orange); }

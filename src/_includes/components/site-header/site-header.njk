@@ -1,0 +1,44 @@
+{%- set t = i18n[lang] -%}
+{% css %}{% include "components/button/button.css" %}{% endcss %}
+{% css %}{% include "components/site-header/site-header.css" %}{% endcss %}
+{% js %}{% include "components/site-header/site-header.js" %}{% endjs %}
+<header class="site-header">
+  <nav class="site-nav" aria-label="{{ t.nav.label }}">
+    <div class="site-nav__bar">
+      <ul class="site-nav__links">
+        {%- for item in t.nav.items %}
+        <li><a class="site-nav__link" href="{{ item.href }}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+
+      <ul class="lang-switch" aria-label="{{ t.nav.language }}">
+        {%- for code, language in site.languages %}
+        <li>
+          <a class="lang-switch__link" href="{{ language.url }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>
+            {{- code | upper }}<span class="visually-hidden"> {{ language.name }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+
+      <a class="button button--accent site-nav__contact" href="{{ t.nav.contact.href }}">
+        {{- t.nav.contact.label }} <span class="button__icon" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    {#- Small screens: the section links move into a disclosure menu #}
+    <details class="site-menu">
+      <summary class="site-menu__toggle">
+        <span class="visually-hidden">{{ t.nav.menu }}</span>
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+          <path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </summary>
+      <ul class="site-menu__panel">
+        {%- for item in t.nav.items %}
+        <li><a class="site-menu__link" href="{{ item.href }}">{{ item.label }}<span aria-hidden="true">→</span></a></li>
+        {%- endfor %}
+      </ul>
+    </details>
+  </nav>
+</header>

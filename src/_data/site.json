@@ -1,13 +1,29 @@
 {
   "name": "Radovan Kuka",
-  "givenName": "Radovan",
-  "familyName": "Kuka",
+  "firstName": "Radovan",
+  "lastName": "Kuka",
   "url": "https://radovankuka.com",
-  "author": "Radovan Kuka",
   "defaultLang": "sk",
   "languages": {
-    "sk": { "locale": "sk_SK", "url": "/" },
-    "en": { "locale": "en_US", "url": "/en/" }
+    "sk": { "locale": "sk_SK", "url": "/", "name": "Slovenčina" },
+    "en": { "locale": "en_US", "url": "/en/", "name": "English" }
   },
-  "themeColor": "#f6e3cc"
+  "themeColor": "#f6e3cc",
+  "roles": [
+    { "label": "Senior TypeScript Developer" },
+    { "label": "SW Architect" },
+    { "label": "Team Leader" },
+    { "label": "IT Problem Solver" },
+    { "label": "Product Owner" }
+  ],
+  "stats": {
+    "experience": "15+",
+    "projects": "00"
+  },
+  "photo": null,
+  "openToWork": true,
+  "social": [
+    { "label": "GitHub", "url": "https://github.com/kuka-radovan" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/radovan-kuka/" }
+  ]
 }

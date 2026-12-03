@@ -1,0 +1,13 @@
+{% css %}{% include "components/open-to-work/open-to-work.css" %}{% endcss %}
+{%- set t = i18n[lang].openToWork %}
+<p class="open-to-work">
+  <svg class="open-to-work__svg" viewBox="0 0 264 150" role="img" aria-label="{{ t.label }}">
+    <rect x="6" y="6" width="252" height="138" rx="24" class="open-to-work__plate"/>
+    <rect x="17" y="17" width="230" height="116" rx="15" class="open-to-work__inner"/>
+    <text x="132" y="45" class="open-to-work__stars" aria-hidden="true">★ ★ ★</text>
+    <line x1="34" y1="54" x2="230" y2="54" class="open-to-work__rule"/>
+    <text x="132" y="90" class="open-to-work__title" textLength="196" lengthAdjust="spacingAndGlyphs">{{ t.title | upper }}</text>
+    <line x1="34" y1="100" x2="230" y2="100" class="open-to-work__rule"/>
+    <text x="132" y="121" class="open-to-work__subtitle" textLength="196" lengthAdjust="spacingAndGlyphs">{{ t.subtitle | upper }}</text>
+  </svg>
+</p>

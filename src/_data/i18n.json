@@ -1,8 +1,128 @@
 {
   "sk": {
-    "description": ""
+    "description": "",
+    "nav": {
+      "label": "Hlavné menu",
+      "menu": "Menu",
+      "language": "Jazyk",
+      "items": [
+        {
+          "label": "O mne",
+          "href": "#about"
+        },
+        {
+          "label": "Služby",
+          "href": "#services"
+        },
+        {
+          "label": "Skúsenosti",
+          "href": "#experience"
+        },
+        {
+          "label": "Projekty",
+          "href": "#projects"
+        }
+      ],
+      "contact": {
+        "label": "Kontakt",
+        "href": "#contact"
+      }
+    },
+    "roles": "Roly",
+    "openToWork": {
+      "label": "Open to work: otvorený novým projektom",
+      "title": "Open to work",
+      "subtitle": "Otvorený novým projektom"
+    },
+    "photoAlt": "Radovan Kuka",
+    "stats": {
+      "label": "V číslach",
+      "experience": "rokov skúseností",
+      "projects": "projektov"
+    },
+    "about": {
+      "title": "O mne",
+      "paragraphs": [
+        "Pomáham firmám premeniť zložité požiadavky na rýchle, spoľahlivé a príjemné webové aplikácie.",
+        "Mám za sebou 15+ rokov vo fintechu, telekomunikáciách, poisťovníctve a enterprise prostredí, od platobného systému medzi bankami v reálnom čase po micro-frontend architektúry veľkých systémov.",
+        "Viem byť vývojár, architekt aj líder tímu, podľa toho, čo projekt práve potrebuje."
+      ]
+    },
+    "skills": {
+      "title": "Zručnosti",
+      "filterLabel": "Filter zručností",
+      "listLabel": "Zoznam zručností",
+      "all": "Všetko",
+      "categories": {
+        "fe": "Frontend",
+        "be": "Backend a dáta",
+        "ds": "Dizajn",
+        "op": "DevOps a nástroje",
+        "ld": "Vedenie a proces"
+      }
+    }
   },
   "en": {
-    "description": ""
+    "description": "",
+    "nav": {
+      "label": "Main menu",
+      "menu": "Menu",
+      "language": "Language",
+      "items": [
+        {
+          "label": "About",
+          "href": "#about"
+        },
+        {
+          "label": "Services",
+          "href": "#services"
+        },
+        {
+          "label": "Experience",
+          "href": "#experience"
+        },
+        {
+          "label": "Projects",
+          "href": "#projects"
+        }
+      ],
+      "contact": {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    },
+    "roles": "Roles",
+    "openToWork": {
+      "label": "Open to work: available for new projects",
+      "title": "Open to work",
+      "subtitle": "Open to new projects"
+    },
+    "photoAlt": "Radovan Kuka",
+    "stats": {
+      "label": "In numbers",
+      "experience": "years of experience",
+      "projects": "projects"
+    },
+    "about": {
+      "title": "About me",
+      "paragraphs": [
+        "I help companies turn complex requirements into fast, reliable web applications that are a pleasure to use.",
+        "I bring 15+ years in fintech, telco, insurance and enterprise, from a real-time bank-to-bank payment system to micro-frontend architectures for large-scale systems.",
+        "I can be the developer, the architect or the team lead, whatever the project needs right now."
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "filterLabel": "Filter skills",
+      "listLabel": "List of skills",
+      "all": "All",
+      "categories": {
+        "fe": "Frontend",
+        "be": "Backend & data",
+        "ds": "Design",
+        "op": "DevOps & tooling",
+        "ld": "Leadership & process"
+      }
+    }
   }
 }

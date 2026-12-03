@@ -1,0 +1,13 @@
+{%- set t = i18n[lang].stats -%}
+{% css %}{% include "components/card/card.css" %}{% endcss %}
+{% css %}{% include "components/stats/stats.css" %}{% endcss %}
+<dl class="stats" aria-label="{{ t.label }}">
+  <div class="card card--orange stat">
+    <dt class="stat__label">{{ t.experience }}</dt>
+    <dd class="stat__value">{{ site.stats.experience }}</dd>
+  </div>
+  <div class="card card--blue stat">
+    <dt class="stat__label">{{ t.projects }}</dt>
+    <dd class="stat__value">{{ site.stats.projects }}</dd>
+  </div>
+</dl>

@@ -1,0 +1,9 @@
+{% css %}{% include "components/card/card.css" %}{% endcss %}
+{% css %}{% include "components/photo-card/photo-card.css" %}{% endcss %}
+<div class="card card--pink photo-card">
+  <div class="photo-card__arch">
+    {%- if site.photo %}
+    <img class="photo-card__img" src="{{ site.photo }}" alt="{{ i18n[lang].photoAlt }}" fetchpriority="high">
+    {%- endif %}
+  </div>
+</div>

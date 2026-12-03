@@ -1,7 +1,22 @@
 {% css %}{% include "components/hero/hero.css" %}{% endcss %}
 <section class="hero" aria-labelledby="hero-title">
-  <h1 class="hero__title" id="hero-title">
-    <span class="hero__given-name">{{ site.givenName }}</span>
-    <span class="hero__family-name">{{ site.familyName }}</span>
-  </h1>
+  <div class="hero__intro">
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__first-name">{{ site.firstName }}</span>
+      <span class="hero__last-name">{{ site.lastName }}</span>
+    </h1>
+    {%- if site.openToWork %}
+    {% include "components/open-to-work/open-to-work.njk" %}
+    {%- endif %}
+  </div>
+
+  {% include "components/roles/roles.njk" %}
+
+  <div class="hero__panel">
+    {% include "components/photo-card/photo-card.njk" %}
+    <div class="hero__side">
+      {% include "components/stats/stats.njk" %}
+      {% include "components/about-card/about-card.njk" %}
+    </div>
+  </div>
 </section>

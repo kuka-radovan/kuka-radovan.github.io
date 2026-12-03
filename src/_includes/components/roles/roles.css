@@ -1,0 +1,47 @@
+/* Headline: role labels separated by dots. */
+.roles {
+  --roles-gap: 42px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--roles-gap);
+  padding: 0 8px;
+  /* Clips the separator dot in front of the first label on each line. */
+  overflow: hidden;
+}
+
+.roles__item {
+  position: relative;
+}
+
+.roles__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--roles-gap) / -2 - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  transform: translateY(-50%);
+}
+
+.roles__label {
+  display: block;
+  padding: 2px 8px;
+  background-color: var(--role-bg, transparent);
+  font: 900 var(--text-title)/1.3 var(--font-sans);
+  font-stretch: 118%;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  /* Halo in the page color, so the dot grid behind does not cut into the letters. */
+  --halo: var(--color-bg);
+  text-shadow:
+    1px 0 var(--halo), -1px 0 var(--halo), 0 1px var(--halo), 0 -1px var(--halo),
+    1px 1px var(--halo), -1px 1px var(--halo), 1px -1px var(--halo), -1px -1px var(--halo);
+}
+
+/* Highlighted labels have a solid background, so they need no halo. */
+.roles__label--yellow { --role-bg: var(--color-yellow); text-shadow: none; }
+.roles__label--orange { --role-bg: var(--color-orange); text-shadow: none; }

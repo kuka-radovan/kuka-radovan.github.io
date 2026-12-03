@@ -1,0 +1,25 @@
+/* Stat tiles: big number on top, label below (label comes first in the markup). */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.stat {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stat__value {
+  font: 900 var(--text-heading)/0.9 var(--font-sans);
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.stat__label {
+  font: 700 var(--text-body)/1.25 var(--font-sans);
+}

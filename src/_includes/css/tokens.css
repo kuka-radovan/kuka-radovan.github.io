@@ -1,10 +1,68 @@
-/* Design tokens: the single source of colors, type and borders. */
+/* Design tokens: the single source of colors, type, borders and layout sizes. */
 :root {
+  /* Colors */
   --color-bg: #f6e3cc;
+  --color-paper: #fff4e2;
   --color-ink: #141414;
   --color-dot: rgb(20 20 20 / 0.16);
+  --color-yellow: #ffc72c;
+  --color-orange: #ff7a1f;
+  --color-pink: #ff8db4;
+  --color-blue: #8da2ec;
+  --color-cyan: #4fb6d9;
+  --color-teal: #5dbfa9;
 
+  /* Type */
   --font-sans: "Archivo Variable", system-ui, sans-serif;
 
+  /*
+   * Type scale. Width-based (cqw); on wide screens also capped by the window
+   * height (--fit) so the hero fits. Use these instead of one-off sizes.
+   */
+  --text-display: clamp(30px, 4.2cqw, 56px); /* section titles (below the hero, so width-only) */
+  --text-heading: clamp(28px, min(2.8cqw, calc(3.6 * var(--fit))), 44px); /* card titles, stat numbers */
+  --text-title: clamp(18px, min(2.1cqw, calc(2.4 * var(--fit))), 30px); /* roles */
+  --text-body: clamp(15px, min(1.3cqw, calc(1.95 * var(--fit))), 20px); /* running text, stat labels */
+  --text-ui: 15px; /* nav, buttons */
+
+  /* Borders and radii */
+  --border: 3px;
   --border-frame: 4px;
+  --radius-card: 30px;
+  --radius-pill: 999px;
+
+  /* Layout (cqw resolves against .page, the page container) */
+  --page-pad: clamp(10px, 2vw, 28px);
+  --page-pad-top: clamp(6px, 0.8vw, 10px);
+  --frame-pad: clamp(12px, 1.8cqw, 22px);
+  --frame-gap: clamp(14px, 1.6cqw, 20px);
+  --frame-max: 1280px;
+  --hero-max-ratio: 0.72; /* tallest hero height as a share of the frame width */
+  --gap: 20px;
+  --card-pad: clamp(14px, min(1.8cqw, calc(2.2 * var(--fit))), 24px);
+  --site-header-height: 66px;
+  --tap-target: 48px;
+
+  /*
+   * Height-based fitting. On wide screens 1 fit-unit ≈ 1svh, so type and spacing
+   * shrink with the window height and the hero fits the first screen. Below
+   * 1000px it is huge, so the min() in each clamp falls back to width-only sizing.
+   */
+  --fit: 100px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --fit: 0.97svh;
+  }
+}
+
+/* Low windows: scale a little tighter so the bottom of the hero stays in view. */
+@media (min-width: 1000px) and (max-height: 860px) {
+  :root {
+    --fit: 0.89svh;
+  }
 }

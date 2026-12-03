@@ -1,0 +1,6 @@
+{% css %}{% include "components/roles/roles.css" %}{% endcss %}
+<ul class="roles" aria-label="{{ i18n[lang].roles }}">
+  {%- for role in site.roles %}
+  <li class="roles__item"><span class="roles__label{% if role.highlight %} roles__label--{{ role.highlight }}{% endif %}">{{ role.label }}</span></li>
+  {%- endfor %}
+</ul>
