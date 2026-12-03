@@ -1,14 +1,38 @@
 /* "Open to work" stamp. Shown only when site.openToWork is true. */
 .open-to-work {
   /* Follows the name size (set on .hero), so the two stay in proportion. */
-  --stamp-width: clamp(120px, calc(var(--name-size, 80px) * 2.3), 240px);
+  --stamp-width: clamp(140px, calc(var(--name-size, 80px) * 2.3), 180px);
+  --stamp-tilt: 6deg;
+  /* Height from the SVG's viewBox (264 × 150). */
+  --stamp-height: calc(var(--stamp-width) * 150 / 264);
 
   position: relative;
   z-index: 1;
   width: var(--stamp-width);
   /* Room for the rotated corners, so the stamp stays clear of the first name. */
   margin-top: calc(var(--stamp-width) * 0.06);
-  transform: rotate(6deg);
+  transform: rotate(var(--stamp-tilt));
+}
+
+/*
+ * Phones: the stamp floats beside the last name and must clear the end of the
+ * first name. Both the free room right of "Radovan" and the name itself grow
+ * with the page width (the name is 10cqw), so the width tracks the room:
+ * about 44% of the page minus the frame and name padding. Turned a little
+ * more, so its upper left corner leans away from the name.
+ */
+@media (max-width: 479.98px) {
+  .open-to-work {
+    --stamp-width: clamp(88px, 44cqw - 33px, 140px);
+    --stamp-tilt: 10deg;
+  }
+}
+
+/* Desktop: a bigger stamp. */
+@media (min-width: 1000px) {
+  .open-to-work {
+    --stamp-width: clamp(140px, calc(var(--name-size, 80px) * 2.6), 220px);
+  }
 }
 
 .open-to-work__svg {
@@ -19,7 +43,7 @@
 }
 
 .open-to-work__plate {
-  fill: var(--color-cyan);
+  fill: var(--color-paper);
   stroke: var(--color-ink);
   stroke-width: 5;
 }
@@ -44,6 +68,7 @@
 }
 
 .open-to-work__stars {
+  fill: var(--color-orange);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 4px;

@@ -1,4 +1,8 @@
-/* Stat tiles: big number on top, label below (label comes first in the markup). */
+/*
+ * Stat tiles: big number on the left, label on the right (label comes first in
+ * the markup). When the card is too narrow for both, the label wraps under the
+ * number: wrap-reverse stacks the lines bottom-up, so the number stays on top.
+ */
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -8,18 +12,31 @@
 .stat {
   flex: 1 1 150px;
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: space-between;
-  gap: 6px;
+  flex-direction: row-reverse;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  align-content: center;
+  gap: 6px 16px;
+  padding-block: calc(1.4 * var(--card-pad));
 }
 
 .stat__value {
-  font: 900 var(--text-heading)/0.9 var(--font-sans);
+  font: 900 var(--text-stat)/0.9 var(--font-sans);
   font-stretch: 125%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
 .stat__label {
-  font: 700 var(--text-body)/1.25 var(--font-sans);
+  /* Room for about one long word ("skúseností") beside the number, or wrap. */
+  flex: 1 1 6.5em;
+  font: 600 var(--text-body)/1.25 var(--font-sans);
+}
+
+/* Small screens: the number shrinks a little. */
+@media (max-width: 599.98px) {
+  .stat__value {
+    font-size: calc(0.8 * var(--text-stat));
+  }
 }
