@@ -11,6 +11,10 @@
         {%- endfor %}
       </ul>
 
+      <a class="button button--accent site-nav__contact" href="{{ t.nav.contact.href }}">
+        {{- t.nav.contact.label }} <span class="button__icon" aria-hidden="true">↗</span>
+      </a>
+
       <ul class="lang-switch" aria-label="{{ t.nav.language }}">
         {%- for code, language in site.languages %}
         <li>
@@ -20,10 +24,6 @@
         </li>
         {%- endfor %}
       </ul>
-
-      <a class="button button--accent site-nav__contact" href="{{ t.nav.contact.href }}">
-        {{- t.nav.contact.label }} <span class="button__icon" aria-hidden="true">↗</span>
-      </a>
     </div>
 
     {#- Small screens: the section links move into a disclosure menu #}

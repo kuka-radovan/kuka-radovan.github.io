@@ -5,8 +5,8 @@
 }
 
 .about-card__title {
-  font: 900 var(--text-heading)/0.9 var(--font-sans);
-  font-stretch: 125%;
+  font: 800 var(--text-heading)/0.9 var(--font-sans);
+  font-stretch: 112%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   /* A bit more room under the title than between the paragraphs. */
@@ -18,11 +18,11 @@
   display: flex;
   flex-direction: column;
   gap: clamp(8px, calc(1.2 * var(--fit)), 14px);
-  font: 500 var(--text-body)/1.38 var(--font-sans);
+  font: 450 var(--text-body)/1.45 var(--font-sans);
 }
 
 .about-card__body > :first-child {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .about-card__links {

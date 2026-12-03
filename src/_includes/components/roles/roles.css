@@ -1,6 +1,6 @@
 /* Headline: role labels separated by dots. */
 .roles {
-  --roles-gap: 42px;
+  --roles-gap: 28px;
 
   display: flex;
   flex-wrap: wrap;
@@ -19,9 +19,9 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: calc(var(--roles-gap) / -2 - 5px);
-  width: 10px;
-  height: 10px;
+  left: calc(var(--roles-gap) / -2 - 4px);
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: var(--color-ink);
   transform: translateY(-50%);
@@ -31,8 +31,8 @@
   display: block;
   padding: 2px 8px;
   background-color: var(--role-bg, transparent);
-  font: 900 var(--text-title)/1.3 var(--font-sans);
-  font-stretch: 118%;
+  font: 800 var(--text-title)/1.3 var(--font-sans);
+  font-stretch: 108%;
   letter-spacing: -0.005em;
   text-transform: uppercase;
   /* Halo in the page color, so the dot grid behind does not cut into the letters. */
