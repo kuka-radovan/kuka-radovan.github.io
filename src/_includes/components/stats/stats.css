@@ -17,12 +17,12 @@
   justify-content: flex-end;
   align-items: center;
   align-content: center;
-  gap: 6px 16px;
+  gap: 6px 12px;
   padding-block: calc(1.4 * var(--card-pad));
 }
 
 .stat__value {
-  font: 900 var(--text-stat)/0.9 var(--font-sans);
+  font: 800 var(--text-stat)/0.9 var(--font-sans);
   font-stretch: 125%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
@@ -30,8 +30,8 @@
 
 .stat__label {
   /* Room for about one long word ("skúseností") beside the number, or wrap. */
-  flex: 1 1 6.5em;
-  font: 600 var(--text-body)/1.25 var(--font-sans);
+  flex: 1 1 6em;
+  font: 700 var(--text-stat-label)/1.2 var(--font-sans);
 }
 
 /* Small screens: the number shrinks a little. */

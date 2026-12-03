@@ -12,3 +12,4 @@
 .card--orange { --card-bg: var(--color-orange); }
 .card--pink { --card-bg: var(--color-pink); }
 .card--blue { --card-bg: var(--color-blue); }
+.card--teal { --card-bg: var(--color-teal); }

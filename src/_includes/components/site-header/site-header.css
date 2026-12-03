@@ -27,34 +27,32 @@
 }
 
 .site-nav__link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
   color: var(--color-ink);
-  font: 700 var(--text-ui)/1.3 var(--font-sans);
+  font: 700 var(--text-ui-large)/1.3 var(--font-sans);
   text-transform: uppercase;
   text-decoration: none;
+  outline: none;
 }
 
-/* Animated underline: grows from the left on hover, shrinks to the right on leave. */
-.site-nav__link::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 8px;
-  left: 0;
-  height: var(--border);
-  border-radius: var(--border);
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s var(--ease-out);
+/* Highlighter: a yellow marker stroke grows under the label on hover and focus. */
+.site-nav__marker {
+  margin: 0 -3px;
+  padding: 0 3px;
+  background: linear-gradient(var(--color-yellow), var(--color-yellow)) no-repeat 0 92% / 0 50%;
+  transition: background-size 0.3s var(--ease-out);
 }
 
-.site-nav__link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+:is(.site-nav__link, .site-menu__link):is(:hover, :focus-visible) .site-nav__marker {
+  background-size: 100% 50%;
+}
+
+:is(.site-nav__link, .site-menu__link):focus-visible {
+  outline: var(--border) solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .site-nav__contact {
@@ -104,11 +102,13 @@
 }
 
 .site-menu__toggle {
+  --toggle-size: var(--site-header-height); /* as tall as the bar */
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: var(--toggle-size);
+  height: var(--toggle-size);
   border: var(--border) solid var(--color-ink);
   border-radius: 50%;
   background-color: var(--color-ink);
@@ -126,15 +126,14 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   width: min(340px, 100%);
   padding: 8px 10px 12px;
   border: var(--border) solid var(--color-ink);
-  border-radius: 22px;
+  border-radius: var(--radius-panel);
   background-color: var(--color-paper);
-}
-
-.site-menu__panel li + li {
-  border-top: var(--border) solid var(--color-ink);
 }
 
 .site-menu__link {
@@ -143,33 +142,32 @@
   justify-content: space-between;
   min-height: 54px;
   padding: 0 14px;
+  border-bottom: var(--border) solid var(--color-ink);
   color: var(--color-ink);
-  font: 700 16px/1.3 var(--font-sans);
+  font: 700 var(--text-ui-large)/1.3 var(--font-sans);
   text-transform: uppercase;
   text-decoration: none;
+  outline: none;
 }
 
-@container (max-width: 760px) {
-  .site-nav {
-    gap: 8px;
-  }
+.site-menu__arrow {
+  transition: transform 0.22s var(--ease-out);
+}
 
-  .site-nav__links {
+.site-menu__link:hover .site-menu__arrow {
+  transform: translateX(4px);
+}
+
+/* Small screens: only the language switch stays in the bar. */
+@container (max-width: 900px) {
+  .site-nav__links,
+  .site-nav__contact {
     display: none;
   }
 
+  /* Tight enough that the language switch does not stretch the bar past its height. */
   .site-nav__bar {
-    justify-content: space-between;
-    gap: 8px;
-    padding: 3px;
-  }
-
-  .site-nav__contact {
-    padding-inline: 14px;
-  }
-
-  .lang-switch__link {
-    min-width: 42px;
+    padding: 2px;
   }
 
   .site-menu {

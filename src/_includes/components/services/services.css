@@ -1,0 +1,52 @@
+/* Services: paper cards with a colored stripe on top, title on top, short text below. */
+.services__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.services__card {
+  --stripe-height: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  padding-top: max(var(--card-pad), calc(var(--stripe-height) + 8px));
+  background-color: var(--color-paper);
+}
+
+.services__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--stripe-height);
+  background-color: var(--card-bg);
+}
+
+.services__title {
+  font: 800 var(--text-card-title)/1.05 var(--font-sans);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.services__text {
+  margin-top: auto;
+  font: 500 var(--text-body)/1.45 var(--font-sans);
+}
+
+@container (min-width: 1100px) {
+  .services__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Phones: one card per row. */
+@container (max-width: 600px) {
+  .services__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

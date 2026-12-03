@@ -1,3 +1,4 @@
+{%- set t = i18n[lang].cv -%}
 {% css %}{% include "components/card/card.css" %}{% endcss %}
 {% css %}{% include "components/photo-card/photo-card.css" %}{% endcss %}
 <div class="card card--pink photo-card">
@@ -6,4 +7,15 @@
     <img class="photo-card__img" src="{{ site.photo }}" alt="{{ i18n[lang].photoAlt }}" fetchpriority="high">
     {%- endif %}
   </div>
+  {%- if site.cv %}
+  <a class="photo-card__cv" href="{{ site.cv }}" download>
+    <span class="photo-card__cv-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    </span>
+    <span class="photo-card__cv-text">
+      <span class="photo-card__cv-label">{{ t.label }}</span>
+      <span class="photo-card__cv-note">{{ t.note }}</span>
+    </span>
+  </a>
+  {%- endif %}
 </div>

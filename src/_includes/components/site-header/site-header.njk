@@ -7,13 +7,9 @@
     <div class="site-nav__bar">
       <ul class="site-nav__links">
         {%- for item in t.nav.items %}
-        <li><a class="site-nav__link" href="{{ item.href }}">{{ item.label }}</a></li>
+        <li><a class="site-nav__link" href="{{ item.href }}"><span class="site-nav__marker">{{ item.label }}</span></a></li>
         {%- endfor %}
       </ul>
-
-      <a class="button button--accent site-nav__contact" href="{{ t.nav.contact.href }}">
-        {{- t.nav.contact.label }} <span class="button__icon" aria-hidden="true">↗</span>
-      </a>
 
       <ul class="lang-switch" aria-label="{{ t.nav.language }}">
         {%- for code, language in site.languages %}
@@ -24,9 +20,11 @@
         </li>
         {%- endfor %}
       </ul>
+
+      <a class="button button--accent site-nav__contact" href="{{ t.nav.contact.href }}">{{ t.nav.contact.label }}</a>
     </div>
 
-    {#- Small screens: the section links move into a disclosure menu #}
+    {#- Small screens: the section links and the contact button move into a disclosure menu #}
     <details class="site-menu">
       <summary class="site-menu__toggle">
         <span class="visually-hidden">{{ t.nav.menu }}</span>
@@ -34,11 +32,14 @@
           <path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </summary>
-      <ul class="site-menu__panel">
-        {%- for item in t.nav.items %}
-        <li><a class="site-menu__link" href="{{ item.href }}">{{ item.label }}<span aria-hidden="true">→</span></a></li>
-        {%- endfor %}
-      </ul>
+      <div class="site-menu__panel">
+        <ul class="site-menu__links">
+          {%- for item in t.nav.items %}
+          <li><a class="site-menu__link" href="{{ item.href }}"><span class="site-nav__marker">{{ item.label }}</span><span class="site-menu__arrow" aria-hidden="true">→</span></a></li>
+          {%- endfor %}
+        </ul>
+        <a class="button button--accent" href="{{ t.nav.contact.href }}">{{ t.nav.contact.label }}</a>
+      </div>
     </details>
   </nav>
 </header>

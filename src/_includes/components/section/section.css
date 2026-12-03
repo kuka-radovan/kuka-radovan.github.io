@@ -10,7 +10,7 @@
 
 .section__title {
   padding: 0 8px;
-  font: 900 var(--text-display)/0.9 var(--font-sans);
+  font: 800 var(--text-display)/0.9 var(--font-sans);
   font-stretch: 125%;
   letter-spacing: -0.01em;
   text-transform: uppercase;

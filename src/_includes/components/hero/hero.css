@@ -16,6 +16,12 @@
   gap: var(--hero-gap);
 }
 
+@media (min-width: 1000px) {
+  .hero {
+    --name-size: clamp(34px, min(11.5cqw, calc(38px + 6 * var(--fit))), 124px);
+  }
+}
+
 /*
  * Wide screens: the hero is at least as tall as the first screen below the site
  * header, so the cards, the frame padding under them and the frame border stay
@@ -43,18 +49,13 @@
 
 /*
  * Name block. A 2-column grid; the title spans both columns and passes the grid
- * on (subgrid), so the optional open-to-work stamp can sit beside the last name.
+ * on (subgrid), so the optional open-to-work stamp can sit beside the last name,
+ * at the right edge and raised a little towards the first name.
  */
 .hero__intro {
-  --intro-pad: 8px;
-  /* From the intro's content edge to the outer edge of the frame border. */
-  --to-frame-edge: calc(var(--intro-pad) + var(--frame-pad) + var(--border-frame));
-
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  padding: var(--intro-pad) var(--intro-pad) 0;
-  /* A bit more room before the roles than the regular hero gap. */
-  margin-bottom: clamp(4px, calc(0.8 * var(--fit)), 12px);
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 8px 8px 0;
 }
 
 .hero__intro > .hero__title {
@@ -75,62 +76,29 @@
   grid-row: 2;
 }
 
-/*
- * Phones: the first name is too wide to leave room beside it, so the stamp
- * floats beside the last name at the frame's right edge, its bottom level
- * with the last name. It is taken out of the flow, so it does not push the
- * roles down; its size (open-to-work.css) keeps it clear of the first name.
- */
-@media (max-width: 479.98px) {
+/* The stamp is taller than the last name; spanning both lines keeps it from adding space under the name. */
+.hero__intro > .open-to-work {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  justify-self: end;
+  top: clamp(-24px, -1.8cqw, -16px);
+  margin-right: clamp(0px, 1.5cqw, 20px);
+}
+
+/* Phones: the stamp is as tall as the whole name, so it leaves the flow and hangs at the frame edge. */
+@media (max-width: 600px) {
   .hero__intro {
     position: relative;
   }
 
   .hero__intro > .open-to-work {
     position: absolute;
-    right: calc(-1 * (var(--frame-pad) + var(--border-frame)));
+    grid-area: auto;
+    top: auto;
+    right: calc(-1 * var(--frame-pad));
     bottom: 0;
-  }
-}
-
-/*
- * Wider screens: the first name gets its own column, so the stamp can rise
- * beside it, top-aligned, at the frame's right edge, without covering it.
- * The negative bottom margin lets a stamp taller than the two name lines hang
- * down instead of spreading the lines apart.
- */
-@media (min-width: 480px) {
-  .hero__intro {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .hero__first-name {
-    grid-column: 1;
-  }
-
-  .hero__intro > .open-to-work {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
-    justify-self: end;
-    margin-right: calc(-1 * var(--to-frame-edge));
-    margin-bottom: calc(-1 * var(--stamp-height));
-    margin-left: clamp(16px, 4cqw, 48px);
-  }
-}
-
-/*
- * Desktop: once the window is wider than the frame, the stamp slides out over
- * the frame's edge by as much room as there is outside the frame, up to about
- * a third of the stamp.
- */
-@media (min-width: 1000px) {
-  .hero__intro > .open-to-work {
-    --room-outside-frame: max(0px, (100cqw - var(--frame-max)) / 2);
-    --max-overhang: calc(0.35 * var(--stamp-width));
-
-    margin-left: clamp(48px, 6cqw, 88px);
-    margin-right: calc(-1 * (var(--to-frame-edge) + min(var(--room-outside-frame), var(--max-overhang))));
+    margin: 0;
   }
 }
 

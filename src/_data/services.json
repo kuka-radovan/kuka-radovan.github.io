@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "title": {
+        "sk": "Softvér na mieru",
+        "en": "Custom Software"
+      },
+      "text": {
+        "sk": "Webové aj mobilné aplikácie na mieru, od návrhu po nasadenie.",
+        "en": "Tailor-made web and mobile apps, from design to launch."
+      },
+      "color": "orange"
+    },
+    {
+      "title": {
+        "sk": "UI / UX dizajn",
+        "en": "UI / UX Design"
+      },
+      "text": {
+        "sk": "Návrh rozhraní, prototypy a dizajn systémy.",
+        "en": "Interface design, prototypes and design systems."
+      },
+      "color": "yellow"
+    },
+    {
+      "title": {
+        "sk": "Product Ownership",
+        "en": "Product Ownership"
+      },
+      "text": {
+        "sk": "Od nápadu cez backlog po merateľný výsledok.",
+        "en": "From idea through backlog to measurable results."
+      },
+      "color": "teal"
+    },
+    {
+      "title": {
+        "sk": "IT Consulting",
+        "en": "IT Consulting"
+      },
+      "text": {
+        "sk": "Technické poradenstvo, audit a výber správneho riešenia.",
+        "en": "Technical advice, audits and choosing the right solution."
+      },
+      "color": "pink"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{%- set t = i18n[lang].services -%}
+{% css %}{% include "components/section/section.css" %}{% endcss %}
+{% css %}{% include "components/card/card.css" %}{% endcss %}
+{% css %}{% include "components/services/services.css" %}{% endcss %}
+<section class="section services" id="services" aria-labelledby="services-title">
+  <h2 class="section__title" id="services-title">{{ t.title }}</h2>
+  <ul class="services__list">
+    {%- for service in services.items %}
+    <li class="card card--{{ service.color }} services__card">
+      <h3 class="services__title">{{ service.title[lang] }}</h3>
+      <p class="services__text">{{ service.text[lang] }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
