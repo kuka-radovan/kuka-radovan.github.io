@@ -4,6 +4,11 @@ export default function (eleventyConfig) {
   // CSS is written next to its layout/component and inlined into <head>.
   // Buckets keep the order: "global" (tokens, base, layout) before "default" (components).
   eleventyConfig.addBundle("css");
+  // Component scripts, inlined as one module at the end of <body>.
+  eleventyConfig.addBundle("js");
+
+  // Items whose `key` equals `value` (Nunjucks' selectattr only tests truthiness).
+  eleventyConfig.addFilter("where", (items, key, value) => items.filter((item) => item[key] === value));
 
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({

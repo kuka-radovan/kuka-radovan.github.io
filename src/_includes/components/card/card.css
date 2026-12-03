@@ -1,0 +1,14 @@
+/* Card: bordered, rounded surface. Color via modifier. */
+.card {
+  position: relative;
+  min-width: 0;
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: var(--card-pad);
+  background-color: var(--card-bg, var(--color-paper));
+}
+
+.card--yellow { --card-bg: var(--color-yellow); }
+.card--orange { --card-bg: var(--color-orange); }
+.card--pink { --card-bg: var(--color-pink); }
+.card--blue { --card-bg: var(--color-blue); }

@@ -1,0 +1,17 @@
+/* Page section below the hero: extra room above, big uppercase title. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 56px;
+  /* Anchor jumps leave a little air above the title. */
+  scroll-margin-top: 16px;
+}
+
+.section__title {
+  padding: 0 8px;
+  font: 900 var(--text-display)/0.9 var(--font-sans);
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}

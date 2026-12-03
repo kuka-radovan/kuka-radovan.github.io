@@ -22,7 +22,7 @@
   {%- if pageDescription %}
   <meta name="description" content="{{ pageDescription }}">
   {%- endif %}
-  <meta name="author" content="{{ site.author }}">
+  <meta name="author" content="{{ site.name }}">
   <link rel="canonical" href="{{ canonicalUrl }}">
 
   {#- Language versions (each page lists all of them, itself included) #}
@@ -61,10 +61,12 @@
 <body>
   <div class="page">
     <div class="frame">
+      {% include "components/site-header/site-header.njk" %}
       <main>
         {{ content | safe }}
       </main>
     </div>
   </div>
+  <script type="module">{% getBundle "js" %}</script>
 </body>
 </html>

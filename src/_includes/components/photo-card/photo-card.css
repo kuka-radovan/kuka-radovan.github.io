@@ -1,0 +1,27 @@
+/* Photo card: a cut-out portrait standing in an arch. Empty arch until a photo is set. */
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 360px;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.photo-card__arch {
+  flex: 1 1 auto;
+  width: 58%;
+  min-width: 220px;
+  overflow: hidden;
+  border: var(--border) solid var(--color-ink);
+  border-bottom: 0;
+  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+  background-color: var(--color-paper);
+}
+
+.photo-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}

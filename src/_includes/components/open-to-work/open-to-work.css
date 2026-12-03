@@ -1,0 +1,80 @@
+/* "Open to work" stamp. Shown only when site.openToWork is true. */
+.open-to-work {
+  /* Follows the name size (set on .hero), so the two stay in proportion. */
+  --stamp-width: clamp(120px, calc(var(--name-size, 80px) * 2.3), 240px);
+
+  position: relative;
+  z-index: 1;
+  width: var(--stamp-width);
+  /* Room for the rotated corners, so the stamp stays clear of the first name. */
+  margin-top: calc(var(--stamp-width) * 0.06);
+  transform: rotate(6deg);
+}
+
+.open-to-work__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.open-to-work__plate {
+  fill: var(--color-cyan);
+  stroke: var(--color-ink);
+  stroke-width: 5;
+}
+
+.open-to-work__inner {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.4;
+}
+
+.open-to-work__rule {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.open-to-work__stars,
+.open-to-work__title,
+.open-to-work__subtitle {
+  fill: var(--color-ink);
+  font-family: var(--font-sans);
+  text-anchor: middle;
+}
+
+.open-to-work__stars {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.open-to-work__title {
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.open-to-work__subtitle {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* A short hop every few seconds draws the eye; the long rest keeps it calm. */
+@media (prefers-reduced-motion: no-preference) {
+  .open-to-work__svg {
+    --nudge-cycle: 10s;
+    --nudge-first-delay: 2s;
+
+    animation: open-to-work-nudge var(--nudge-cycle) var(--ease-out) var(--nudge-first-delay) infinite;
+    transform-origin: 50% 100%;
+  }
+}
+
+/* The hop takes the first ~1s of the cycle; the rest is still. */
+@keyframes open-to-work-nudge {
+  0%, 10%, 100% { transform: translateY(0) rotate(0); }
+  2%            { transform: translateY(-10%) rotate(-3deg); }
+  4%            { transform: translateY(0) rotate(2deg); }
+  6%            { transform: translateY(-4%) rotate(-1deg); }
+  8%            { transform: translateY(0) rotate(0); }
+}

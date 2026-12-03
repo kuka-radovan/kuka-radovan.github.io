@@ -1,0 +1,17 @@
+{%- set t = i18n[lang].about -%}
+{% css %}{% include "components/card/card.css" %}{% endcss %}
+{% css %}{% include "components/button/button.css" %}{% endcss %}
+{% css %}{% include "components/about-card/about-card.css" %}{% endcss %}
+<section class="card card--yellow about-card" id="about" aria-labelledby="about-title">
+  <h2 class="about-card__title" id="about-title">{{ t.title }}</h2>
+  <div class="about-card__body">
+    {%- for paragraph in t.paragraphs %}
+    <p>{{ paragraph }}</p>
+    {%- endfor %}
+  </div>
+  <ul class="about-card__links">
+    {%- for profile in site.social %}
+    <li><a class="button" href="{{ profile.url }}" rel="me">{{ profile.label }} <span class="button__icon" aria-hidden="true">↗</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
