@@ -1,0 +1,36 @@
+---
+permalink: /llms.txt
+---
+{#- Plain text, so values from our own data skip HTML escaping with `safe` -#}
+{%- set t = i18n.en -%}
+# {{ site.name }}
+
+> {{ t.description | safe }}
+
+Roles: {% for role in site.roles %}{{ role.label | safe }}{% if not loop.last %}, {% endif %}{% endfor %}
+{%- if site.openToWork %}
+
+{{ t.openToWork.label | safe }}
+{%- endif %}
+{%- for paragraph in t.about.paragraphs %}
+
+{{ paragraph | safe }}
+{%- endfor %}
+
+{{ t.services.title }}:
+{% for service in services.items %}
+- {{ service.title.en | safe }}: {{ service.text.en | safe }}
+{%- endfor %}
+
+{{ t.skills.title }}:
+{% for category in skills.categories %}
+- {{ t.skills.categories[category.key] | safe }}: {% for skill in skills.items | where("category", category.key) %}{{ (skill.label.en or skill.label) | safe }}{% if not loop.last %}, {% endif %}{% endfor %}
+{%- endfor %}
+
+## Links
+
+- [Website in English]({{ site.url + site.languages.en.url }})
+- [Website in Slovak]({{ site.url + site.languages.sk.url }})
+{%- for link in site.social %}
+- [{{ link.label }}]({{ link.url }})
+{%- endfor %}
