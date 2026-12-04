@@ -5,8 +5,7 @@
 <section class="section skills" id="skills" aria-labelledby="skills-title">
   <h2 class="section__title" id="skills-title">{{ t.title }}</h2>
 
-  {#- The filter needs JavaScript, so it stays hidden until the script shows it. #}
-  <div class="skills__filter" role="group" aria-label="{{ t.filterLabel }}" hidden>
+  <div class="skills__filter" role="group" aria-label="{{ t.filterLabel }}">
     <button type="button" class="skills__filter-button" data-filter="all" aria-pressed="true">
       {{- t.all }}<span class="skills__count">{{ skills.items | length }}</span>
     </button>

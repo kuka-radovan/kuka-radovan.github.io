@@ -7,8 +7,11 @@
   margin-bottom: 14px;
 }
 
-.skills__filter[hidden] {
-  display: none;
+/* The filter needs JavaScript. */
+@media (scripting: none) {
+  .skills__filter {
+    display: none;
+  }
 }
 
 .skills__filter-button {

@@ -46,6 +46,10 @@
   --frame-max: 1280px;
   --hero-max-ratio: 0.56; /* tallest hero height as a share of the frame width */
   --gap: 20px;
+  --space-s: 6px;
+  --space-m: 12px;
+  --space-l: 24px;
+  --space-xl: 40px;
   --card-pad: clamp(14px, min(1.8cqw, calc(2.2 * var(--fit))), 24px);
   --site-header-height: 56px;
   --tap-target: 44px;

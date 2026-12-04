@@ -64,6 +64,11 @@
     "services": {
       "title": "Služby"
     },
+    "experience": {
+      "title": "Skúsenosti",
+      "showOlder": "Zobraziť staršie",
+      "showLess": "Zobraziť menej"
+    },
     "cv": {
       "label": "Stiahni CV",
       "note": "PDF · SK / EN"
@@ -133,6 +138,11 @@
     },
     "services": {
       "title": "Services"
+    },
+    "experience": {
+      "title": "Experience",
+      "showOlder": "Show older",
+      "showLess": "Show less"
     },
     "cv": {
       "label": "Download CV",

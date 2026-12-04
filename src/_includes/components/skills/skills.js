@@ -107,6 +107,4 @@ for (const skills of document.querySelectorAll(".skills")) {
     const button = event.target.closest("[data-filter]");
     if (button) apply(button.dataset.filter);
   });
-
-  filter.hidden = false;
 }
