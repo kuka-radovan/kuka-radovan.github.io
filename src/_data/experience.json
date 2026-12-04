@@ -1,0 +1,220 @@
+{
+  "visibleCount": 4,
+  "items": [
+    {
+      "color": "orange",
+      "period": {
+        "sk": "[2022 – dnes]",
+        "en": "[2022 – present]"
+      },
+      "role": {
+        "sk": "[Senior frontend vývojár / Team lead]",
+        "en": "[Senior Frontend Developer / Team Lead]"
+      },
+      "company": {
+        "sk": "[Firma] · [mesto alebo remote]",
+        "en": "[Company] · [city or remote]"
+      },
+      "text": {
+        "sk": "[Popis pozície: na akom produkte, v akom tíme a s akým rozsahom zodpovednosti.]",
+        "en": "[Role description: which product, which team and what responsibilities.]"
+      },
+      "points": [
+        {
+          "sk": "[napr. vedenie tímu 0 vývojárov, code review a mentoring]",
+          "en": "[e.g. leading a team of 0 developers, code review and mentoring]"
+        },
+        {
+          "sk": "[napr. architektúra frontendu a výber technológií]",
+          "en": "[e.g. frontend architecture and technology choices]"
+        },
+        {
+          "sk": "[napr. spolupráca s produktom na priorizácii backlogu]",
+          "en": "[e.g. prioritizing the backlog with product]"
+        }
+      ],
+      "tags": [
+        {
+          "label": "[React]",
+          "category": "fe"
+        },
+        {
+          "label": "[TypeScript]",
+          "category": "fe"
+        },
+        {
+          "label": "[Node.js]",
+          "category": "be"
+        }
+      ]
+    },
+    {
+      "color": "yellow",
+      "period": {
+        "sk": "[2020 – 2022]",
+        "en": "[2020 – 2022]"
+      },
+      "role": {
+        "sk": "[Full-stack vývojár]",
+        "en": "[Full-stack Developer]"
+      },
+      "company": {
+        "sk": "[Firma] · [mesto alebo remote]",
+        "en": "[Company] · [city or remote]"
+      },
+      "text": {
+        "sk": "[Popis pozície: čo tím staval a aká bola tvoja rola v ňom.]",
+        "en": "[Role description: what the team built and what your part was.]"
+      },
+      "points": [
+        {
+          "sk": "[napr. vývoj nových funkcií od návrhu po nasadenie]",
+          "en": "[e.g. building new features from design to release]"
+        },
+        {
+          "sk": "[napr. návrh UI a budovanie dizajn systému]",
+          "en": "[e.g. UI design and building a design system]"
+        },
+        {
+          "sk": "[napr. zlepšenie výkonu alebo kvality, s číslom]",
+          "en": "[e.g. a performance or quality gain, with a number]"
+        }
+      ],
+      "tags": [
+        {
+          "label": "[JavaScript]",
+          "category": "fe"
+        },
+        {
+          "label": "[Vue]",
+          "category": "fe"
+        },
+        {
+          "label": "[PostgreSQL]",
+          "category": "be"
+        }
+      ]
+    },
+    {
+      "color": "teal",
+      "period": {
+        "sk": "[2018 – 2020]",
+        "en": "[2018 – 2020]"
+      },
+      "role": {
+        "sk": "[Frontend vývojár]",
+        "en": "[Frontend Developer]"
+      },
+      "company": {
+        "sk": "[Firma] · [mesto alebo remote]",
+        "en": "[Company] · [city or remote]"
+      },
+      "text": {
+        "sk": "[Popis pozície: typ projektov a klientov.]",
+        "en": "[Role description: kind of projects and clients.]"
+      },
+      "points": [
+        {
+          "sk": "[napr. kódovanie responzívnych webov podľa dizajnu]",
+          "en": "[e.g. building responsive websites from designs]"
+        },
+        {
+          "sk": "[napr. prístupnosť a SEO]",
+          "en": "[e.g. accessibility and SEO]"
+        },
+        {
+          "sk": "[napr. komunikácia s klientmi]",
+          "en": "[e.g. talking to clients]"
+        }
+      ],
+      "tags": [
+        {
+          "label": "[HTML/CSS]",
+          "category": "fe"
+        },
+        {
+          "label": "[JavaScript]",
+          "category": "fe"
+        }
+      ]
+    },
+    {
+      "color": "pink",
+      "period": {
+        "sk": "[2016 – 2018]",
+        "en": "[2016 – 2018]"
+      },
+      "role": {
+        "sk": "[Webový vývojár]",
+        "en": "[Web Developer]"
+      },
+      "company": {
+        "sk": "[Firma] · [mesto alebo remote]",
+        "en": "[Company] · [city or remote]"
+      },
+      "text": {
+        "sk": "[Popis pozície: čo bolo náplňou práce.]",
+        "en": "[Role description: what the work involved.]"
+      },
+      "points": [
+        {
+          "sk": "[napr. správa a vývoj firemného webu]",
+          "en": "[e.g. running and developing the company website]"
+        },
+        {
+          "sk": "[napr. integrácie s tretími stranami]",
+          "en": "[e.g. third-party integrations]"
+        }
+      ],
+      "tags": [
+        {
+          "label": "[PHP]",
+          "category": "be"
+        },
+        {
+          "label": "[jQuery]",
+          "category": "fe"
+        }
+      ]
+    },
+    {
+      "color": "blue",
+      "period": {
+        "sk": "[2013 – 2016]",
+        "en": "[2013 – 2016]"
+      },
+      "role": {
+        "sk": "[Junior vývojár]",
+        "en": "[Junior Developer]"
+      },
+      "company": {
+        "sk": "[Firma] · [mesto alebo remote]",
+        "en": "[Company] · [city or remote]"
+      },
+      "text": {
+        "sk": "[Popis pozície: prvá práca v odbore.]",
+        "en": "[Role description: first job in the field.]"
+      },
+      "points": [
+        {
+          "sk": "[napr. úpravy webov podľa zadania]",
+          "en": "[e.g. website changes on request]"
+        },
+        {
+          "sk": "[napr. učenie sa v tíme a code review]",
+          "en": "[e.g. learning in a team and code review]"
+        }
+      ],
+      "tags": [
+        {
+          "label": "[HTML]",
+          "category": "fe"
+        },
+        {
+          "label": "[CSS]",
+          "category": "fe"
+        }
+      ]
+    }
+  ]
+}

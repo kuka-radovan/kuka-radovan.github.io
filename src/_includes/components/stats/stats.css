@@ -21,6 +21,21 @@
   padding-block: calc(1.4 * var(--card-pad));
 }
 
+/*
+ * Trimmed to the visible letters, so a one-line label centers on the number.
+ * Trimmed boxes lose their line spacing, so they need a larger gap.
+ */
+@supports (text-box: trim-both cap alphabetic) {
+  .stat {
+    gap: 16px;
+  }
+
+  .stat__value,
+  .stat__label {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
 .stat__value {
   font: 800 var(--text-stat)/0.9 var(--font-sans);
   font-stretch: 125%;

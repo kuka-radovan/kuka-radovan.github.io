@@ -1,0 +1,230 @@
+/* Experience: timeline of jobs in one paper card; older ones can be collapsed. */
+.experience__panel {
+  --text-measure: 760px;
+  --pad-top: clamp(22px, 3cqw, 40px);
+  --pad-inline: clamp(18px, 3cqw, 40px);
+  --pad-bottom: clamp(10px, 1.4cqw, 18px);
+
+  padding: var(--pad-top) var(--pad-inline) var(--pad-bottom);
+}
+
+.experience__job {
+  --period-width: 200px;
+  --marker-size: 26px;
+  --marker-offset: 2px;
+  --column-gap: 22px;
+  --job-space: var(--space-xl);
+
+  display: grid;
+  grid-template-columns: var(--period-width) var(--marker-size) minmax(0, 1fr);
+  column-gap: var(--column-gap);
+  padding-bottom: var(--job-space);
+}
+
+.experience__period {
+  padding-top: var(--marker-offset);
+  font: 800 var(--text-ui-large)/1.1 var(--font-sans);
+  font-stretch: 118%;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Colored dot with a line running down towards the next job. */
+.experience__marker {
+  position: relative;
+}
+
+.experience__marker::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--marker-offset) + var(--marker-size) / 2);
+  bottom: 0;
+  left: calc(50% - var(--border) / 2);
+  width: var(--border);
+  background-color: var(--color-ink);
+}
+
+.experience__marker::after {
+  content: "";
+  position: absolute;
+  top: var(--marker-offset);
+  left: 0;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border: var(--border) solid var(--color-ink);
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.experience__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+}
+
+.experience__role {
+  font: 800 var(--text-card-title)/1.1 var(--font-sans);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.experience__company {
+  margin-top: var(--space-s);
+  font: 700 var(--text-ui-large)/1.3 var(--font-sans);
+}
+
+.experience__text,
+.experience__points {
+  max-width: var(--text-measure);
+  font: 450 var(--text-body)/1.55 var(--font-sans);
+}
+
+.experience__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.experience__point {
+  display: flex;
+  gap: var(--space-m);
+}
+
+.experience__point::before {
+  content: "";
+  flex: 0 0 var(--space-m);
+  height: var(--border);
+  margin-top: calc(0.775em - var(--border) / 2);
+  background-color: var(--color-ink);
+}
+
+.experience__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.experience__tag {
+  --tag-height: 34px;
+  --tag-pad: 13px;
+
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tag-height);
+  padding: 0 var(--tag-pad);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  font: 700 var(--text-ui)/1.3 var(--font-sans);
+}
+
+/* Accent colors, shared by the timeline dots and the tags. */
+.experience__job--yellow, .experience__tag--yellow { --accent: var(--color-yellow); }
+.experience__job--orange, .experience__tag--orange { --accent: var(--color-orange); }
+.experience__job--teal, .experience__tag--teal { --accent: var(--color-teal); }
+.experience__job--pink, .experience__tag--pink { --accent: var(--color-pink); }
+.experience__job--blue, .experience__tag--blue { --accent: var(--color-blue); }
+
+/* Collapsing: the grid row animates between the full height and zero. */
+.experience__older {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+
+.experience__clip {
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.35s 0.12s,
+    transform 0.6s 0.12s var(--ease-out);
+}
+
+.experience__more {
+  display: flex;
+  justify-content: center;
+}
+
+/* Collapsed from the first paint, so loading the page does not jump. */
+.experience__older[data-collapsed] {
+  grid-template-rows: 0fr;
+}
+
+.experience__older[data-collapsed] .experience__clip {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition-delay: 0s;
+}
+
+.experience__older[data-collapsed] + .experience__more {
+  margin-top: var(--space-s);
+}
+
+/* Without JavaScript all jobs stay visible and the button has nothing to do. */
+@media (scripting: none) {
+  .experience__older[data-collapsed] {
+    grid-template-rows: 1fr;
+  }
+
+  .experience__older[data-collapsed] .experience__clip {
+    opacity: 1;
+    transform: none;
+  }
+
+  .experience__more {
+    display: none;
+  }
+}
+
+.experience__toggle {
+  --toggle-height: 52px;
+
+  min-height: var(--toggle-height);
+  padding: 0 var(--space-l);
+  cursor: pointer;
+}
+
+.experience__toggle[aria-expanded="true"] .experience__show,
+.experience__toggle[aria-expanded="false"] .experience__hide {
+  display: none;
+}
+
+.experience__chevron {
+  transition: transform 0.5s var(--ease-out);
+}
+
+.experience__toggle[aria-expanded="true"] .experience__chevron {
+  transform: rotate(180deg);
+}
+
+@container (min-width: 1100px) {
+  .experience__job {
+    --period-width: 260px;
+  }
+}
+
+/* Narrow: the years move above the job, the timeline stays on the left. */
+@container (max-width: 700px) {
+  .experience__job {
+    --column-gap: 16px;
+    --job-space: 32px;
+    --row-gap: 8px;
+
+    grid-template-columns: var(--marker-size) minmax(0, 1fr);
+    gap: var(--row-gap) var(--column-gap);
+  }
+
+  .experience__period {
+    grid-area: 1 / 2;
+  }
+
+  .experience__marker {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .experience__body {
+    grid-area: 2 / 2;
+  }
+}
