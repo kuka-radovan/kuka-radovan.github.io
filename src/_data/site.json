@@ -11,10 +11,10 @@
   "themeColor": "#f6e3cc",
   "roles": [
     { "label": "Senior TypeScript Developer" },
-    { "label": "SW Architect" },
+    { "label": { "sk": "Softvérový architekt", "en": "Software Architect" } },
     { "label": "Team Leader" },
-    { "label": "IT Problem Solver" },
-    { "label": "Product Owner" }
+    { "label": "Product Owner" },
+    { "label": "Consultant" }
   ],
   "stats": {
     "experience": "15+",
