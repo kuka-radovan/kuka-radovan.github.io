@@ -159,7 +159,7 @@
 }
 
 /* Small screens: only the language switch stays in the bar. */
-@container (max-width: 900px) {
+@container (max-width: 920px) {
   .site-nav__links,
   .site-nav__contact {
     display: none;

@@ -1,0 +1,30 @@
+{%- set t = i18n[lang].recommendations -%}
+{% css %}{% include "components/section/section.css" %}{% endcss %}
+{% css %}{% include "components/card/card.css" %}{% endcss %}
+{% css %}{% include "components/button/button.css" %}{% endcss %}
+{% css %}{% include "components/recommendations/recommendations.css" %}{% endcss %}
+<section class="section recommendations" id="recommendations" aria-labelledby="recommendations-title">
+  <div class="recommendations__header">
+    <h2 class="section__title" id="recommendations-title">{{ t.title }}</h2>
+    <a class="button" href="{{ (site.social | where("label", "LinkedIn") | first).url }}details/recommendations/">{{ t.all }} <span class="button__icon" aria-hidden="true">↗</span></a>
+  </div>
+  <ul class="recommendations__list" tabindex="0" aria-label="{{ t.listLabel }}">
+    {%- for item in recommendations.items %}
+    <li class="card recommendations__card">
+      <figure class="recommendations__figure">
+        <blockquote class="recommendations__text">
+          <svg class="recommendations__mark" viewBox="4 6 16 12" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" fill="currentColor"/></svg>
+          <p class="recommendations__quote">{{ item.quote[lang] }}</p>
+          {%- if item.detail %}
+          <p class="recommendations__detail">{{ item.detail[lang] }}</p>
+          {%- endif %}
+        </blockquote>
+        <figcaption class="recommendations__author">{{ item.name[lang] }}<span class="recommendations__role">, {{ item.role[lang] }}</span></figcaption>
+      </figure>
+      {%- if loop.first %}
+      <svg class="recommendations__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9-7.9-2.6 7.9-2.6z"/></svg>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
