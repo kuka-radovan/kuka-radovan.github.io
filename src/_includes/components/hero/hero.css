@@ -4,6 +4,7 @@
  */
 .hero {
   --hero-gap: clamp(10px, min(1.6cqw, calc(1.6 * var(--fit))), 20px);
+
   /*
    * Name size: width-based; on wide screens also capped by the window height,
    * but only gently (a fixed base plus a small height share), so a lower window
@@ -16,7 +17,7 @@
   gap: var(--hero-gap);
 }
 
-@media (min-width: 1000px) {
+@media (width >= 1000px) {
   .hero {
     --name-size: clamp(34px, min(11.5cqw, calc(38px + 6 * var(--fit))), 124px);
   }
@@ -31,7 +32,7 @@
  * or tall monitors the hero keeps its proportions instead of stretching the
  * photo and About cards; the next section then shows below it.
  */
-@media (min-width: 1000px) {
+@media (width >= 1000px) {
   .hero {
     min-height: min(
       calc(
@@ -58,6 +59,16 @@
   padding: 8px 8px 0;
 }
 
+.hero__title {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-stretch: 122%;
+  font-size: var(--name-size);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
 .hero__intro > .hero__title {
   grid-column: 1 / -1;
   grid-row: 1 / span 2;
@@ -66,12 +77,17 @@
   grid-template-rows: subgrid;
 }
 
+/* Outlined first name: text in the background color with an ink stroke. */
 .hero__first-name {
+  display: block;
   grid-column: 1 / -1;
   grid-row: 1;
+  color: var(--color-bg);
+  -webkit-text-stroke: clamp(2px, 0.03em, 4px) var(--color-ink);
 }
 
 .hero__last-name {
+  display: block;
   grid-column: 1;
   grid-row: 2;
 }
@@ -80,14 +96,13 @@
 .hero__intro > .open-to-work {
   grid-column: 2;
   grid-row: 1 / span 2;
-  align-self: end;
-  justify-self: end;
+  place-self: end end;
   top: clamp(-24px, -1.8cqw, -16px);
   margin-right: clamp(0px, 1.5cqw, 20px);
 }
 
 /* Phones: the stamp is as tall as the whole name, so it leaves the flow and hangs at the frame edge. */
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .hero__intro {
     position: relative;
   }
@@ -100,27 +115,6 @@
     bottom: 0;
     margin: 0;
   }
-}
-
-.hero__title {
-  font-family: var(--font-sans);
-  font-weight: 900;
-  font-stretch: 122%;
-  font-size: var(--name-size);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.hero__first-name,
-.hero__last-name {
-  display: block;
-}
-
-/* Outlined first name: text in the background color with an ink stroke. */
-.hero__first-name {
-  color: var(--color-bg);
-  -webkit-text-stroke: clamp(2px, 0.03em, 4px) var(--color-ink);
 }
 
 .hero__panel {
@@ -138,7 +132,7 @@
 }
 
 /* Two columns only when there is room for both; below that the cards stack. */
-@media (min-width: 1000px) {
+@media (width >= 1000px) {
   .hero__panel {
     flex-direction: row;
   }

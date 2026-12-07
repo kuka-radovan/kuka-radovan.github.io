@@ -2,19 +2,20 @@
 .open-to-work {
   position: relative;
   z-index: 2;
+
   /* Follows the name size (set on .hero), so the two stay in proportion. */
   width: clamp(130px, calc(var(--name-size, 80px) * 1.9), 264px);
   transform: rotate(6deg);
 }
 
 /* Phones: small enough to sit beside the name without covering it. */
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .open-to-work {
     width: clamp(100px, 30cqw, 130px);
   }
 }
 
-@media (min-width: 1000px) {
+@media (width >= 1000px) {
   .open-to-work {
     width: clamp(180px, calc(var(--name-size, 80px) * 2.4), 290px);
   }

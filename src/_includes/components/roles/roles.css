@@ -40,7 +40,7 @@
  * Phones: one role per line, each led by a dot. The label stays inline so a long
  * role that wraps gets the highlight under each of its lines.
  */
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .roles {
     flex-direction: column;
     align-items: flex-start;
@@ -63,6 +63,7 @@
     content: "";
     position: absolute;
     left: 0;
+
     /* Centers the dot on the first line of the label. */
     top: calc(0.65em - var(--dot-size) / 2);
     width: var(--dot-size);
