@@ -10,15 +10,10 @@
 
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: var(--space-l);
   overflow: hidden;
   padding-top: max(var(--card-pad), calc(var(--stripe-height) + 8px));
   background-color: var(--color-paper);
-  transition: border-color 0.2s ease;
-}
-
-.services__card:hover {
-  border-color: var(--card-bg);
 }
 
 .services__card::before {

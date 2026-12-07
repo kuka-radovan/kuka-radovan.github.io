@@ -25,8 +25,6 @@
   background-color: var(--color-paper);
   color: var(--color-ink);
   font: 700 var(--text-ui)/1 var(--font-sans);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   cursor: pointer;
   appearance: none;
   transition:
@@ -75,7 +73,7 @@
   border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-pill);
   background-color: var(--dot-bg);
-  font: 600 var(--text-ui-large)/1 var(--font-sans);
+  font: 600 var(--text-chip)/1 var(--font-sans);
   font-stretch: 105%;
   white-space: nowrap;
 }

@@ -32,8 +32,7 @@
 
 .education__period {
   font: 800 var(--text-ui-large)/1.1 var(--font-sans);
-  font-stretch: 118%;
-  text-transform: uppercase;
+  font-stretch: 112%;
 }
 
 .education__field {

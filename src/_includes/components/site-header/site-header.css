@@ -23,7 +23,7 @@
   min-width: 0;
   display: flex;
   justify-content: center;
-  gap: 0 clamp(12px, 4cqw - 20px, 34px);
+  gap: 0 clamp(10px, 3.5cqw - 25px, 34px);
 }
 
 .site-nav__link {
@@ -121,16 +121,34 @@
   display: none;
 }
 
+/* Open menu: the outer lines meet in the middle and cross, the middle one fades out. */
+.site-menu__line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.2s;
+}
+
+.site-menu[open] .site-menu__line--top {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-menu[open] .site-menu__line--middle {
+  opacity: 0;
+}
+
+.site-menu[open] .site-menu__line--bottom {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .site-menu__panel {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  left: 0;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   width: min(340px, 100%);
-  padding: 8px 10px 12px;
+  padding: 8px 10px;
   border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-panel);
   background-color: var(--color-paper);
@@ -150,6 +168,10 @@
   outline: none;
 }
 
+.site-menu__links > li:last-child > .site-menu__link {
+  border-bottom: 0;
+}
+
 .site-menu__arrow {
   transition: transform 0.22s var(--ease-out);
 }
@@ -158,19 +180,26 @@
   transform: translateX(4px);
 }
 
-/* Small screens: only the language switch stays in the bar. */
-@container (max-width: 920px) {
-  .site-nav__links,
-  .site-nav__contact {
+/* Small screens: the menu button sits left of the bar; the bar keeps the contact button and the language switch at its right end. */
+@container (max-width: 1020px) {
+  .site-nav__links {
     display: none;
   }
 
-  /* Tight enough that the language switch does not stretch the bar past its height. */
+  /* Tight enough that the buttons do not stretch the bar past its height. */
   .site-nav__bar {
+    justify-content: flex-end;
     padding: 2px;
   }
 
   .site-menu {
     display: block;
+  }
+}
+
+/* Phones draw thinner borders, so the switch sits 4px from the top and bottom of the bar; the same gap on the right keeps it centered. */
+@media (width < 600px) {
+  .site-nav__bar {
+    padding-right: 4px;
   }
 }

@@ -117,6 +117,11 @@
   }
 }
 
+/* The roles close the name block, so the cards start a step further down. */
+.hero > .roles {
+  margin-bottom: var(--hero-gap);
+}
+
 .hero__panel {
   flex: 1 1 auto;
   display: flex;
@@ -144,8 +149,36 @@
   .hero__side {
     flex: 1 1 0;
   }
+
+  .hero__side > .stats > .stat {
+    padding-block: calc(1.7 * var(--card-pad));
+  }
 }
 
 .hero__side > .about-card {
   flex: 1 1 auto;
+}
+
+/* Tablets: the stat cards stand stacked beside the photo, the About card spans below both. */
+@media (600px <= width < 1000px) {
+  .hero__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .hero__side {
+    display: contents;
+  }
+
+  .hero__side > .stats {
+    flex-direction: column;
+  }
+
+  .hero__side > .stats > .stat {
+    flex: 1 1 auto;
+  }
+
+  .hero__side > .about-card {
+    grid-column: 1 / -1;
+  }
 }
