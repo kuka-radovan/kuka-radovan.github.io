@@ -2,6 +2,7 @@
 {% css %}{% include "components/section/section.css" %}{% endcss %}
 {% css %}{% include "components/card/card.css" %}{% endcss %}
 {% css %}{% include "components/button/button.css" %}{% endcss %}
+{% css %}{% include "components/tag/tag.css" %}{% endcss %}
 {% css %}{% include "components/experience/experience.css" %}{% endcss %}
 {% js %}{% include "components/experience/experience.js" %}{% endjs %}
 
@@ -22,7 +23,7 @@
     </ul>
     <ul class="experience__tags">
       {%- for tag in item.tags %}
-      <li class="experience__tag experience__tag--{{ (categories | where("key", tag.category) | first).color }}">{{ tag.label }}</li>
+      <li class="tag tag--{{ (categories | where("key", tag.category) | first).color }}">{{ tag.label }}</li>
       {%- endfor %}
     </ul>
   </div>

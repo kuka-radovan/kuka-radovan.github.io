@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "category": "fe",
+      "kind": {
+        "sk": "Frontend web",
+        "en": "Frontend website"
+      },
+      "name": {
+        "sk": "[Názov projektu]",
+        "en": "[Project name]"
+      },
+      "result": {
+        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
+        "en": "[Result: e.g. 40% faster loading]"
+      },
+      "tags": [
+        {
+          "label": "Eleventy",
+          "category": "op"
+        },
+        {
+          "label": "Tailwind",
+          "category": "fe"
+        }
+      ],
+      "url": "#"
+    },
+    {
+      "category": "be",
+      "kind": {
+        "sk": "Full-stack aplikácia",
+        "en": "Full-stack application"
+      },
+      "name": {
+        "sk": "[Názov projektu]",
+        "en": "[Project name]"
+      },
+      "result": {
+        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
+        "en": "[Result: e.g. 40% faster loading]"
+      },
+      "tags": [
+        {
+          "label": "TypeScript",
+          "category": "fe"
+        },
+        {
+          "label": "Node.js",
+          "category": "be"
+        }
+      ],
+      "url": "#"
+    },
+    {
+      "category": "ld",
+      "kind": {
+        "sk": "Product ownership",
+        "en": "Product ownership"
+      },
+      "name": {
+        "sk": "[Názov projektu]",
+        "en": "[Project name]"
+      },
+      "result": {
+        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
+        "en": "[Result: e.g. 40% faster loading]"
+      },
+      "tags": [
+        {
+          "label": "Product discovery",
+          "category": "ld"
+        },
+        {
+          "label": "Backlog",
+          "category": "ld"
+        }
+      ],
+      "url": "#"
+    },
+    {
+      "category": "fe",
+      "kind": {
+        "sk": "Frontend aplikácia",
+        "en": "Frontend application"
+      },
+      "name": {
+        "sk": "[Názov projektu]",
+        "en": "[Project name]"
+      },
+      "result": {
+        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
+        "en": "[Result: e.g. 40% faster loading]"
+      },
+      "tags": [
+        {
+          "label": "React",
+          "category": "fe"
+        },
+        {
+          "label": "TypeScript",
+          "category": "fe"
+        }
+      ],
+      "url": "#"
+    }
+  ]
+}

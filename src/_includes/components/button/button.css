@@ -27,6 +27,11 @@
 
 .button--accent { --button-bg: var(--color-yellow); }
 
+.button--ink {
+  --button-bg: var(--color-ink);
+  color: var(--color-paper);
+}
+
 .button__icon {
   display: inline-block;
   transition: transform 0.25s var(--ease-out);
