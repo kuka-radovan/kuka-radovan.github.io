@@ -2,39 +2,39 @@
   "items": [
     {
       "quote": {
-        "sk": "[Citát z odporúčania: konkrétny výsledok, ktorý klient dosiahol.]",
-        "en": "[Quote from a recommendation: a concrete result the client achieved.]"
+        "sk": "Jeho prístup k práci vždy charakterizovala odvaha, neustále hľadanie nových riešení a snaha minimalizovať technický dlh projektu.",
+        "en": "His approach to work has always been characterised by courage and a constant search for new solutions, as well as an effort to minimise the technical debt of the project."
       },
-      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
-      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+      "name": "Anton Kohutovič",
+      "role": "Tech leader",
+      "company": "Everifin"
     },
     {
       "quote": {
-        "sk": "[Krátke druhé odporúčanie, jedna-dve vety.]",
-        "en": "[Short second recommendation, one or two sentences.]"
+        "sk": "Radovan je veľmi talentovaný frontend developer, ktorý sa nielen snaží robiť svoju prácu podľa očakávaní, ale aj robiť svoje produkty lepšie a používateľsky prívetivejšie.",
+        "en": "Radovan is very talented frontend developer who not only tries to do his job as expected but he also tries to make his products better and more user friendly."
       },
-      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
-      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+      "name": "Peter Karas",
+      "role": "IT analytik",
+      "company": "Gratex International"
     },
     {
       "quote": {
-        "sk": "[Krátke tretie odporúčanie, jedna-dve vety.]",
-        "en": "[Short third recommendation, one or two sentences.]"
+        "sk": "Radovana som oceňoval za analytické myslenie, dobrý úsudok, rozumné odhady a zameranie na výsledky.",
+        "en": "I appreciated Radovan for his analytical thinking, his good judgment, reasonable estimates as well as for his results oriented approach."
       },
-      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
-      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+      "name": "Dusan Karac",
+      "role": "Project Manager / Scrum Master",
+      "company": "Piano"
     },
     {
       "quote": {
-        "sk": "[Najdôležitejšia veta z dlhšieho odporúčania.]",
-        "en": "[The key sentence of a longer recommendation.]"
+        "sk": "Ak chcete byť pokrokový a mať istotu v čistom návrhu, Rado je pre vás ten správny človek.",
+        "en": "If you want to be progressive and be sure of a clean design, Rado is the right person for you."
       },
-      "detail": {
-        "sk": "[Zvyšok odporúčania menším písmom: čo sme spolu riešili, ako prebiehala spolupráca a čo sa vďaka nej zmenilo.]",
-        "en": "[The rest of the recommendation in smaller type: what we worked on, how it went and what changed because of it.]"
-      },
-      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
-      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+      "name": "Pavol Boďo",
+      "role": "Platform as a Service manager",
+      "company": "Orange"
     }
   ]
 }

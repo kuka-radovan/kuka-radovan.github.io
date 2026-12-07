@@ -63,7 +63,7 @@
       "categories": {
         "fe": "Frontend",
         "be": "Backend a dáta",
-        "ds": "Dizajn",
+        "ds": "Testing",
         "op": "DevOps a nástroje",
         "ld": "Vedenie a proces"
       }
@@ -167,7 +167,7 @@
       "categories": {
         "fe": "Frontend",
         "be": "Backend & data",
-        "ds": "Design",
+        "ds": "Testing",
         "op": "DevOps & tooling",
         "ld": "Leadership & process"
       }
