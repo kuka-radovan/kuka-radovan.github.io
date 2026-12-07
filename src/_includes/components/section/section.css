@@ -4,6 +4,7 @@
   flex-direction: column;
   gap: 20px;
   padding-top: 56px;
+
   /* Anchor jumps leave a little air above the title. */
   scroll-margin-top: 16px;
 }

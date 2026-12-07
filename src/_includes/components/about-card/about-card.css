@@ -9,6 +9,7 @@
   font-stretch: 125%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
+
   /* A bit more room under the title than between the paragraphs. */
   margin-bottom: clamp(4px, calc(0.6 * var(--fit)), 8px);
 }

@@ -29,6 +29,7 @@
 
 .button--ink {
   --button-bg: var(--color-ink);
+
   color: var(--color-paper);
 }
 

@@ -10,6 +10,12 @@ export default function (eleventyConfig) {
   // Items whose `key` equals `value` (Nunjucks' selectattr only tests truthiness).
   eleventyConfig.addFilter("where", (items, key, value) => items.filter((item) => item[key] === value));
 
+  // Keeps an e-mail address out of the HTML for harvesters: reversed, then Base64.
+  // contact.js turns it back only when someone clicks the button.
+  eleventyConfig.addFilter("obfuscateEmail", (email) => btoa([...email].reverse().join("")));
+
+  eleventyConfig.addGlobalData("currentYear", new Date().getFullYear());
+
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({
     [`${fonts}/archivo-latin-standard-normal.woff2`]: "fonts/archivo-latin-standard-normal.woff2",
