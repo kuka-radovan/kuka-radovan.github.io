@@ -15,11 +15,8 @@
         <blockquote class="recommendations__text">
           <svg class="recommendations__mark" viewBox="4 6 16 12" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" fill="currentColor"/></svg>
           <p class="recommendations__quote">{{ item.quote[lang] }}</p>
-          {%- if item.detail %}
-          <p class="recommendations__detail">{{ item.detail[lang] }}</p>
-          {%- endif %}
         </blockquote>
-        <figcaption class="recommendations__author">{{ item.name[lang] }}<span class="recommendations__role">, {{ item.role[lang] }}</span></figcaption>
+        <figcaption class="recommendations__author">{{ item.name }}<span class="recommendations__role">{{ item.role }}{% if item.company %}, {{ item.company }}{% endif %}</span></figcaption>
       </figure>
       {%- if loop.first %}
       <svg class="recommendations__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9-7.9-2.6 7.9-2.6z"/></svg>
