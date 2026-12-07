@@ -7,7 +7,7 @@ permalink: /llms.txt
 
 > {{ t.description | safe }}
 
-Roles: {% for role in site.roles %}{{ role.label | safe }}{% if not loop.last %}, {% endif %}{% endfor %}
+Roles: {% for role in site.roles %}{{ (role.label.en or role.label) | safe }}{% if not loop.last %}, {% endif %}{% endfor %}
 {%- if site.openToWork %}
 
 {{ t.openToWork.label | safe }}
