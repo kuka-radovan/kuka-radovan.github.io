@@ -69,6 +69,11 @@
       "showOlder": "Zobraziť staršie",
       "showLess": "Zobraziť menej"
     },
+    "projects": {
+      "title": "Projekty",
+      "caseStudy": "Case study",
+      "screenshot": "[screenshot projektu]"
+    },
     "cv": {
       "label": "Stiahni CV",
       "note": "PDF · SK / EN"
@@ -143,6 +148,11 @@
       "title": "Experience",
       "showOlder": "Show older",
       "showLess": "Show less"
+    },
+    "projects": {
+      "title": "Projects",
+      "caseStudy": "Case study",
+      "screenshot": "[project screenshot]"
     },
     "cv": {
       "label": "Download CV",

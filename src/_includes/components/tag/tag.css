@@ -1,0 +1,20 @@
+/* Tag: small technology pill, colored by its skill category. */
+.tag {
+  --tag-height: 34px;
+  --tag-pad: 13px;
+
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tag-height);
+  padding: 0 var(--tag-pad);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--tag-bg);
+  font: 700 var(--text-ui)/1.3 var(--font-sans);
+}
+
+.tag--yellow { --tag-bg: var(--color-yellow); }
+.tag--orange { --tag-bg: var(--color-orange); }
+.tag--teal { --tag-bg: var(--color-teal); }
+.tag--pink { --tag-bg: var(--color-pink); }
+.tag--blue { --tag-bg: var(--color-blue); }
