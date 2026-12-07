@@ -1,4 +1,4 @@
-/* Education: one bordered panel; the ink gap between cells draws the dividers. */
+/* Education: one bordered panel. Stacked cells get straight dividers, side-by-side ones left-pointing chevrons. */
 .education__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -54,5 +54,30 @@
 @container (min-width: 1000px) {
   .education__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    background-color: var(--color-paper);
+  }
+
+  .education__item {
+    position: relative;
+    padding-block: var(--space-l);
+  }
+
+  .education__item:not(:first-child) {
+    padding-left: calc(var(--card-pad) + var(--space-l) / 2);
+  }
+
+  .education__item:not(:last-child) {
+    padding-right: calc(var(--card-pad) + var(--space-l) / 2);
+  }
+
+  .education__item + .education__item::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--space-l) / -2);
+    width: var(--space-l);
+    background-color: var(--color-ink);
+    clip-path: polygon(calc(100% - var(--border)) 0, 100% 0, var(--border) 50%, 100% 100%, calc(100% - var(--border)) 100%, 0 50%);
   }
 }
