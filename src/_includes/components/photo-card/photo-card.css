@@ -7,6 +7,13 @@
   padding-bottom: 0;
 }
 
+/* Stacked cards: a lower photo, so the About card comes up closer to the first screen. */
+@media (width < 1000px) {
+  .photo-card {
+    min-height: 260px;
+  }
+}
+
 .photo-card__arch {
   flex: 1 1 auto;
   width: 58%;

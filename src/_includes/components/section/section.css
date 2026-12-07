@@ -2,8 +2,8 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-top: 56px;
+  gap: var(--gap);
+  padding-top: var(--space-section);
 
   /* Anchor jumps leave a little air above the title. */
   scroll-margin-top: 16px;

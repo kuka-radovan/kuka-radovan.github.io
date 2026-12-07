@@ -4,6 +4,25 @@
 {% js %}{% include "components/site-header/site-header.js" %}{% endjs %}
 <header class="site-header">
   <nav class="site-nav" aria-label="{{ t.nav.label }}">
+    {#- Small screens: the section links move into a disclosure menu, left of the bar #}
+    <details class="site-menu">
+      <summary class="site-menu__toggle">
+        <span class="visually-hidden">{{ t.nav.menu }}</span>
+        <svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path class="site-menu__line site-menu__line--top" d="M3 6h20"/>
+          <path class="site-menu__line site-menu__line--middle" d="M3 13h20"/>
+          <path class="site-menu__line site-menu__line--bottom" d="M3 20h20"/>
+        </svg>
+      </summary>
+      <div class="site-menu__panel">
+        <ul class="site-menu__links">
+          {%- for item in t.nav.items %}
+          <li><a class="site-menu__link" href="{{ item.href }}"><span class="site-nav__marker">{{ item.label }}</span><span class="site-menu__arrow" aria-hidden="true">→</span></a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </details>
+
     <div class="site-nav__bar">
       <ul class="site-nav__links">
         {%- for item in t.nav.items %}
@@ -23,23 +42,5 @@
         {%- endfor %}
       </ul>
     </div>
-
-    {#- Small screens: the section links and the contact button move into a disclosure menu #}
-    <details class="site-menu">
-      <summary class="site-menu__toggle">
-        <span class="visually-hidden">{{ t.nav.menu }}</span>
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
-          <path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </summary>
-      <div class="site-menu__panel">
-        <ul class="site-menu__links">
-          {%- for item in t.nav.items %}
-          <li><a class="site-menu__link" href="{{ item.href }}"><span class="site-nav__marker">{{ item.label }}</span><span class="site-menu__arrow" aria-hidden="true">→</span></a></li>
-          {%- endfor %}
-        </ul>
-        <a class="button button--accent" href="{{ t.nav.contact.href }}">{{ t.nav.contact.label }}</a>
-      </div>
-    </details>
   </nav>
 </header>

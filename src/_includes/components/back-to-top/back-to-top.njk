@@ -1,0 +1,8 @@
+{% css %}{% include "components/back-to-top/back-to-top.css" %}{% endcss %}
+{% js %}{% include "components/back-to-top/back-to-top.js" %}{% endjs %}
+{#- "#top" scrolls to the top of the page without any script; JS only decides when the button shows #}
+<a class="back-to-top" href="#top" aria-label="{{ i18n[lang].backToTop }}">
+  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+    <path d="M11 19V4M4 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>

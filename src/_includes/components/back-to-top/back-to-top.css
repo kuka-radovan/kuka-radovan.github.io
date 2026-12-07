@@ -1,0 +1,48 @@
+/* Back to top: a round floating button that shows once the hero is scrolled out of view. */
+.back-to-top {
+  --button-size: var(--site-header-height);
+  --button-inset: calc(var(--page-pad) + var(--space-m));
+
+  position: fixed;
+  right: var(--button-inset);
+  bottom: var(--button-inset);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-size);
+  height: var(--button-size);
+  border: var(--border) solid var(--color-ink);
+  border-radius: 50%;
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+
+  /* Hidden from the first paint; at the top of the page there is nowhere to go. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--space-m));
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease-out),
+    visibility 0s 0.25s;
+}
+
+.back-to-top[data-visible] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.back-to-top[data-visible]:hover {
+  transform: translateY(-2px);
+}
+
+/* Without JavaScript nothing tracks the scroll, so the button simply stays. */
+@media (scripting: none) {
+  .back-to-top {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}

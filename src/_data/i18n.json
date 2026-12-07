@@ -7,8 +7,8 @@
       "language": "Jazyk",
       "items": [
         {
-          "label": "O mne",
-          "href": "#about"
+          "label": "Technológie",
+          "href": "#skills"
         },
         {
           "label": "Služby",
@@ -97,6 +97,7 @@
     "footer": {
       "rights": "Všetky práva vyhradené."
     },
+    "backToTop": "Späť hore",
     "cv": {
       "label": "Stiahni CV",
       "note": "PDF · SK / EN"
@@ -110,8 +111,8 @@
       "language": "Language",
       "items": [
         {
-          "label": "About",
-          "href": "#about"
+          "label": "Technologies",
+          "href": "#skills"
         },
         {
           "label": "Services",
@@ -200,6 +201,7 @@
     "footer": {
       "rights": "All rights reserved."
     },
+    "backToTop": "Back to top",
     "cv": {
       "label": "Download CV",
       "note": "PDF · SK / EN"

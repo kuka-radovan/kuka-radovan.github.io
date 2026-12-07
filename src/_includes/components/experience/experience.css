@@ -9,11 +9,11 @@
 }
 
 .experience__job {
-  --period-width: 200px;
+  --period-width: 150px;
   --marker-size: 26px;
   --marker-offset: 2px;
   --column-gap: 22px;
-  --job-space: var(--space-xl);
+  --job-space: 32px;
 
   display: grid;
   grid-template-columns: var(--period-width) var(--marker-size) minmax(0, 1fr);
@@ -24,8 +24,7 @@
 .experience__period {
   padding-top: var(--marker-offset);
   font: 800 var(--text-ui-large)/1.1 var(--font-sans);
-  font-stretch: 118%;
-  text-transform: uppercase;
+  font-stretch: 112%;
   white-space: nowrap;
 }
 
@@ -185,17 +184,10 @@
   transform: rotate(180deg);
 }
 
-@container (min-width: 1100px) {
-  .experience__job {
-    --period-width: 260px;
-  }
-}
-
 /* Narrow: the years move above the job, the timeline stays on the left. */
 @container (max-width: 700px) {
   .experience__job {
     --column-gap: 16px;
-    --job-space: 32px;
     --row-gap: 8px;
 
     grid-template-columns: var(--marker-size) minmax(0, 1fr);

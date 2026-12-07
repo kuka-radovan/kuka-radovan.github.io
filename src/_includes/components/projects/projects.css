@@ -71,7 +71,6 @@
   padding: 14px;
   border-radius: 20px;
   font: 800 var(--text-sticker-note)/1.3 var(--font-sans);
-  text-transform: uppercase;
   transform: rotate(-4deg);
 }
 
@@ -120,6 +119,10 @@
 
 /* Phones: no room beside the text, so the screenshot stays in the bottom corner. */
 @container (max-width: 699px) {
+  .projects__card {
+    min-height: 320px;
+  }
+
   .projects__card:nth-child(n) .projects__shot {
     top: auto;
     height: calc(42% + 28px);
