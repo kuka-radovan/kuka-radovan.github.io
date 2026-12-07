@@ -1,0 +1,6 @@
+{% css %}{% include "components/site-footer/site-footer.css" %}{% endcss %}
+{% js %}{% include "components/site-footer/site-footer.js" %}{% endjs %}
+<footer class="site-footer">
+  {#- The build year is the no-JS fallback; site-footer.js swaps in the visitor's current year #}
+  <p>© <span class="site-footer__year">{{ currentYear }}</span> {{ site.name }}. {{ i18n[lang].footer.rights }}</p>
+</footer>

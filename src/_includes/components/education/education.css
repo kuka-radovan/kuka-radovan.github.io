@@ -1,0 +1,59 @@
+/* Education: one bordered panel; the ink gap between cells draws the dividers. */
+.education__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--border);
+  overflow: hidden;
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background-color: var(--color-ink);
+}
+
+.education__item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: var(--card-pad);
+  background-color: var(--color-paper);
+}
+
+.education__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--space-m);
+}
+
+.education__level {
+  font: 700 var(--text-ui-large)/1.3 var(--font-sans);
+}
+
+.education__period {
+  font: 800 var(--text-ui-large)/1.1 var(--font-sans);
+  font-stretch: 118%;
+  text-transform: uppercase;
+}
+
+.education__field {
+  font: 800 var(--text-card-title)/1.1 var(--font-sans);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.education__school {
+  margin-top: -4px;
+  font: 700 var(--text-ui-large)/1.3 var(--font-sans);
+}
+
+.education__note {
+  font: 450 var(--text-body)/1.55 var(--font-sans);
+}
+
+@container (min-width: 1000px) {
+  .education__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

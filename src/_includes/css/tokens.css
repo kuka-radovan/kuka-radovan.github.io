@@ -27,7 +27,8 @@
   --text-stat-label: clamp(16px, min(1.35cqw, calc(2 * var(--fit))), 19px);
   --text-body: clamp(15px, min(1.15cqw, calc(1.7 * var(--fit))), 17px); /* running text */
   --text-ui: 14px; /* nav, buttons */
-  --text-ui-large: 16px; /* nav links, mobile menu, skill chips */
+  --text-ui-large: 16px; /* mobile menu, skill chips */
+  --text-nav: clamp(14px, 1.3cqw, 16px); /* header links, shrink so more of them fit */
   --text-sticker: 17px; /* CV sticker */
   --text-sticker-note: 13px;
 

@@ -1,0 +1,19 @@
+{%- set t = i18n[lang].education -%}
+{% css %}{% include "components/section/section.css" %}{% endcss %}
+{% css %}{% include "components/education/education.css" %}{% endcss %}
+<section class="section education" id="education" aria-labelledby="education-title">
+  <h2 class="section__title" id="education-title">{{ t.title }}</h2>
+  <div class="education__grid">
+    {%- for item in education.items %}
+    <article class="education__item">
+      <div class="education__meta">
+        <span class="education__level">{{ item.level[lang] }}</span>
+        <span class="education__period">{{ item.period }}</span>
+      </div>
+      <h3 class="education__field">{{ item.field[lang] }}</h3>
+      <p class="education__school">{{ item.school[lang] }}</p>
+      <p class="education__note">{{ item.note[lang] }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>

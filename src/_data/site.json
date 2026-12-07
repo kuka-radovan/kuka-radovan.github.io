@@ -23,6 +23,7 @@
   "photo": null,
   "cv": null,
   "openToWork": true,
+  "email": "hello@example.com",
   "social": [
     { "label": "GitHub", "url": "https://github.com/kuka-radovan" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/radovan-kuka/" }

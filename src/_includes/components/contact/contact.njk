@@ -1,0 +1,18 @@
+{%- set t = i18n[lang].contact -%}
+{% css %}{% include "components/section/section.css" %}{% endcss %}
+{% css %}{% include "components/card/card.css" %}{% endcss %}
+{% css %}{% include "components/button/button.css" %}{% endcss %}
+{% css %}{% include "components/contact/contact.css" %}{% endcss %}
+{% js %}{% include "components/contact/contact.js" %}{% endjs %}
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="card card--orange contact__card">
+    <h2 class="section__title contact__title" id="contact-title">{{ t.title }}</h2>
+    <p class="contact__text">{{ t.text }}</p>
+    <ul class="contact__actions">
+      <li><button class="button button--ink contact__email" type="button" data-email="{{ site.email | obfuscateEmail }}">{{ t.email }} <span class="button__icon" aria-hidden="true">→</span></button></li>
+      {%- for profile in site.social %}
+      <li><a class="button" href="{{ profile.url }}" rel="me">{{ profile.label }} <span class="button__icon" aria-hidden="true">↗</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
