@@ -2,24 +2,24 @@
   "items": [
     {
       "level": { "sk": "Inžinierske štúdium", "en": "Master's degree" },
-      "period": "[2014 – 2016]",
-      "field": { "sk": "[Odbor, inžinierske štúdium]", "en": "[Field, master's studies]" },
-      "school": { "sk": "[Univerzita / fakulta]", "en": "[University / faculty]" },
-      "note": { "sk": "[Zameranie alebo téma diplomovej práce.]", "en": "[Specialization or master's thesis topic.]" }
+      "period": "2011 – 2013",
+      "field": { "sk": "Softvérové inžinierstvo", "en": "Software Engineering" },
+      "school": { "sk": "Fakulta informatiky a informačných technológií, Slovenská technická univerzita", "en": "Faculty of Informatics and Information Technologies, Slovak University of Technology" },
+      "note": { "sk": "Diplomová práca: Rozpoznávanie gest", "en": "Diploma thesis: Gesture recognition" }
     },
     {
       "level": { "sk": "Bakalárske štúdium", "en": "Bachelor's degree" },
-      "period": "[2011 – 2014]",
-      "field": { "sk": "[Odbor, bakalárske štúdium]", "en": "[Field, bachelor's studies]" },
-      "school": { "sk": "[Univerzita / fakulta]", "en": "[University / faculty]" },
-      "note": { "sk": "[Zameranie alebo téma bakalárskej práce.]", "en": "[Specialization or bachelor's thesis topic.]" }
+      "period": "2007 – 2011",
+      "field": { "sk": "Informatika", "en": "Informatics" },
+      "school": { "sk": "Fakulta informatiky a informačných technológií, Slovenská technická univerzita", "en": "Faculty of Informatics and Information Technologies, Slovak University of Technology" },
+      "note": { "sk": "Bakalárska práca: Stereo metódy trojrozmernej rekonštrukcie", "en": "Bachelor thesis: Stereo methods of three-dimensional reconstruction" }
     },
     {
       "level": { "sk": "Stredná škola", "en": "Secondary school" },
-      "period": "[2007 – 2011]",
-      "field": { "sk": "[Gymnázium, zameranie]", "en": "[Grammar school, specialization]" },
-      "school": { "sk": "[Názov školy, mesto]", "en": "[School name, city]" },
-      "note": { "sk": "[Krátka poznámka, napr. maturitné predmety.]", "en": "[Short note, e.g. final exam subjects.]" }
+      "period": "2003 – 2007",
+      "field": { "sk": "Stredné všeobecné vzdelanie", "en": "General secondary education" },
+      "school": { "sk": "Gymnázium Viliama Paulinyho-Tótha, Martin", "en": "Gymnázium Viliama Paulinyho-Tótha, Martin" },
+      "note": { "sk": "Ukončené maturitnou skúškou.", "en": "Completed with the school-leaving exam (maturita)." }
     }
   ]
 }
