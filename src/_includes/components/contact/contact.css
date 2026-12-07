@@ -1,14 +1,16 @@
 /* Contact: one big colored card that closes the page. */
 .contact__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-l);
-  padding: clamp(24px, 4cqw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+  padding: var(--space-xl) clamp(24px, 4cqw, 48px);
 }
 
 .contact__title {
   padding: 0;
+  font-size: var(--text-cta);
+  line-height: 0.95;
+  white-space: pre-line;
 }
 
 .contact__text {
@@ -19,6 +21,7 @@
 .contact__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
 }
 
@@ -30,5 +33,28 @@
 @media (scripting: none) {
   .contact__email {
     display: none;
+  }
+}
+
+@container (min-width: 800px) {
+  .contact__card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-xl);
+  }
+
+  .contact__title {
+    grid-column: 1 / -1;
+  }
+
+  .contact__actions {
+    align-self: end;
+  }
+}
+
+@container (width < 800px) {
+  .contact__actions li:first-child {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
   }
 }
