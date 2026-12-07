@@ -21,6 +21,10 @@
         {
           "label": "Projekty",
           "href": "#projects"
+        },
+        {
+          "label": "Odporúčania",
+          "href": "#recommendations"
         }
       ],
       "contact": {
@@ -74,6 +78,11 @@
       "caseStudy": "Case study",
       "screenshot": "[screenshot projektu]"
     },
+    "recommendations": {
+      "title": "Odporúčania",
+      "all": "Všetky na LinkedIne",
+      "listLabel": "Odporúčania, posúvajte do strany"
+    },
     "cv": {
       "label": "Stiahni CV",
       "note": "PDF · SK / EN"
@@ -101,6 +110,10 @@
         {
           "label": "Projects",
           "href": "#projects"
+        },
+        {
+          "label": "Recommendations",
+          "href": "#recommendations"
         }
       ],
       "contact": {
@@ -153,6 +166,11 @@
       "title": "Projects",
       "caseStudy": "Case study",
       "screenshot": "[project screenshot]"
+    },
+    "recommendations": {
+      "title": "Recommendations",
+      "all": "All on LinkedIn",
+      "listLabel": "Recommendations, scroll sideways"
     },
     "cv": {
       "label": "Download CV",

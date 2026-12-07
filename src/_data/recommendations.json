@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "quote": {
+        "sk": "[Citát z odporúčania: konkrétny výsledok, ktorý klient dosiahol.]",
+        "en": "[Quote from a recommendation: a concrete result the client achieved.]"
+      },
+      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
+      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+    },
+    {
+      "quote": {
+        "sk": "[Krátke druhé odporúčanie, jedna-dve vety.]",
+        "en": "[Short second recommendation, one or two sentences.]"
+      },
+      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
+      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+    },
+    {
+      "quote": {
+        "sk": "[Krátke tretie odporúčanie, jedna-dve vety.]",
+        "en": "[Short third recommendation, one or two sentences.]"
+      },
+      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
+      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+    },
+    {
+      "quote": {
+        "sk": "[Najdôležitejšia veta z dlhšieho odporúčania.]",
+        "en": "[The key sentence of a longer recommendation.]"
+      },
+      "detail": {
+        "sk": "[Zvyšok odporúčania menším písmom: čo sme spolu riešili, ako prebiehala spolupráca a čo sa vďaka nej zmenilo.]",
+        "en": "[The rest of the recommendation in smaller type: what we worked on, how it went and what changed because of it.]"
+      },
+      "name": { "sk": "[Meno Priezvisko]", "en": "[Full name]" },
+      "role": { "sk": "[Pozícia, firma]", "en": "[Role, company]" }
+    }
+  ]
+}
