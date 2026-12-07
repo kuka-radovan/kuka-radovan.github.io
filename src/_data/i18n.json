@@ -25,6 +25,10 @@
         {
           "label": "Odporúčania",
           "href": "#recommendations"
+        },
+        {
+          "label": "Vzdelanie",
+          "href": "#education"
         }
       ],
       "contact": {
@@ -83,6 +87,17 @@
       "all": "Všetky na LinkedIne",
       "listLabel": "Odporúčania, posúvajte do strany"
     },
+    "education": {
+      "title": "Vzdelanie"
+    },
+    "contact": {
+      "title": "Spravme to spolu",
+      "text": "Máš projekt, tím, ktorý treba posilniť, alebo len otázku? Napíš mi a ozvem sa.",
+      "email": "Napíš mi e-mail"
+    },
+    "footer": {
+      "rights": "Všetky práva vyhradené."
+    },
     "cv": {
       "label": "Stiahni CV",
       "note": "PDF · SK / EN"
@@ -114,6 +129,10 @@
         {
           "label": "Recommendations",
           "href": "#recommendations"
+        },
+        {
+          "label": "Education",
+          "href": "#education"
         }
       ],
       "contact": {
@@ -171,6 +190,17 @@
       "title": "Recommendations",
       "all": "All on LinkedIn",
       "listLabel": "Recommendations, scroll sideways"
+    },
+    "education": {
+      "title": "Education"
+    },
+    "contact": {
+      "title": "Let's work together",
+      "text": "Got a project, a team that needs a hand, or just a question? Drop me a line and I'll get back to you.",
+      "email": "Email me"
+    },
+    "footer": {
+      "rights": "All rights reserved."
     },
     "cv": {
       "label": "Download CV",
