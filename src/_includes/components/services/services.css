@@ -29,9 +29,10 @@
   }
 }
 
-/* Phones: one card per row. */
+/* Phones: one card per row, packed closer so the list stays short. */
 @container (max-width: 600px) {
   .services__list {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
   }
 }

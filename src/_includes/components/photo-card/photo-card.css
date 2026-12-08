@@ -32,7 +32,10 @@
   object-position: top center;
 }
 
-/* Download CV: a tilted sticker that sticks out over the card's left edge. */
+/*
+ * Download CV: a tilted sticker that sticks out over the card's left edge.
+ * Sized in em of its label, so the whole sticker scales with --text-sticker.
+ */
 .photo-card__cv {
   position: absolute;
   left: -14px;
@@ -40,9 +43,10 @@
   z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: 10px 22px 10px 12px;
+  gap: 0.7em;
+  min-height: max(var(--tap-target), 3.75em);
+  padding: 0.6em 1.3em 0.6em 0.7em;
+  font-size: var(--text-sticker);
   border: var(--border) solid var(--color-ink);
   border-radius: 20px;
   background-color: var(--color-teal);
@@ -76,11 +80,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 2.5em;
+  height: 2.5em;
   border-radius: 50%;
   background-color: var(--color-ink);
   color: var(--color-teal);
+}
+
+.photo-card__cv-icon svg {
+  width: 52%;
+  height: 52%;
 }
 
 .photo-card__cv-text {
