@@ -17,6 +17,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("currentYear", new Date().getFullYear());
 
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
+  eleventyConfig.addPassthroughCopy({ "src/files": "files" });
   eleventyConfig.addPassthroughCopy({
     [`${fonts}/archivo-latin-standard-normal.woff2`]: "fonts/archivo-latin-standard-normal.woff2",
     [`${fonts}/archivo-latin-ext-standard-normal.woff2`]: "fonts/archivo-latin-ext-standard-normal.woff2",

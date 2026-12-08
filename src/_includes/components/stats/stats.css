@@ -47,9 +47,9 @@
   font: 700 var(--text-stat-label)/1.2 var(--font-sans);
 }
 
-/* Small screens: the number shrinks a little. */
+/* Small screens: the label wraps under the number, so the number has room to grow. */
 @media (width < 600px) {
   .stat__value {
-    font-size: calc(0.8 * var(--text-stat));
+    font-size: calc(1.35 * var(--text-stat));
   }
 }

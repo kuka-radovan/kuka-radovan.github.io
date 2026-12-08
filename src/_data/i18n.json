@@ -101,7 +101,7 @@
     "backToTop": "Späť hore",
     "cv": {
       "label": "Stiahni CV",
-      "note": "PDF · SK / EN"
+      "note": "PDF · EN"
     }
   },
   "en": {
@@ -206,7 +206,7 @@
     "backToTop": "Back to top",
     "cv": {
       "label": "Download CV",
-      "note": "PDF · SK / EN"
+      "note": "PDF · EN"
     }
   }
 }

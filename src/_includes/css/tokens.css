@@ -32,8 +32,8 @@
   --text-ui: 14px; /* nav, buttons */
   --text-ui-large: 16px; /* mobile menu, skill chips */
   --text-nav: clamp(14px, 1.3cqw, 16px); /* header links, shrink so more of them fit */
-  --text-sticker: 17px; /* CV sticker */
-  --text-sticker-note: 13px;
+  --text-sticker: clamp(14px, min(1.4cqw, calc(1.9 * var(--fit))), 17px); /* CV sticker */
+  --text-sticker-note: clamp(11px, min(1.05cqw, calc(1.45 * var(--fit))), 13px);
 
   /* Borders and radii */
   --border: 3px;
