@@ -6,15 +6,16 @@
 {% css %}{% include "components/experience/experience.css" %}{% endcss %}
 {% js %}{% include "components/experience/experience.js" %}{% endjs %}
 
-{%- macro job(item, lang, categories) %}
-<li class="experience__job experience__job--{{ item.color }}">
-  <p class="experience__period">{{ item.period[lang] }}</p>
+{%- macro job(entry, lang, categories) %}
+{%- set item = entry.position %}
+<li class="experience__job experience__job--{{ item.color }}{% if entry.sameCompany %} experience__job--same-company{% endif %}">
+  {%- if not entry.sameCompany %}
+  <p class="experience__company">{{ entry.company[lang] }}</p>
+  {%- endif %}
+  <p class="experience__period">{{ item.period }}{% if item.isCurrent %} – {{ i18n[lang].experience.present }}{% endif %}</p>
   <span class="experience__marker" aria-hidden="true"></span>
   <div class="experience__body">
-    <div>
-      <h3 class="experience__role">{{ item.role[lang] }}</h3>
-      <p class="experience__company">{{ item.company[lang] }}</p>
-    </div>
+    <h3 class="experience__role">{{ item.role }}</h3>
     <p class="experience__text">{{ item.text[lang] }}</p>
     <ul class="experience__points">
       {%- for point in item.points %}
@@ -30,21 +31,29 @@
 </li>
 {%- endmacro %}
 
-{%- set olderCount = experience.items.length - experience.visibleCount %}
+{#- `position` is one object, or a list when there were more positions at the employer. #}
+{%- set jobs = [] %}
+{%- for employer in experience.items %}
+  {%- set positions = employer.position if employer.position.length else [employer.position] %}
+  {%- for position in positions %}
+    {%- set _ = jobs.push({ position: position, company: employer.company, sameCompany: not loop.first }) %}
+  {%- endfor %}
+{%- endfor %}
+{%- set olderCount = jobs.length - experience.visibleCount %}
 <section class="section experience" id="experience" aria-labelledby="experience-title">
   <h2 class="section__title" id="experience-title">{{ t.title }}</h2>
   <div class="card experience__panel">
     <ol class="experience__list">
-      {%- for item in experience.items %}{% if loop.index0 < experience.visibleCount %}
-      {{- job(item, lang, skills.categories) }}
+      {%- for entry in jobs %}{% if loop.index0 < experience.visibleCount %}
+      {{- job(entry, lang, skills.categories) }}
       {%- endif %}{% endfor %}
     </ol>
     {%- if olderCount > 0 %}
     <div class="experience__older" id="experience-older" data-collapsed>
       <div class="experience__clip">
         <ol class="experience__list" start="{{ experience.visibleCount + 1 }}">
-          {%- for item in experience.items %}{% if loop.index0 >= experience.visibleCount %}
-          {{- job(item, lang, skills.categories) }}
+          {%- for entry in jobs %}{% if loop.index0 >= experience.visibleCount %}
+          {{- job(entry, lang, skills.categories) }}
           {%- endif %}{% endfor %}
         </ol>
       </div>

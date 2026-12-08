@@ -6,7 +6,7 @@
   <h2 class="section__title" id="services-title">{{ t.title }}</h2>
   <ul class="services__list">
     {%- for service in services.items %}
-    <li class="card card--{{ service.color }} services__card">
+    <li class="card services__card">
       <h3 class="services__title">{{ service.title[lang] }}</h3>
       <p class="services__text">{{ service.text[lang] }}</p>
     </li>

@@ -50,9 +50,9 @@
     "about": {
       "title": "O mne",
       "paragraphs": [
-        "Pomáham firmám premeniť zložité požiadavky na rýchle, spoľahlivé a príjemné webové aplikácie.",
-        "Mám za sebou 15+ rokov vo fintechu, telekomunikáciách, poisťovníctve a enterprise prostredí, od platobného systému medzi bankami v reálnom čase po micro-frontend architektúry veľkých systémov.",
-        "Viem byť vývojár, architekt aj líder tímu, podľa toho, čo projekt práve potrebuje."
+        "Pomáham firmám premeniť zložité požiadavky na rýchle, spoľahlivé a používateľsky príťažlivé webové a mobilné aplikácie.",
+        "Mám viac ako 15 rokov skúseností zo súkromného aj verejného sektora, vrátane oblasti fintechu, telekomunikácií a poisťovníctva, od menších projektov až po rozsiahle enterprise systémy.",
+        "Pôsobil som ako vývojár, architekt, líder tímu aj product owner."
       ]
     },
     "skills": {
@@ -73,6 +73,7 @@
     },
     "experience": {
       "title": "Skúsenosti",
+      "present": "dnes",
       "showOlder": "Zobraziť staršie",
       "showLess": "Zobraziť menej"
     },
@@ -154,9 +155,9 @@
     "about": {
       "title": "About me",
       "paragraphs": [
-        "I help companies turn complex requirements into fast, reliable web applications that are a pleasure to use.",
-        "I bring 15+ years in fintech, telco, insurance and enterprise, from a real-time bank-to-bank payment system to micro-frontend architectures for large-scale systems.",
-        "I can be the developer, the architect or the team lead, whatever the project needs right now."
+        "I help companies turn complex requirements into fast, reliable web and mobile applications that are a pleasure to use.",
+        "I have 15+ years of experience in both the private and public sectors, including fintech, telco and insurance, from smaller projects to large enterprise systems.",
+        "I have worked as a developer, architect, team lead and product owner."
       ]
     },
     "skills": {
@@ -177,6 +178,7 @@
     },
     "experience": {
       "title": "Experience",
+      "present": "Present",
       "showOlder": "Show older",
       "showLess": "Show less"
     },

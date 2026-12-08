@@ -1,220 +1,503 @@
 {
-  "visibleCount": 4,
+  "visibleCount": 5,
   "items": [
     {
-      "color": "orange",
-      "period": {
-        "sk": "[2022 – dnes]",
-        "en": "[2022 – present]"
-      },
-      "role": {
-        "sk": "[Senior frontend vývojár / Team lead]",
-        "en": "[Senior Frontend Developer / Team Lead]"
-      },
       "company": {
-        "sk": "[Firma] · [mesto alebo remote]",
-        "en": "[Company] · [city or remote]"
+        "sk": "Backstage Technology",
+        "en": "Backstage Technology"
       },
-      "text": {
-        "sk": "[Popis pozície: na akom produkte, v akom tíme a s akým rozsahom zodpovednosti.]",
-        "en": "[Role description: which product, which team and what responsibilities.]"
-      },
-      "points": [
+      "position": [
         {
-          "sk": "[napr. vedenie tímu 0 vývojárov, code review a mentoring]",
-          "en": "[e.g. leading a team of 0 developers, code review and mentoring]"
+          "color": "orange",
+          "period": "03/2025",
+          "isCurrent": true,
+          "role": "Product Owner",
+          "text": {
+            "sk": "Zodpovednosť za kompletné dodanie národného systému environmentálneho reportingu pre Srbsko. Systém slúži na evidenciu a vykazovanie zdrojov znečistenia v súlade s legislatívou.",
+            "en": "Owned end-to-end delivery of Serbia's national environmental reporting system for tracking and reporting pollution sources in line with regulations."
+          },
+          "points": [
+            {
+              "sk": "Definovanie produktovej vízie",
+              "en": "Defined the product vision"
+            },
+            {
+              "sk": "Riadenie požiadaviek stakeholderov",
+              "en": "Managed stakeholder requirements"
+            },
+            {
+              "sk": "Vedenie vývojového tímu pri implementácii",
+              "en": "Guided the development team through implementation"
+            }
+          ],
+          "tags": [
+            {
+              "label": "Product ownership",
+              "category": "ld"
+            },
+            {
+              "label": "Stakeholder management",
+              "category": "ld"
+            },
+            {
+              "label": "Business analysis",
+              "category": "ld"
+            },
+            {
+              "label": "Scrum",
+              "category": "ld"
+            }
+          ]
         },
         {
-          "sk": "[napr. architektúra frontendu a výber technológií]",
-          "en": "[e.g. frontend architecture and technology choices]"
-        },
-        {
-          "sk": "[napr. spolupráca s produktom na priorizácii backlogu]",
-          "en": "[e.g. prioritizing the backlog with product]"
-        }
-      ],
-      "tags": [
-        {
-          "label": "[React]",
-          "category": "fe"
-        },
-        {
-          "label": "[TypeScript]",
-          "category": "fe"
-        },
-        {
-          "label": "[Node.js]",
-          "category": "be"
+          "color": "yellow",
+          "period": "09/2024 – 03/2025",
+          "role": "Frontend Team Lead",
+          "text": {
+            "sk": "Vedenie frontend tímu na viacerých projektoch pre globálnych klientov s dôrazom na škálovateľnú architektúru, znovupoužiteľné komponenty a kvalitné UI.",
+            "en": "Led the frontend team across multiple projects for global clients, focusing on scalable architecture, reusable components and high-quality UI."
+          },
+          "points": [
+            {
+              "sk": "Usmerňovanie technologických rozhodnutí",
+              "en": "Guided technology decisions"
+            },
+            {
+              "sk": "Zosúladenie dodávok s očakávaniami klientov a modernými frontend štandardmi",
+              "en": "Aligned delivery with client expectations and modern frontend standards"
+            }
+          ],
+          "tags": [
+            {
+              "label": "Team leading",
+              "category": "ld"
+            },
+            {
+              "label": "Frontend architecture",
+              "category": "fe"
+            },
+            {
+              "label": "Vue.js",
+              "category": "fe"
+            },
+            {
+              "label": "Communication",
+              "category": "ld"
+            }
+          ]
         }
       ]
     },
     {
-      "color": "yellow",
-      "period": {
-        "sk": "[2020 – 2022]",
-        "en": "[2020 – 2022]"
-      },
-      "role": {
-        "sk": "[Full-stack vývojár]",
-        "en": "[Full-stack Developer]"
-      },
       "company": {
-        "sk": "[Firma] · [mesto alebo remote]",
-        "en": "[Company] · [city or remote]"
+        "sk": "Embeddable",
+        "en": "Embeddable"
       },
-      "text": {
-        "sk": "[Popis pozície: čo tím staval a aká bola tvoja rola v ňom.]",
-        "en": "[Role description: what the team built and what your part was.]"
-      },
-      "points": [
-        {
-          "sk": "[napr. vývoj nových funkcií od návrhu po nasadenie]",
-          "en": "[e.g. building new features from design to release]"
+      "position": {
+        "color": "yellow",
+        "period": "05/2024 – 08/2024",
+        "role": "User Interface Engineer",
+        "text": {
+          "sk": "Krátkodobá expertná spolupráca na urýchlení vývoja knižnice UI komponentov.",
+          "en": "Brought in as a short-term expert to speed up delivery of the UI component library."
         },
-        {
-          "sk": "[napr. návrh UI a budovanie dizajn systému]",
-          "en": "[e.g. UI design and building a design system]"
-        },
-        {
-          "sk": "[napr. zlepšenie výkonu alebo kvality, s číslom]",
-          "en": "[e.g. a performance or quality gain, with a number]"
-        }
-      ],
-      "tags": [
-        {
-          "label": "[JavaScript]",
-          "category": "fe"
-        },
-        {
-          "label": "[Vue]",
-          "category": "fe"
-        },
-        {
-          "label": "[PostgreSQL]",
-          "category": "be"
-        }
-      ]
+        "points": [
+          {
+            "sk": "Vylepšenie interného UI kitu",
+            "en": "Improved the internal UI kit"
+          },
+          {
+            "sk": "Návrh a implementácia vlastnej kontingenčnej tabuľky s dôrazom na konfigurovateľnosť a flexibilitu",
+            "en": "Designed and implemented a custom pivot table component built for high configurability and flexibility"
+          }
+        ],
+        "tags": [
+          {
+            "label": "React.js",
+            "category": "fe"
+          },
+          {
+            "label": "UI",
+            "category": "fe"
+          },
+          {
+            "label": "UX",
+            "category": "fe"
+          },
+          {
+            "label": "Component library",
+            "category": "fe"
+          }
+        ]
+      }
     },
     {
-      "color": "teal",
-      "period": {
-        "sk": "[2018 – 2020]",
-        "en": "[2018 – 2020]"
-      },
-      "role": {
-        "sk": "[Frontend vývojár]",
-        "en": "[Frontend Developer]"
-      },
       "company": {
-        "sk": "[Firma] · [mesto alebo remote]",
-        "en": "[Company] · [city or remote]"
+        "sk": "Everifin",
+        "en": "Everifin"
       },
-      "text": {
-        "sk": "[Popis pozície: typ projektov a klientov.]",
-        "en": "[Role description: kind of projects and clients.]"
-      },
-      "points": [
-        {
-          "sk": "[napr. kódovanie responzívnych webov podľa dizajnu]",
-          "en": "[e.g. building responsive websites from designs]"
+      "position": {
+        "color": "teal",
+        "period": "08/2019 – 10/2023",
+        "role": "Senior Full-stack Developer",
+        "text": {
+          "sk": "Zakladajúci zamestnanec a spoluautor open banking platformy Everifin, ktorá cez PSD2 API agreguje finančné dáta z európskych bánk.",
+          "en": "Founding employee and co-author of the Everifin open banking platform, which aggregates financial data from European banks via PSD2 APIs."
         },
-        {
-          "sk": "[napr. prístupnosť a SEO]",
-          "en": "[e.g. accessibility and SEO]"
-        },
-        {
-          "sk": "[napr. komunikácia s klientmi]",
-          "en": "[e.g. talking to clients]"
-        }
-      ],
-      "tags": [
-        {
-          "label": "[HTML/CSS]",
-          "category": "fe"
-        },
-        {
-          "label": "[JavaScript]",
-          "category": "fe"
-        }
-      ]
+        "points": [
+          {
+            "sk": "Vedenie frontend vývoja multibankingovej aplikácie na správu všetkých účtov v bankách EÚ na jednom mieste",
+            "en": "Led frontend development of a multibanking app for managing all EU bank accounts in one place"
+          },
+          {
+            "sk": "Návrh architektúry integračnej vrstvy na rýchle a efektívne napojenie tisícok bánk z celej EÚ",
+            "en": "Designed the architecture of an integration layer for fast, efficient onboarding of thousands of banks across the EU"
+          },
+          {
+            "sk": "Spolupráca na vývoji platobnej brány pre okamžité platby medzi bankami",
+            "en": "Helped build a paygate system for instant bank-to-bank payments"
+          }
+        ],
+        "tags": [
+          {
+            "label": "Open banking",
+            "category": "be"
+          },
+          {
+            "label": "PSD2",
+            "category": "be"
+          },
+          {
+            "label": "Payments",
+            "category": "be"
+          },
+          {
+            "label": "TypeScript",
+            "category": "be"
+          },
+          {
+            "label": "Node.js",
+            "category": "be"
+          },
+          {
+            "label": "Vue.js",
+            "category": "fe"
+          }
+        ]
+      }
     },
     {
-      "color": "pink",
-      "period": {
-        "sk": "[2016 – 2018]",
-        "en": "[2016 – 2018]"
-      },
-      "role": {
-        "sk": "[Webový vývojár]",
-        "en": "[Web Developer]"
-      },
       "company": {
-        "sk": "[Firma] · [mesto alebo remote]",
-        "en": "[Company] · [city or remote]"
+        "sk": "Orange",
+        "en": "Orange"
       },
-      "text": {
-        "sk": "[Popis pozície: čo bolo náplňou práce.]",
-        "en": "[Role description: what the work involved.]"
-      },
-      "points": [
-        {
-          "sk": "[napr. správa a vývoj firemného webu]",
-          "en": "[e.g. running and developing the company website]"
+      "position": {
+        "color": "yellow",
+        "period": "05/2018 – 08/2019",
+        "role": "Senior Frontend Developer",
+        "text": {
+          "sk": "Vývoj zákazníckej zóny (e-care), v ktorej si zákazníci sledujú čerpanie služieb a spravujú faktúry.",
+          "en": "Built an e-care portal where customers track their service usage and manage billing."
         },
-        {
-          "sk": "[napr. integrácie s tretími stranami]",
-          "en": "[e.g. third-party integrations]"
-        }
-      ],
-      "tags": [
-        {
-          "label": "[PHP]",
-          "category": "be"
-        },
-        {
-          "label": "[jQuery]",
-          "category": "fe"
-        }
-      ]
+        "points": [
+          {
+            "sk": "Zavedenie micro-frontend architektúry",
+            "en": "Introduced a micro-frontend architecture"
+          },
+          {
+            "sk": "Vývoj modulárneho frontendu na natívnych Web Components (LitElement) s dôrazom na škálovateľnosť a udržiavateľnosť",
+            "en": "Built a modular frontend on native Web Components (LitElement) for scalability and maintainability"
+          },
+          {
+            "sk": "Implementácia vlastného dizajnového systému",
+            "en": "Implemented a custom design system"
+          }
+        ],
+        "tags": [
+          {
+            "label": "Micro-frontends",
+            "category": "fe"
+          },
+          {
+            "label": "Frontend architecture",
+            "category": "fe"
+          },
+          {
+            "label": "Web Components",
+            "category": "fe"
+          },
+          {
+            "label": "Lit",
+            "category": "fe"
+          }
+        ]
+      }
     },
     {
-      "color": "blue",
-      "period": {
-        "sk": "[2013 – 2016]",
-        "en": "[2013 – 2016]"
-      },
-      "role": {
-        "sk": "[Junior vývojár]",
-        "en": "[Junior Developer]"
-      },
       "company": {
-        "sk": "[Firma] · [mesto alebo remote]",
-        "en": "[Company] · [city or remote]"
+        "sk": "IN2CORE",
+        "en": "IN2CORE"
       },
-      "text": {
-        "sk": "[Popis pozície: prvá práca v odbore.]",
-        "en": "[Role description: first job in the field.]"
+      "position": {
+        "color": "yellow",
+        "period": "04/2017 – 01/2018",
+        "role": "Senior Frontend Developer",
+        "text": {
+          "sk": "Rozbeh frontendu cloudovej verzie QTAKE, profesionálneho nástroja na video assist pre filmový priemysel.",
+          "en": "Kicked off the frontend of the cloud-based version of QTAKE, a professional video assist tool for the film industry."
+        },
+        "points": [
+          {
+            "sk": "Návrh vývojového stacku a frontend architektúry",
+            "en": "Set up the development stack and frontend architecture"
+          },
+          {
+            "sk": "Nasadenie overených technológií: React.js, Redux, Babel a Webpack",
+            "en": "Brought in proven technologies: React.js, Redux, Babel and Webpack"
+          },
+          {
+            "sk": "Položenie základov pre škálovateľný a udržiavateľný vývoj",
+            "en": "Laid the foundation for scalable, maintainable development"
+          }
+        ],
+        "tags": [
+          {
+            "label": "React.js",
+            "category": "fe"
+          },
+          {
+            "label": "Redux",
+            "category": "fe"
+          },
+          {
+            "label": "Webpack",
+            "category": "fe"
+          },
+          {
+            "label": "Babel",
+            "category": "fe"
+          }
+        ]
+      }
+    },
+    {
+      "company": {
+        "sk": "Pygmalios",
+        "en": "Pygmalios"
       },
-      "points": [
-        {
-          "sk": "[napr. úpravy webov podľa zadania]",
-          "en": "[e.g. website changes on request]"
+      "position": {
+        "color": "orange",
+        "period": "07/2016 – 04/2017",
+        "role": "Frontend Team Lead",
+        "text": {
+          "sk": "Vedenie frontend tímu pri vývoji platformy na analýzu správania zákazníkov v predajniach. Platforma v reálnom čase vyhodnocuje dáta z fyzických senzorov.",
+          "en": "Led the frontend team building an in-store analytics platform that turns data from physical sensors into real-time insights on customer behavior."
         },
-        {
-          "sk": "[napr. učenie sa v tíme a code review]",
-          "en": "[e.g. learning in a team and code review]"
-        }
-      ],
-      "tags": [
-        {
-          "label": "[HTML]",
-          "category": "fe"
+        "points": [
+          {
+            "sk": "Návrh modulárnej architektúry pre rôzne typy senzorov u jednotlivých klientov",
+            "en": "Designed a modular architecture to support each client's sensor setup"
+          },
+          {
+            "sk": "Prehľadná grafická vizualizácia nameraných údajov",
+            "en": "Built clear, graphical visualizations of the sensor data"
+          },
+          {
+            "sk": "Vývoj v React.js, Redux, Babel a Webpack s dôrazom na výkon a škálovateľnosť",
+            "en": "Developed in React.js, Redux, Babel and Webpack for performance and scalability"
+          }
+        ],
+        "tags": [
+          {
+            "label": "Team leading",
+            "category": "ld"
+          },
+          {
+            "label": "React.js",
+            "category": "fe"
+          },
+          {
+            "label": "Redux",
+            "category": "fe"
+          },
+          {
+            "label": "Webpack",
+            "category": "fe"
+          },
+          {
+            "label": "Babel",
+            "category": "fe"
+          }
+        ]
+      }
+    },
+    {
+      "company": {
+        "sk": "Piano",
+        "en": "Piano"
+      },
+      "position": {
+        "color": "yellow",
+        "period": "04/2015 – 06/2016",
+        "role": "Senior Frontend Developer",
+        "text": {
+          "sk": "Vývoj frontendu dvoch produktov pre digitálnych vydavateľov: paywall-u a analytického nástroja.",
+          "en": "Built the frontend of two products for digital publishers: a paywall and an analytics tool."
         },
-        {
-          "label": "[CSS]",
-          "category": "fe"
-        }
-      ]
+        "points": [
+          {
+            "sk": "Výber technológií a príprava vývojového stacku od začiatku projektu",
+            "en": "Selected technologies and set up the dev stack at the start of the project"
+          },
+          {
+            "sk": "Vývoj v React.js, Redux, ES2015+ (Babel) a Webpack",
+            "en": "Developed in React.js, Redux, ES2015+ (Babel) and Webpack"
+          }
+        ],
+        "tags": [
+          {
+            "label": "React.js",
+            "category": "fe"
+          },
+          {
+            "label": "Redux",
+            "category": "fe"
+          },
+          {
+            "label": "Webpack",
+            "category": "fe"
+          },
+          {
+            "label": "Babel",
+            "category": "fe"
+          }
+        ]
+      }
+    },
+    {
+      "company": {
+        "sk": "Datalan",
+        "en": "Datalan"
+      },
+      "position": {
+        "color": "orange",
+        "period": "06/2014 – 03/2015",
+        "role": "Team Leader & Senior Frontend Developer",
+        "text": {
+          "sk": "Vedenie distribuovaného frontend tímu pri vývoji elektronických služieb pre samosprávy miest a obcí.",
+          "en": "Led a distributed frontend team building electronic services for towns and municipalities."
+        },
+        "points": [
+          {
+            "sk": "Návrh frontendovej architektúry v Ext.js s dôrazom na modularitu a znovupoužiteľnosť",
+            "en": "Designed the frontend architecture in Ext.js, focused on modularity and reusability"
+          },
+          {
+            "sk": "Tvorba vlastného Yeoman generátora na rýchle vytváranie nových modulov",
+            "en": "Built a custom Yeoman generator to quickly scaffold new modules"
+          }
+        ],
+        "tags": [
+          {
+            "label": "Team leading",
+            "category": "ld"
+          },
+          {
+            "label": "Frontend architecture",
+            "category": "fe"
+          },
+          {
+            "label": "Ext.js",
+            "category": "fe"
+          },
+          {
+            "label": "Yeoman",
+            "category": "fe"
+          }
+        ]
+      }
+    },
+    {
+      "company": {
+        "sk": "Gratex International",
+        "en": "Gratex International"
+      },
+      "position": {
+        "color": "yellow",
+        "period": "03/2012 – 05/2014",
+        "role": "UI Designer & Frontend Developer",
+        "text": {
+          "sk": "Člen webového tímu, ktorý pre medzinárodnú poisťovňu vyvíjal rozsiahly systém so stovkami komplexných obrazoviek a formulárov vo frameworku Dojo.",
+          "en": "Member of the web team that built a large-scale Dojo system for an international insurance company, spanning hundreds of complex screens and forms."
+        },
+        "points": [
+          {
+            "sk": "Návrh a vývoj vlastných UI komponentov a riešení na mieru pre jednotlivé obrazovky",
+            "en": "Designed and built custom UI components and screen-specific solutions"
+          },
+          {
+            "sk": "Aktívne prispievanie do komunity Dojo",
+            "en": "Actively contributed to the Dojo community"
+          }
+        ],
+        "tags": [
+          {
+            "label": "UI design",
+            "category": "fe"
+          },
+          {
+            "label": "Dojo",
+            "category": "fe"
+          },
+          {
+            "label": "JavaScript",
+            "category": "fe"
+          }
+        ]
+      }
+    },
+    {
+      "company": {
+        "sk": "Vigour a.s.",
+        "en": "Vigour a.s."
+      },
+      "position": {
+        "color": "teal",
+        "period": "12/2010 – 01/2012",
+        "role": "Junior Java Developer",
+        "text": {
+          "sk": "Člen frontend tímu, ktorý vyvíjal bankový back-office systém vo frameworku Finantix (Java).",
+          "en": "Member of the frontend team that built a banking back-office system in the Java-based Finantix framework."
+        },
+        "points": [
+          {
+            "sk": "Vývoj funkcií na mieru podľa požiadaviek zákazníka",
+            "en": "Built customer-specific features"
+          },
+          {
+            "sk": "Oprava chýb",
+            "en": "Fixed bugs"
+          },
+          {
+            "sk": "Tvorba automatizovaných testov na zabezpečenie kvality a stability aplikácie",
+            "en": "Wrote automated tests to ensure the application's quality and stability"
+          }
+        ],
+        "tags": [
+          {
+            "label": "Java",
+            "category": "be"
+          },
+          {
+            "label": "Finantix",
+            "category": "be"
+          },
+          {
+            "label": "Automated testing",
+            "category": "be"
+          }
+        ]
+      }
     }
   ]
 }
