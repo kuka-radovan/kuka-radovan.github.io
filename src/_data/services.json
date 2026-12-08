@@ -8,8 +8,7 @@
       "text": {
         "sk": "Webové aj mobilné aplikácie na mieru, od návrhu po nasadenie.",
         "en": "Tailor-made web and mobile apps, from design to launch."
-      },
-      "color": "yellow"
+      }
     },
     {
       "title": {
@@ -19,8 +18,7 @@
       "text": {
         "sk": "Návrh rozhraní, prototypy a dizajn systémy.",
         "en": "Interface design, prototypes and design systems."
-      },
-      "color": "pink"
+      }
     },
     {
       "title": {
@@ -30,8 +28,7 @@
       "text": {
         "sk": "Od nápadu cez backlog po merateľný výsledok.",
         "en": "From idea through backlog to measurable results."
-      },
-      "color": "blue"
+      }
     },
     {
       "title": {
@@ -41,8 +38,7 @@
       "text": {
         "sk": "Technické poradenstvo, audit a výber správneho riešenia.",
         "en": "Technical advice, audits and choosing the right solution."
-      },
-      "color": "orange"
+      }
     }
   ]
 }

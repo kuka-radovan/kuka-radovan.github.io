@@ -1,4 +1,4 @@
-/* Services: paper cards with a colored stripe on top, title on top, short text below. */
+/* Services: paper cards with a title on top, short text below. */
 .services__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6,24 +6,9 @@
 }
 
 .services__card {
-  --stripe-height: 18px;
-
   display: flex;
   flex-direction: column;
   gap: var(--space-l);
-  overflow: hidden;
-  padding-top: max(var(--card-pad), calc(var(--stripe-height) + 8px));
-  background-color: var(--color-paper);
-}
-
-.services__card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: var(--stripe-height);
-  background-color: var(--card-bg);
 }
 
 .services__title {

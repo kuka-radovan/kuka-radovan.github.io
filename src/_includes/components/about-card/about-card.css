@@ -23,6 +23,7 @@
 }
 
 .about-card__body > :first-child {
+  font-size: var(--text-lead);
   font-weight: 600;
 }
 
@@ -30,5 +31,6 @@
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
 }

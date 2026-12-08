@@ -27,6 +27,8 @@
   --text-title: clamp(17px, min(1.8cqw, calc(2.8 * var(--fit))), 23px); /* roles */
   --text-stat-label: clamp(16px, min(1.35cqw, calc(2 * var(--fit))), 19px);
   --text-body: clamp(15px, min(1.15cqw, calc(1.7 * var(--fit))), 17px); /* running text */
+  --text-lead: clamp(16px, min(1.3cqw, calc(1.95 * var(--fit))), 19px); /* opening line of a text */
+  --text-company: 18px; /* employer, above the job title */
   --text-ui: 14px; /* nav, buttons */
   --text-ui-large: 16px; /* mobile menu, skill chips */
   --text-nav: clamp(14px, 1.3cqw, 16px); /* header links, shrink so more of them fit */
