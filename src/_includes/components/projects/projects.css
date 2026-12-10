@@ -111,16 +111,17 @@
   z-index: 1;
 }
 
-/* Wide cards (and all cards on tablets) have room beside the tags and result, so the screenshot starts right under the name. */
+/* Wide cards have room beside the tags and result, so the screenshot starts right under the name. */
 .projects__card--wide .projects__shot {
   top: 104px;
   width: 56%;
   height: auto;
 }
 
+/* Tablets: a 2 × 2 grid of equal cards, so the screenshot goes back to the bottom corner, under the result. */
 @container (max-width: 1000px) {
   .projects__list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .projects__card--wide {
@@ -128,22 +129,19 @@
   }
 
   .projects__card .projects__shot {
-    top: 104px;
-    width: 56%;
-    height: auto;
-  }
-}
-
-/* Phones: no room beside the text, so the screenshot goes back to the bottom corner, under the result. */
-@container (max-width: 699px) {
-  .projects__card {
-    min-height: 320px;
-  }
-
-  .projects__card .projects__shot {
     top: auto;
     width: 80%;
     height: calc(60% + 28px);
+  }
+}
+
+@container (max-width: 699px) {
+  .projects__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects__card {
+    min-height: 320px;
   }
 }
 
@@ -154,13 +152,12 @@
   }
 }
 
-/* Mobile app screenshots: an upright screen on the right, cut off by the card's right and bottom edges; the text keeps clear of it. */
+/* Mobile app screenshots: an upright screen on the right, cut off by the card's right and bottom edges; the tags keep clear of it, the result box overlaps it like on the other cards. */
 .projects__card--phone .projects__body {
   align-self: stretch;
 }
 
-.projects__card--phone .projects__tags,
-.projects__card--phone .projects__result {
+.projects__card--phone .projects__tags {
   max-width: 55%;
 }
 

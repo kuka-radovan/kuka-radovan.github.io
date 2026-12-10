@@ -3,8 +3,8 @@
     {
       "category": "ld",
       "kind": {
-        "sk": "Webová aplikácia",
-        "en": "Web application"
+        "sk": "Štátny informačný systém",
+        "en": "Government information system"
       },
       "name": {
         "sk": "Národný register zdrojov znečistenia",
@@ -30,8 +30,8 @@
     {
       "category": "be",
       "kind": {
-        "sk": "Full-stack aplikácia",
-        "en": "Full-stack application"
+        "sk": "Open banking platforma",
+        "en": "Open banking platform"
       },
       "name": {
         "sk": "Everifin",
@@ -52,13 +52,18 @@
         }
       ],
       "url": "#",
-      "wide": true
+      "wide": true,
+      "image": {
+        "src": "/img/projects/everifin.png",
+        "width": 1200,
+        "height": 624
+      }
     },
     {
       "category": "fe",
       "kind": {
-        "sk": "Frontend aplikácia",
-        "en": "Frontend application"
+        "sk": "Zákaznícky portál",
+        "en": "Customer portal"
       },
       "name": {
         "sk": "Orange eCare",
@@ -90,7 +95,7 @@
       "category": "fe",
       "kind": {
         "sk": "Mobilná aplikácia",
-        "en": "Mobile application"
+        "en": "Mobile app"
       },
       "name": {
         "sk": "NRG Tracker",
