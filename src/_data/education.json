@@ -1,25 +1,145 @@
 {
   "items": [
     {
-      "level": { "sk": "Inžinierske štúdium", "en": "Master's degree" },
+      "level": {
+        "sk": "Inžinierske štúdium",
+        "en": "Master's degree"
+      },
+      "degree": "Ing.",
       "period": "2011 – 2013",
-      "field": { "sk": "Softvérové inžinierstvo", "en": "Software Engineering" },
-      "school": { "sk": "Fakulta informatiky a informačných technológií, Slovenská technická univerzita", "en": "Faculty of Informatics and Information Technologies, Slovak University of Technology" },
-      "note": { "sk": "Diplomová práca: Rozpoznávanie gest", "en": "Diploma thesis: Gesture recognition" }
+      "field": {
+        "sk": "Softvérové inžinierstvo",
+        "en": "Software Engineering"
+      },
+      "institution": {
+        "sk": "Slovenská technická univerzita v Bratislave",
+        "en": "Slovak University of Technology in Bratislava"
+      },
+      "faculty": {
+        "sk": "Fakulta informatiky a informačných technológií",
+        "en": "Faculty of Informatics and Information Technologies"
+      },
+      "programme": {
+        "sk": "Program zameraný na poznatky zo súčasného vedeckého poznania, najmä na vedecký výskum a samostatnú tvorivú činnosť v oblasti vedy a techniky.",
+        "en": "Focused on knowledge based on current scientific findings, with emphasis on scientific research and independent creative work in science and technology."
+      },
+      "thesis": {
+        "type": {
+          "sk": "Diplomová práca",
+          "en": "Diploma thesis"
+        },
+        "title": {
+          "sk": "Rozpoznávanie gest",
+          "en": "Gesture recognition"
+        },
+        "defended": true,
+        "abstract": {
+          "sk": "Analyzoval som najčastejšie používané prístupy k rozpoznávaniu gest so zameraním na tri najpopulárnejšie klasifikátory: skryté Markovove modely, dynamické borenie času (dynamic time warping) a neurónové siete. Jadrom práce je metóda dynamického borenia času, ktorej algoritmus som upravil pre trojrozmerný priestor. S dôrazom na rýchlosť a presnosť výpočtu som navrhol nový algoritmus, ktorý učí interpret gest porovnávaním trajektórií vzorových gest.",
+          "en": "Analyzed the most widely used approaches to gesture recognition, focusing on the three most popular classifiers: hidden Markov models, dynamic time warping and neural networks. At the core of the thesis, adapted the dynamic time warping algorithm for three-dimensional space. With the emphasis on speed and accuracy, designed a new algorithm that trains the gesture interpreter by comparing the trajectories of template gestures."
+        },
+        "keywords": {
+          "sk": [
+            "rozpoznávanie gest",
+            "interakcia človeka s počítačom",
+            "skryté Markovove modely",
+            "dynamické borenie času",
+            "neurónové siete"
+          ],
+          "en": [
+            "gesture recognition",
+            "human–computer interaction",
+            "hidden Markov models",
+            "dynamic time warping",
+            "neural networks"
+          ]
+        }
+      }
     },
     {
-      "level": { "sk": "Bakalárske štúdium", "en": "Bachelor's degree" },
+      "level": {
+        "sk": "Bakalárske štúdium",
+        "en": "Bachelor's degree"
+      },
+      "degree": "Bc.",
       "period": "2007 – 2011",
-      "field": { "sk": "Informatika", "en": "Informatics" },
-      "school": { "sk": "Fakulta informatiky a informačných technológií, Slovenská technická univerzita", "en": "Faculty of Informatics and Information Technologies, Slovak University of Technology" },
-      "note": { "sk": "Bakalárska práca: Stereo metódy trojrozmernej rekonštrukcie", "en": "Bachelor thesis: Stereo methods of three-dimensional reconstruction" }
+      "field": {
+        "sk": "Informatika",
+        "en": "Informatics"
+      },
+      "institution": {
+        "sk": "Slovenská technická univerzita v Bratislave",
+        "en": "Slovak University of Technology in Bratislava"
+      },
+      "faculty": {
+        "sk": "Fakulta informatiky a informačných technológií",
+        "en": "Faculty of Informatics and Information Technologies"
+      },
+      "programme": {
+        "sk": "Program zameraný na hlboké teoretické a praktické poznatky a na rozvoj tvorivosti a praktických zručností.",
+        "en": "Focused on deep theoretical and practical knowledge and on developing creativity and practical skills."
+      },
+      "thesis": {
+        "type": {
+          "sk": "Bakalárska práca",
+          "en": "Bachelor thesis"
+        },
+        "title": {
+          "sk": "Stereo metódy trojrozmernej rekonštrukcie (stereovízia)",
+          "en": "Stereo methods of three-dimensional reconstruction (stereo vision)"
+        },
+        "defended": true,
+        "abstract": {
+          "sk": "Venoval som sa základným metódam počítačového videnia a 3D rekonštrukcie, najmä optickým metódam: ich vlastnostiam, výhodám, nevýhodám a použitiu. Ťažiskom práce sú stereo metódy, ich dôležité modifikácie a postup získania skutočnej 3D informácie o objekte. Súčasťou práce je implementácia systému, ktorý vypočíta trojrozmerný model scény.",
+          "en": "Covered the basic methods of computer vision and 3D reconstruction, mainly optical methods: their characteristics, advantages, drawbacks and uses. Focused on stereo methods, their key modifications and the process of obtaining actual 3D information about an object. Implemented a system that calculates a three-dimensional model of a scene."
+        },
+        "keywords": {
+          "sk": [
+            "počítačové videnie",
+            "stereo kamery",
+            "kalibrácia kamier",
+            "3D rekonštrukcia"
+          ],
+          "en": [
+            "computer vision",
+            "stereo cameras",
+            "camera calibration",
+            "3D reconstruction"
+          ]
+        }
+      }
     },
     {
-      "level": { "sk": "Stredná škola", "en": "Secondary school" },
+      "level": {
+        "sk": "Stredná škola",
+        "en": "Secondary school"
+      },
       "period": "2003 – 2007",
-      "field": { "sk": "Stredné všeobecné vzdelanie", "en": "General secondary education" },
-      "school": { "sk": "Gymnázium Viliama Paulinyho-Tótha, Martin", "en": "Gymnázium Viliama Paulinyho-Tótha, Martin" },
-      "note": { "sk": "Ukončené maturitnou skúškou", "en": "Completed with the high school graduation exam" }
+      "field": {
+        "sk": "Stredné všeobecné vzdelanie",
+        "en": "General secondary education"
+      },
+      "institution": {
+        "sk": "Gymnázium Viliama Paulinyho-Tótha, Martin",
+        "en": "Gymnázium Viliama Paulinyho-Tótha, Martin"
+      },
+      "note": {
+        "sk": "Ukončené maturitnou skúškou",
+        "en": "Completed with the high school graduation exam"
+      },
+      "examSubjects": {
+        "sk": [
+          "Slovenský jazyk a literatúra",
+          "Anglický jazyk",
+          "Matematika",
+          "Informatika"
+        ],
+        "en": [
+          "Slovak Language and Literature",
+          "English Language",
+          "Mathematics",
+          "Computer Science"
+        ]
+      }
     }
   ]
 }

@@ -1,55 +1,203 @@
 {
   "categories": [
-    { "key": "fe", "color": "yellow" },
-    { "key": "be", "color": "teal" },
-    { "key": "ds", "color": "pink" },
-    { "key": "op", "color": "blue" },
-    { "key": "ld", "color": "orange" }
+    {
+      "key": "fe",
+      "color": "yellow"
+    },
+    {
+      "key": "be",
+      "color": "teal"
+    },
+    {
+      "key": "ds",
+      "color": "pink"
+    },
+    {
+      "key": "op",
+      "color": "blue"
+    },
+    {
+      "key": "ld",
+      "color": "orange"
+    }
   ],
   "items": [
-    { "label": "TypeScript", "category": "fe" },
-    { "label": "Code review", "category": "ld" },
-    { "label": "Teamwork", "category": "ld" },
-    { "label": "Redis", "category": "be" },
-    { "label": "Ionic", "category": "fe" },
-    { "label": "NestJS", "category": "be" },
-    { "label": "Jest", "category": "ds" },
-    { "label": "Tailwind", "category": "fe" },
-    { "label": "JavaScript", "category": "fe" },
-    { "label": "Mentoring", "category": "ld" },
-    { "label": "Git", "category": "op" },
-    { "label": "Prisma", "category": "be" },
-    { "label": "Jira", "category": "op" },
-    { "label": "Express", "category": "be" },
-    { "label": "Team leading", "category": "ld" },
-    { "label": "Sass", "category": "fe" },
-    { "label": "React.js", "category": "fe" },
-    { "label": "Scrum", "category": "ld" },
-    { "label": "GitHub Actions", "category": "op" },
-    { "label": "REST", "category": "be" },
-    { "label": "Playwright", "category": "ds" },
-    { "label": "Web Components", "category": "fe" },
-    { "label": "Lit", "category": "fe" },
-    { "label": { "sk": "Biznis analýza", "en": "Business Analysis" }, "category": "ld" },
-    { "label": "Cypress", "category": "ds" },
-    { "label": "Eleventy", "category": "fe" },
-    { "label": "AI", "category": "be" },
-    { "label": "Docker", "category": "op" },
-    { "label": { "sk": "Dizajn", "en": "Design" }, "category": "ld" },
-    { "label": "Vite", "category": "fe" },
-    { "label": "Vue.js", "category": "fe" },
-    { "label": "Product discovery", "category": "ld" },
-    { "label": "CI/CD", "category": "op" },
-    { "label": { "sk": "Prototypovanie", "en": "Prototyping" }, "category": "ld" },
-    { "label": "PostgreSQL", "category": "be" },
-    { "label": "Redux", "category": "fe" },
-    { "label": "Postman", "category": "ds" },
-    { "label": "HTML", "category": "fe" },
-    { "label": { "sk": "Komunikácia", "en": "Communication" }, "category": "ld" },
-    { "label": "UI / UX", "category": "ld" },
-    { "label": "MongoDB", "category": "be" },
-    { "label": "React Native", "category": "fe" },
-    { "label": "Node.js", "category": "be" },
-    { "label": "CSS", "category": "fe" }
+    {
+      "label": "TypeScript",
+      "category": "fe"
+    },
+    {
+      "label": "Code review",
+      "category": "ld"
+    },
+    {
+      "label": "Redis",
+      "category": "be"
+    },
+    {
+      "label": "Ionic",
+      "category": "fe"
+    },
+    {
+      "label": "NestJS",
+      "category": "be"
+    },
+    {
+      "label": "Jest",
+      "category": "ds"
+    },
+    {
+      "label": "Tailwind",
+      "category": "fe"
+    },
+    {
+      "label": "JavaScript",
+      "category": "fe"
+    },
+    {
+      "label": "Mentoring",
+      "category": "ld"
+    },
+    {
+      "label": "Git",
+      "category": "op"
+    },
+    {
+      "label": "Jira",
+      "category": "op"
+    },
+    {
+      "label": "Express",
+      "category": "be"
+    },
+    {
+      "label": "Team leading",
+      "category": "ld"
+    },
+    {
+      "label": "Sass",
+      "category": "fe"
+    },
+    {
+      "label": "React.js",
+      "category": "fe"
+    },
+    {
+      "label": "Next.js",
+      "category": "fe"
+    },
+    {
+      "label": "Scrum",
+      "category": "ld"
+    },
+    {
+      "label": "GitHub Actions",
+      "category": "op"
+    },
+    {
+      "label": "REST",
+      "category": "be"
+    },
+    {
+      "label": "GraphQL",
+      "category": "be"
+    },
+    {
+      "label": "Playwright",
+      "category": "ds"
+    },
+    {
+      "label": "Web Components",
+      "category": "fe"
+    },
+    {
+      "label": "Lit",
+      "category": "fe"
+    },
+    {
+      "label": {
+        "sk": "Biznis analýza",
+        "en": "Business Analysis"
+      },
+      "category": "ld"
+    },
+    {
+      "label": "Cypress",
+      "category": "ds"
+    },
+    {
+      "label": "Eleventy",
+      "category": "fe"
+    },
+    {
+      "label": "Docker",
+      "category": "op"
+    },
+    {
+      "label": "Vite",
+      "category": "fe"
+    },
+    {
+      "label": "Vue.js",
+      "category": "fe"
+    },
+    {
+      "label": "Product discovery",
+      "category": "ld"
+    },
+    {
+      "label": "CI/CD",
+      "category": "op"
+    },
+    {
+      "label": {
+        "sk": "Prototypovanie",
+        "en": "Prototyping"
+      },
+      "category": "ld"
+    },
+    {
+      "label": "PostgreSQL",
+      "category": "be"
+    },
+    {
+      "label": "Redux",
+      "category": "fe"
+    },
+    {
+      "label": "Postman",
+      "category": "ds"
+    },
+    {
+      "label": "HTML",
+      "category": "fe"
+    },
+    {
+      "label": {
+        "sk": "Prístupnosť",
+        "en": "Accessibility"
+      },
+      "category": "fe"
+    },
+    {
+      "label": "UX",
+      "category": "ld"
+    },
+    {
+      "label": "MongoDB",
+      "category": "be"
+    },
+    {
+      "label": "React Native",
+      "category": "fe"
+    },
+    {
+      "label": "Node.js",
+      "category": "be"
+    },
+    {
+      "label": "CSS",
+      "category": "fe"
+    }
   ]
 }

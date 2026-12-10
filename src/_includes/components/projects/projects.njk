@@ -8,19 +8,27 @@
   <h2 class="section__title" id="projects-title">{{ t.title }}</h2>
   <ul class="projects__list">
     {%- for project in projects.items %}
-    <li class="card card--{{ (skills.categories | where("key", project.category) | first).color }} projects__card">
+    <li class="card card--{{ (skills.categories | where("key", project.category) | first).color }} projects__card{% if project.wide %} projects__card--wide{% endif %}{% if project.image.device == "phone" %} projects__card--phone{% endif %}">
       <div class="projects__body">
         <p class="projects__kind">{{ project.kind[lang] }}</p>
         <h3 class="projects__name">{{ project.name[lang] }}</h3>
         <ul class="projects__tags">
           {%- for tag in project.tags %}
-          <li class="tag tag--{{ (skills.categories | where("key", tag.category) | first).color }}">{{ tag.label }}</li>
+          <li class="tag tag--paper">{{ tag.label }}</li>
           {%- endfor %}
         </ul>
         <p class="projects__result">{{ project.result[lang] }}</p>
       </div>
+      {%- if project.image %}
+      <div class="projects__shot projects__shot--image" aria-hidden="true">
+        <img class="projects__image" src="{{ project.image.src }}" width="{{ project.image.width }}" height="{{ project.image.height }}" alt="" loading="lazy" decoding="async">
+      </div>
+      {%- else %}
       <div class="projects__shot" aria-hidden="true">{{ t.screenshot }}</div>
+      {%- endif %}
+      {%- if project.url != "#" %}
       <a class="button button--ink projects__link" href="{{ project.url }}">{{ t.caseStudy }}<span class="visually-hidden">: {{ project.name[lang] }}</span></a>
+      {%- endif %}
     </li>
     {%- endfor %}
   </ul>

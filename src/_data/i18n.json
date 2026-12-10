@@ -102,6 +102,27 @@
     "cv": {
       "label": "Stiahni CV",
       "note": "PDF · EN"
+    },
+    "resume": {
+      "title": "Životopis",
+      "summary": "Profil",
+      "skills": "Zručnosti",
+      "experience": "Pracovné skúsenosti",
+      "education": "Vzdelanie",
+      "languages": "Jazyky",
+      "interests": "Záujmy",
+      "keySkills": "Kľúčové zručnosti",
+      "workMode": {
+        "remote": "Remote",
+        "onsite": "Na mieste"
+      },
+      "examSubjects": "Maturitné predmety",
+      "recommendationsAll": "Všetky odporúčania v plnom znení na LinkedIne",
+      "summaryText": [
+        "Senior TypeScript vývojár a softvérový architekt s viac ako 15 rokmi praxe vo vývoji webových a mobilných aplikácií v Reacte, Vue.js a Node.js.",
+        "Navrhol som integračnú architektúru open banking platformy, cez ktorú sa napojilo viac ako 1 100 bánk v EÚ. V Orange som navrhol mikrofrontendovú architektúru pri prerábke zákazníckej zóny eCare. Viedol som distribuované frontend tímy a ako product owner som dodal národný systém environmentálneho reportingu pre Srbsko s viac ako 60 000 aktívnymi používateľmi.",
+        "Skúsenosti z fintechu, telekomunikácií a poisťovníctva, od startupov po veľké korporácie."
+      ]
     }
   },
   "en": {
@@ -207,6 +228,27 @@
     "cv": {
       "label": "Download CV",
       "note": "PDF · EN"
+    },
+    "resume": {
+      "title": "Curriculum vitae",
+      "summary": "Summary",
+      "skills": "Skills",
+      "experience": "Work experience",
+      "education": "Education",
+      "languages": "Languages",
+      "interests": "Interests",
+      "keySkills": "Key skills",
+      "workMode": {
+        "remote": "Remote",
+        "onsite": "On-site"
+      },
+      "examSubjects": "Graduation exam subjects",
+      "recommendationsAll": "All recommendations in full on LinkedIn",
+      "summaryText": [
+        "Senior TypeScript developer and software architect with 15+ years of experience building web and mobile applications in React, Vue.js and Node.js.",
+        "Designed the integration architecture of an open banking platform that connected 1,100+ EU banks. At Orange, designed the micro-frontend architecture for the rebuild of the eCare portal. Led distributed frontend teams and, as a product owner, delivered Serbia's national environmental reporting system with 60,000+ active users.",
+        "Experience across fintech, telco and insurance, from startups to large enterprises."
+      ]
     }
   }
 }

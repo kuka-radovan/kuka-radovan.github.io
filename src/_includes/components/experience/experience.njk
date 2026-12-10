@@ -17,16 +17,20 @@
   <div class="experience__body">
     <h3 class="experience__role">{{ item.role }}</h3>
     <p class="experience__text">{{ item.text[lang] }}</p>
+    {%- if item.points.length %}
     <ul class="experience__points">
       {%- for point in item.points %}
       <li class="experience__point">{{ point[lang] }}</li>
       {%- endfor %}
     </ul>
+    {%- endif %}
+    {%- if item.tags.length %}
     <ul class="experience__tags">
       {%- for tag in item.tags %}
       <li class="tag tag--{{ (categories | where("key", tag.category) | first).color }}">{{ tag.label }}</li>
       {%- endfor %}
     </ul>
+    {%- endif %}
   </div>
 </li>
 {%- endmacro %}

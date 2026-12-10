@@ -149,10 +149,6 @@
   .hero__side {
     flex: 1 1 0;
   }
-
-  .hero__side > .stats > .stat {
-    padding-block: calc(1.7 * var(--card-pad));
-  }
 }
 
 .hero__side > .about-card {
@@ -176,6 +172,11 @@
 
   .hero__side > .stats > .stat {
     flex: 1 1 auto;
+  }
+
+  /* The stacked cards are tall, so the number grows to fill them. */
+  .hero__side > .stats .stat__value {
+    font-size: calc(1.7 * var(--text-stat));
   }
 
   .hero__side > .about-card {
