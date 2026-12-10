@@ -31,6 +31,10 @@ There are no tests or formatter. To check a change, run `npm run build` and look
 - Language-neutral content lives in `src/_data/site.json` (name, roles, stats, social links, languages) and `src/_data/skills.json`. A skill label is either a plain string or `{ "sk": ..., "en": ... }`.
 - `base.njk` builds the title, canonical, hreflang and Open Graph tags from `site.languages`.
 
+**CV (PDF).** `npm run cv` prints the CV from the same `src/_data` as the site to `src/files/kuka-CV.pdf` (the "Download CV" link). Its e-mail and phone come only from `CV_EMAIL` / `CV_PHONE` (`.env`, see `.env.example`), never from git; `site.email` is an alias for the website only and never goes into the CV. Template: `src/_includes/cv/` (in `_includes`, so Eleventy doesn't output it); CV-only settings (languages to build, skill order and highlights, how many positions get full detail): `src/_data/cv.json`. `scripts/cv/build-cv.js` renders it with Nunjucks and prints it with playwright-core and the installed Google Chrome (or `CHROME_PATH`). The layout is one column with real text and static TrueType fonts (`scripts/cv/fonts/`) so CV parsers (ATS) read it. `npm run build` warns (`check:cv`) when the CV inputs changed since the last `npm run cv`; rebuild and commit the PDF together with the data change.
+
+**Ampersand.** Archivo's `&` is replaced everywhere (site and CV) by Inter's: `src/fonts/inter-ampersand-<weight>.woff2` hold only that glyph, the "Inter Ampersand" face (`unicode-range: U+0026`, in `fonts.css` and the CV template) comes first in `--font-sans` and the CV's font stacks. See `src/fonts/README.md`.
+
 **Custom filter.** `where(items, key, value)` filters by exact equality (Nunjucks' `selectattr` only tests truthiness).
 
 ## Agent skills

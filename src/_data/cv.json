@@ -1,0 +1,76 @@
+{
+  "_note": "Settings for the CV PDF (npm run cv). Content comes from the other data files; this file only decides how the CV shows it.",
+  "langs": [
+    "en"
+  ],
+  "detailedCount": 8,
+  "skills": {
+    "_note": "Ordered by how often job postings and recruiters search for them. Skills not listed go last; the website keeps its own order from skills.json.",
+    "categories": [
+      "fe",
+      "be",
+      "op",
+      "ds",
+      "ld"
+    ],
+    "order": [
+      "TypeScript",
+      "JavaScript",
+      "React.js",
+      "Next.js",
+      "Vue.js",
+      "HTML",
+      "CSS",
+      "Accessibility",
+      "Redux",
+      "React Native",
+      "Tailwind",
+      "Web Components",
+      "Vite",
+      "Sass",
+      "Lit",
+      "Ionic",
+      "Eleventy",
+      "Node.js",
+      "REST",
+      "GraphQL",
+      "PostgreSQL",
+      "NestJS",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "Git",
+      "Docker",
+      "CI/CD",
+      "GitHub Actions",
+      "Jira",
+      "Jest",
+      "Playwright",
+      "Cypress",
+      "Postman",
+      "Team leading",
+      "Scrum",
+      "Mentoring",
+      "Code review",
+      "UX",
+      "Product discovery",
+      "Business Analysis",
+      "Prototyping"
+    ],
+    "highlight": [
+      "TypeScript",
+      "React.js",
+      "Vue.js",
+      "Node.js",
+      "Team leading"
+    ]
+  },
+  "recommendations": {
+    "_note": "Order of the recommendations in the CV (by name); which ones go in is the cv flag in recommendations.json. Unlisted ones follow in the data order. The website keeps the order of recommendations.json.",
+    "order": [
+      "Anton Kohutovič",
+      "Pavol Boďo",
+      "Dusan Karac"
+    ]
+  }
+}

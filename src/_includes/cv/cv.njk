@@ -1,0 +1,139 @@
+{#-
+  CV page, printed to PDF by scripts/cv/build-cv.js (npm run cv). Not an Eleventy
+  page: it lives in _includes, so the site build never outputs it.
+  Data: view model from build-cv.js (built from src/_data), `t` = i18n[lang].resume.
+-#}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ site.name }} – CV</title>
+<meta name="author" content="{{ site.name }}">
+<style>
+{#- Static TrueType instances of Archivo (scripts/cv/fonts), so the PDF embeds
+    real TrueType fonts with a Unicode map instead of Type 3 glyphs. -#}
+{%- for face in fonts %}
+@font-face { font-family: "{{ face.family }}"; font-weight: {{ face.weight }}; src: url("{{ face.latin }}");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "{{ face.family }}"; font-weight: {{ face.weight }}; src: url("{{ face.latinExt }}");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+{%- endfor %}
+{#- Inter's "&" instead of Archivo's (src/fonts/README.md). #}
+{%- for face in ampersand %}
+@font-face { font-family: "Inter Ampersand"; font-weight: {{ face.weight }}; src: url("{{ face.src }}"); unicode-range: U+0026; }
+{%- endfor %}
+{% include "css/tokens.css" %}
+{% include "cv/cv.css" %}
+</style>
+</head>
+<body>
+
+<header class="cv-head">
+  <h1 class="cv-head__name"><span class="cv-head__first">{{ site.firstName }}</span> {{ site.lastName }}</h1>
+  <p class="cv-head__roles">
+    {%- for r in roles %}{% if not loop.first %} <span class="cv-head__sep">•</span> {% endif %}<span class="cv-head__role{% if loop.first %} cv-head__role--main{% endif %}">{{ r }}</span>{% endfor -%}
+  </p>
+  {%- for line in [contacts.concat(links)] %}
+  <p class="cv-head__contact">
+    {%- for c in line %}{% if not loop.first %} <span class="cv-head__sep">·</span> {% endif %}{% if c.href %}<a class="cv-head__item" href="{{ c.href }}">{{ c.value }}</a>{% else %}<span class="cv-head__item">{{ c.value }}</span>{% endif %}{% endfor -%}
+  </p>
+  {%- endfor %}
+</header>
+
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ t.summary }}</h2>
+  <div class="cv-summary">
+    {#- Photo tile: empty pink placeholder until site.photo is set. No text inside, so parsers skip it. #}
+    <div class="cv-card cv-summary__photo">{% if photo %}<img class="cv-summary__img" src="{{ photo }}" alt="{{ site.name }}">{% endif %}</div>
+    <div class="cv-card cv-summary__text">
+      {% for p in summary %}<p{% if loop.first %} class="cv-summary__lead"{% endif %}>{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ t.skills }}</h2>
+  <ul class="cv-card cv-skills">
+    {% for g in skillGroups %}
+    <li class="cv-skills__row">
+      <span class="cv-skills__label"><span class="cv-dot cv-dot--{{ g.color }}"></span>{{ g.label }}:</span>
+      <span>{% for s in g.skills %}<span class="cv-skills__skill{% if s.main %} cv-skills__skill--main{% endif %}">{{ s.label }}</span>{% if not loop.last %}<span class="cv-skills__sep">,</span> {% endif %}{% endfor %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ t.experience }}</h2>
+  <div class="cv-jobs">
+    {% for j in jobs %}
+    <article class="cv-job{% if j.compact %} cv-job--compact{% endif %}">
+      <span class="cv-dot cv-dot--{{ j.color }} cv-job__dot"></span>
+      <div class="cv-job__head">
+        <h3 class="cv-job__role">{{ j.role }}</h3>
+        <p class="cv-job__date">{{ j.start }} – {{ j.end }}</p>
+      </div>
+      <p class="cv-job__company">{{ j.company }}{% if j.place %}<span class="cv-job__place"> · {{ j.place }}</span>{% endif %}</p>
+      <p>{{ j.text }}</p>
+      {%- if j.points.length %}
+      <ul class="cv-job__points">{% for p in j.points %}<li class="cv-job__point">{{ p }}</li>{% endfor %}</ul>
+      {%- endif %}
+      {%- if j.tags.length %}
+      <p class="cv-job__tags"><span class="cv-job__tags-label">{{ t.keySkills }}:</span> {{ j.tags | join(", ") }}</p>
+      {%- endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ t.education }}</h2>
+  <ul>
+    {% for g in education %}
+    <li class="cv-edu__item">
+      <h3 class="cv-edu__school">{{ g.institution }}</h3>
+      {%- if g.faculty %}<p class="cv-edu__faculty">{{ g.faculty }}</p>{% endif %}
+      {%- for d in g.degrees %}
+      <div class="cv-edu__degree-block">
+        <div class="cv-edu__head">
+          <p class="cv-edu__degree">{{ d.level }}{% if d.degree %} ({{ d.degree }}){% endif %}<span class="cv-edu__field"> – {{ d.field }}</span></p>
+          <p class="cv-edu__period">{{ d.period }}</p>
+        </div>
+        {%- if d.thesis %}<p class="cv-edu__text"><span class="cv-edu__label">{{ d.thesis.type }}:</span> {{ d.thesis.title }}</p>{% endif %}
+        {%- if d.examSubjects %}<p class="cv-edu__text"><span class="cv-edu__label">{{ t.examSubjects }}:</span> {{ d.examSubjects | join(", ") }}</p>{% endif %}
+      </div>
+      {%- endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ t.languages }}</h2>
+  <ul>
+    {% for l in languages %}<li class="cv-facts__item"><span class="cv-facts__label">{{ l.label }}</span><span>{{ l.level }}</span></li>{% endfor %}
+  </ul>
+</section>
+
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ t.interests }}</h2>
+  <p>{{ interests | join(", ") }}</p>
+</section>
+
+{%- if recommendations.length %}
+<section class="cv-section">
+  <h2 class="cv-section__title">{{ recommendationsTitle }}</h2>
+  <ul class="cv-card cv-recs">
+    {% for r in recommendations %}
+    <li class="cv-recs__item">
+      <blockquote class="cv-recs__quote">“{{ r.quote }}”</blockquote>
+      <p class="cv-recs__author"><span class="cv-recs__name">{{ r.name }}</span> · {{ r.role }}{% if r.company %}, {{ r.company }}{% endif %}</p>
+    </li>
+    {% endfor %}
+    <li class="cv-recs__all"><a href="{{ recommendationsUrl }}"><span class="cv-recs__all-label">{{ t.recommendationsAll }}:</span> {{ recommendationsUrl | replace("https://www.", "") }}</a></li>
+  </ul>
+</section>
+{%- endif %}
+
+</body>
+</html>

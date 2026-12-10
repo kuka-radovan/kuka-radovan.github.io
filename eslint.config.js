@@ -8,7 +8,7 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ["eleventy.config.js", "eslint.config.js"],
+    files: ["eleventy.config.js", "eslint.config.js", "scripts/**/*.js"],
     languageOptions: { globals: globals.node },
   },
 ];

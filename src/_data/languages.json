@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "label": {
+        "sk": "Slovenčina",
+        "en": "Slovak"
+      },
+      "level": {
+        "sk": "Materinský jazyk",
+        "en": "Native"
+      }
+    },
+    {
+      "label": {
+        "sk": "Angličtina",
+        "en": "English"
+      },
+      "level": {
+        "sk": "Vyššie stredne pokročilá (B2)",
+        "en": "Upper-intermediate (B2)"
+      }
+    },
+    {
+      "label": {
+        "sk": "Nemčina",
+        "en": "German"
+      },
+      "level": {
+        "sk": "Základná znalosť",
+        "en": "Elementary proficiency"
+      }
+    }
+  ]
+}

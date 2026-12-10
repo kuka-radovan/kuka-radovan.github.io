@@ -6,6 +6,11 @@
         "sk": "Backstage Technology",
         "en": "Backstage Technology"
       },
+      "country": {
+        "sk": "Česko",
+        "en": "Czechia"
+      },
+      "workMode": "remote",
       "position": [
         {
           "color": "orange",
@@ -13,21 +18,25 @@
           "isCurrent": true,
           "role": "Product Owner",
           "text": {
-            "sk": "Zodpovednosť za kompletné dodanie národného systému environmentálneho reportingu pre Srbsko. Systém slúži na evidenciu a vykazovanie zdrojov znečistenia v súlade s legislatívou.",
-            "en": "Owned end-to-end delivery of Serbia's national environmental reporting system for tracking and reporting pollution sources in line with regulations."
+            "sk": "Zodpovednosť za kompletné dodanie národného systému environmentálneho reportingu pre Srbsko, ktorý nahradil pôvodný štátny systém a používa ho viac ako 60 000 aktívnych používateľov. Systém slúži na evidenciu a vykazovanie zdrojov znečistenia v súlade s legislatívou.",
+            "en": "Owned end-to-end delivery of Serbia's national environmental reporting system, which replaced a legacy government system and is used by 60,000+ active users to track and report pollution sources in line with regulations."
           },
           "points": [
             {
-              "sk": "Definovanie produktovej vízie",
-              "en": "Defined the product vision"
+              "sk": "Analýza pôvodného systému: nedostatky, neefektívne miesta a príležitosti na modernizáciu",
+              "en": "Analyzed the legacy system to identify gaps, inefficiencies and opportunities for modernization"
             },
             {
-              "sk": "Riadenie požiadaviek stakeholderov",
-              "en": "Managed stakeholder requirements"
+              "sk": "Vedenie tímu 10 ľudí od produktovej vízie po dodanie",
+              "en": "Led a team of 10 from the product vision to delivery"
             },
             {
-              "sk": "Vedenie vývojového tímu pri implementácii",
-              "en": "Guided the development team through implementation"
+              "sk": "Riadenie požiadaviek stakeholderov a ich premena na prioritizovaný backlog",
+              "en": "Managed stakeholder requirements and turned them into a prioritized backlog"
+            },
+            {
+              "sk": "Nový systém je niekoľkonásobne rýchlejší a stabilnejší ako pôvodný a má výrazne lepšie UX",
+              "en": "Delivered a system several times faster and more stable than the legacy one, with significantly better UX"
             }
           ],
           "tags": [
@@ -54,8 +63,8 @@
           "period": "09/2024 – 03/2025",
           "role": "Frontend Team Lead",
           "text": {
-            "sk": "Vedenie frontend tímu na viacerých projektoch pre globálnych klientov s dôrazom na škálovateľnú architektúru, znovupoužiteľné komponenty a kvalitné UI.",
-            "en": "Led the frontend team across multiple projects for global clients, focusing on scalable architecture, reusable components and high-quality UI."
+            "sk": "Vedenie 5-členného frontend tímu rozdeleného vo viacerých krajinách na viacerých projektoch, s dôrazom na škálovateľnú architektúru, znovupoužiteľné komponenty a kvalitné UI.",
+            "en": "Led a team of 5 frontend developers across several countries on multiple projects, focusing on scalable architecture, reusable components and high-quality UI."
           },
           "points": [
             {
@@ -79,10 +88,6 @@
             {
               "label": "Vue.js",
               "category": "fe"
-            },
-            {
-              "label": "Communication",
-              "category": "ld"
             }
           ]
         }
@@ -93,6 +98,11 @@
         "sk": "Embeddable",
         "en": "Embeddable"
       },
+      "country": {
+        "sk": "Nemecko",
+        "en": "Germany"
+      },
+      "workMode": "remote",
       "position": {
         "color": "yellow",
         "period": "05/2024 – 08/2024",
@@ -133,9 +143,36 @@
     },
     {
       "company": {
+        "sk": "Samostatná zárobková činnosť",
+        "en": "Self-employed"
+      },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "remote",
+      "position": {
+        "color": "yellow",
+        "period": "11/2023 – 04/2024",
+        "role": "Freelance Developer",
+        "text": {
+          "sk": "Práca na viacerých freelance webových projektoch a tri mesiace cestovania.",
+          "en": "Worked on several freelance web projects and spent three months traveling."
+        },
+        "points": [],
+        "tags": []
+      }
+    },
+    {
+      "company": {
         "sk": "Everifin",
         "en": "Everifin"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "remote",
       "position": {
         "color": "teal",
         "period": "08/2019 – 10/2023",
@@ -150,8 +187,8 @@
             "en": "Led frontend development of a multibanking app for managing all EU bank accounts in one place"
           },
           {
-            "sk": "Návrh architektúry integračnej vrstvy na rýchle a efektívne napojenie tisícok bánk z celej EÚ",
-            "en": "Designed the architecture of an integration layer for fast, efficient onboarding of thousands of banks across the EU"
+            "sk": "Návrh architektúry integračnej vrstvy, cez ktorú sa napojilo viac ako 1 100 bánk z celej EÚ; integrácia novej banky trvala v priemere 3 až 7 dní",
+            "en": "Designed the architecture of an integration layer that connected 1,100+ banks across the EU, with a new bank integrated in 3–7 days on average"
           },
           {
             "sk": "Spolupráca na vývoji platobnej brány pre okamžité platby medzi bankami",
@@ -191,6 +228,11 @@
         "sk": "Orange",
         "en": "Orange"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "yellow",
         "period": "05/2018 – 08/2019",
@@ -238,6 +280,11 @@
         "sk": "IN2CORE",
         "en": "IN2CORE"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "yellow",
         "period": "04/2017 – 01/2018",
@@ -248,16 +295,16 @@
         },
         "points": [
           {
-            "sk": "Návrh vývojového stacku a frontend architektúry",
-            "en": "Set up the development stack and frontend architecture"
+            "sk": "Návrh frontend architektúry a príprava vývojového stacku od nuly",
+            "en": "Designed the frontend architecture and set up the development stack from scratch"
           },
           {
-            "sk": "Nasadenie overených technológií: React.js, Redux, Babel a Webpack",
-            "en": "Brought in proven technologies: React.js, Redux, Babel and Webpack"
+            "sk": "Výber technológií overených na predchádzajúcich projektoch (React.js, Redux, Webpack)",
+            "en": "Chose technologies proven on earlier projects (React.js, Redux, Webpack)"
           },
           {
-            "sk": "Položenie základov pre škálovateľný a udržiavateľný vývoj",
-            "en": "Laid the foundation for scalable, maintainable development"
+            "sk": "Položenie základov škálovateľného a udržiavateľného kódu",
+            "en": "Laid the foundation for a scalable, maintainable codebase"
           }
         ],
         "tags": [
@@ -285,6 +332,11 @@
         "sk": "Pygmalios",
         "en": "Pygmalios"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "orange",
         "period": "07/2016 – 04/2017",
@@ -336,6 +388,11 @@
         "sk": "Piano",
         "en": "Piano"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "yellow",
         "period": "04/2015 – 06/2016",
@@ -379,6 +436,11 @@
         "sk": "Datalan",
         "en": "Datalan"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "orange",
         "period": "06/2014 – 03/2015",
@@ -422,6 +484,11 @@
         "sk": "Gratex International",
         "en": "Gratex International"
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "yellow",
         "period": "03/2012 – 05/2014",
@@ -461,13 +528,18 @@
         "sk": "Vigour a.s.",
         "en": "Vigour a.s."
       },
+      "country": {
+        "sk": "Slovensko",
+        "en": "Slovakia"
+      },
+      "workMode": "onsite",
       "position": {
         "color": "teal",
         "period": "12/2010 – 01/2012",
         "role": "Junior Java Developer",
         "text": {
-          "sk": "Člen frontend tímu, ktorý vyvíjal bankový back-office systém vo frameworku Finantix (Java).",
-          "en": "Member of the frontend team that built a banking back-office system in the Java-based Finantix framework."
+          "sk": "Člen tímu, ktorý vyvíjal bankový back-office systém vo frameworku Finantix (Java).",
+          "en": "Member of the team that built a banking back-office system in the Java-based Finantix framework."
         },
         "points": [
           {

@@ -18,6 +18,9 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({ "src/files": "files" });
+  // Inter "&" (see src/fonts/README.md): copied as is, its README is not a page.
+  eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
+  eleventyConfig.ignores.add("src/fonts/**");
   eleventyConfig.addPassthroughCopy({
     [`${fonts}/archivo-latin-standard-normal.woff2`]: "fonts/archivo-latin-standard-normal.woff2",
     [`${fonts}/archivo-latin-ext-standard-normal.woff2`]: "fonts/archivo-latin-ext-standard-normal.woff2",

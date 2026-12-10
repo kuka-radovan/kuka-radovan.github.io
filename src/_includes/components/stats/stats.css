@@ -1,7 +1,6 @@
 /*
- * Stat tiles: big number on the left, label on the right (label comes first in
- * the markup). When the card is too narrow for both, the label wraps under the
- * number: wrap-reverse stacks the lines bottom-up, so the number stays on top.
+ * Stat tiles: big number with its label under it (the label comes first in the
+ * markup, so column-reverse puts the number on top).
  */
 .stats {
   display: flex;
@@ -12,20 +11,19 @@
 .stat {
   flex: 1 1 150px;
   display: flex;
-  flex-flow: row-reverse wrap-reverse;
-  place-content: center flex-end;
-  align-items: center;
-  gap: 6px 12px;
-  padding-block: calc(1.4 * var(--card-pad));
+  flex-direction: column-reverse;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 /*
- * Trimmed to the visible letters, so a one-line label centers on the number.
- * Trimmed boxes lose their line spacing, so they need a larger gap.
+ * Trimmed to the visible letters, so the space between number and label is
+ * exactly the gap. Trimmed boxes lose their line spacing, so they need a larger gap.
  */
 @supports (text-box: trim-both cap alphabetic) {
   .stat {
-    gap: 16px;
+    gap: 12px;
   }
 
   .stat__value,
@@ -42,12 +40,10 @@
 }
 
 .stat__label {
-  /* Room for about one long word ("skúseností") beside the number, or wrap. */
-  flex: 1 1 6em;
-  font: 700 var(--text-stat-label)/1.2 var(--font-sans);
+  font: 600 var(--text-lead)/1.2 var(--font-sans);
 }
 
-/* Small screens: the label wraps under the number, so the number has room to grow. */
+/* Small screens: the cards are narrow, so the number gets the room to grow. */
 @media (width < 600px) {
   .stat__value {
     font-size: calc(1.35 * var(--text-stat));

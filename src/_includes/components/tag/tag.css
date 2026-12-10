@@ -18,3 +18,4 @@
 .tag--teal { --tag-bg: var(--color-teal); }
 .tag--pink { --tag-bg: var(--color-pink); }
 .tag--blue { --tag-bg: var(--color-blue); }
+.tag--paper { --tag-bg: var(--color-paper); }

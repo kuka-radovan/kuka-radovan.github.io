@@ -1,40 +1,61 @@
 {
+  "_note": "full: the whole recommendation as written on LinkedIn. quote: the part shown on the website and, when cv is true, in the CV too; keep it a verbatim excerpt of full (npm run cv warns otherwise).",
   "items": [
     {
+      "name": "Anton Kohutovič",
+      "role": "Tech leader",
+      "company": "Everifin",
+      "full": {
+        "sk": "Jeho prístup k práci vždy charakterizovala odvaha, neustále hľadanie nových riešení a snaha minimalizovať technický dlh projektu.",
+        "en": "His approach to work has always been characterised by courage and a constant search for new solutions, as well as an effort to minimise the technical debt of the project."
+      },
       "quote": {
         "sk": "Jeho prístup k práci vždy charakterizovala odvaha, neustále hľadanie nových riešení a snaha minimalizovať technický dlh projektu.",
         "en": "His approach to work has always been characterised by courage and a constant search for new solutions, as well as an effort to minimise the technical debt of the project."
       },
-      "name": "Anton Kohutovič",
-      "role": "Tech leader",
-      "company": "Everifin"
+      "cv": true
     },
     {
+      "name": "Peter Karas",
+      "role": "IT analytik",
+      "company": "Gratex International",
+      "full": {
+        "sk": "Radovan je veľmi talentovaný frontend developer, ktorý sa nielen snaží robiť svoju prácu podľa očakávaní, ale aj robiť svoje produkty lepšie a používateľsky prívetivejšie.",
+        "en": "Radovan is very talented frontend developer who not only tries to do his job as expected but he also tries to make his products better and more user friendly."
+      },
       "quote": {
         "sk": "Radovan je veľmi talentovaný frontend developer, ktorý sa nielen snaží robiť svoju prácu podľa očakávaní, ale aj robiť svoje produkty lepšie a používateľsky prívetivejšie.",
         "en": "Radovan is very talented frontend developer who not only tries to do his job as expected but he also tries to make his products better and more user friendly."
       },
-      "name": "Peter Karas",
-      "role": "IT analytik",
-      "company": "Gratex International"
+      "cv": false
     },
     {
+      "name": "Dusan Karac",
+      "role": "Project Manager / Scrum Master",
+      "company": "Piano",
+      "full": {
+        "sk": "Radovana som oceňoval za analytické myslenie, dobrý úsudok, rozumné odhady a zameranie na výsledky.",
+        "en": "I appreciated Radovan for his analytical thinking, his good judgment, reasonable estimates as well as for his results oriented approach."
+      },
       "quote": {
         "sk": "Radovana som oceňoval za analytické myslenie, dobrý úsudok, rozumné odhady a zameranie na výsledky.",
         "en": "I appreciated Radovan for his analytical thinking, his good judgment, reasonable estimates as well as for his results oriented approach."
       },
-      "name": "Dusan Karac",
-      "role": "Project Manager / Scrum Master",
-      "company": "Piano"
+      "cv": true
     },
     {
+      "name": "Pavol Boďo",
+      "role": "Platform as a Service manager",
+      "company": "Orange",
+      "full": {
+        "sk": "Ak chcete byť pokrokový a mať istotu v čistom návrhu, Rado je pre vás ten správny človek.",
+        "en": "If you want to be progressive and be sure of a clean design, Rado is the right person for you."
+      },
       "quote": {
         "sk": "Ak chcete byť pokrokový a mať istotu v čistom návrhu, Rado je pre vás ten správny človek.",
         "en": "If you want to be progressive and be sure of a clean design, Rado is the right person for you."
       },
-      "name": "Pavol Boďo",
-      "role": "Platform as a Service manager",
-      "company": "Orange"
+      "cv": true
     }
   ]
 }

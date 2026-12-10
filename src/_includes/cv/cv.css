@@ -1,0 +1,432 @@
+/*
+ * CV (A4 PDF, built by `npm run cv`). Colors come from tokens.css; sizes are in
+ * print units. One column with text in reading order, so ATS parsers read it right.
+ */
+:root {
+  --cv-border: 0.45mm;
+  --cv-radius: 3.5mm;
+  --cv-sans: "Inter Ampersand", "Archivo CV", arial, sans-serif; /* Inter only for "&" */
+  --cv-display: "Inter Ampersand", "Archivo CV Expanded", "Archivo CV", arial, sans-serif;
+}
+
+@page {
+  size: a4;
+  margin: 13mm 12.5mm 15mm;
+
+  /* Page number, bottom right, in line with the dates. */
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    color: var(--color-ink);
+    font: 600 7.8pt/1 var(--cv-sans);
+    vertical-align: middle;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  print-color-adjust: exact;
+}
+
+body {
+  color: var(--color-ink);
+  font: 400 9pt/1.45 var(--cv-sans);
+  font-variant-ligatures: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- Header ---------- */
+.cv-head {
+  position: relative;
+  padding-bottom: 4mm;
+  border-bottom: 0.6mm solid var(--color-ink);
+}
+
+.cv-head__name {
+  font: 900 27pt/1 var(--cv-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.cv-head__first {
+  font-weight: 300;
+}
+
+/* Roles spread across the full width, the dots centered between them. */
+.cv-head__roles {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 2.8mm;
+  font: 800 8.6pt/1.5 var(--cv-display);
+  text-transform: uppercase;
+}
+
+.cv-head__role,
+.cv-head__item {
+  white-space: nowrap;
+}
+
+.cv-head__role--main {
+  margin: 0 -1mm;
+  padding: 0 1mm;
+  background: linear-gradient(var(--color-yellow), var(--color-yellow)) no-repeat 0 88% / 100% 48%;
+}
+
+.cv-head__sep {
+  margin: 0 0.8mm;
+}
+
+/* Contacts spread across the full width, like the roles above them. */
+.cv-head__contact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 2.2mm;
+  font: 500 7.8pt/1.5 var(--cv-sans);
+}
+
+/* Second contact line (links), right under the first. */
+.cv-head__contact + .cv-head__contact {
+  margin-top: 0.4mm;
+}
+
+.cv-head__contact .cv-head__sep {
+  margin: 0 0.6mm;
+  font-weight: 800;
+}
+
+/* ---------- Sections ---------- */
+.cv-section {
+  margin-top: 5.8mm;
+}
+
+.cv-section__title {
+  display: flex;
+  gap: 3mm;
+  align-items: center;
+  margin-bottom: 3.6mm;
+  font: 900 12pt/1 var(--cv-display);
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+.cv-section__title::after {
+  content: "";
+  flex: 1;
+  border-top: 0.35mm solid var(--color-ink);
+}
+
+/*
+ * Chrome clips the printed page at the right edge of the content area, which shaved
+ * about half off the cards' right border. A hair of room keeps it whole.
+ */
+.cv-card {
+  margin-right: 0.3mm;
+  border: var(--cv-border) solid var(--color-ink);
+  border-radius: var(--cv-radius);
+}
+
+/* ---------- Summary with the photo tile ---------- */
+.cv-summary {
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 4mm;
+}
+
+.cv-summary__photo {
+  position: relative;
+  min-height: 38mm;
+  overflow: hidden;
+  background: var(--color-pink);
+}
+
+.cv-summary__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cv-summary__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5mm 5.5mm;
+  line-height: 1.55;
+  text-wrap: pretty;
+  background: var(--color-yellow);
+}
+
+/* Clear gaps, so the lead, the achievements and the industries read as three blocks. */
+.cv-summary__text p + p {
+  margin-top: 2.2mm;
+}
+
+.cv-summary__lead {
+  font: 700 9.2pt/1.4 var(--cv-sans);
+}
+
+/* ---------- Skills ---------- */
+.cv-skills {
+  padding: 4.5mm 5.5mm;
+  background: var(--color-paper);
+}
+
+.cv-skills__row {
+  display: grid;
+  grid-template-columns: 46mm 1fr;
+  gap: 3mm;
+  align-items: baseline;
+}
+
+.cv-skills__row + .cv-skills__row {
+  margin-top: 2.4mm;
+}
+
+.cv-skills__label {
+  display: flex;
+  gap: 1.6mm;
+  align-items: center;
+  font: 800 7.6pt/1.45 var(--cv-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cv-skills__skill {
+  white-space: nowrap;
+}
+
+/* A little more room after each comma, so neighbouring skills don't run together. */
+.cv-skills__sep {
+  margin-right: 1mm;
+}
+
+.cv-skills__skill--main {
+  font-weight: 800;
+}
+
+/* Category and role colors, as on the website. */
+.cv-dot {
+  flex: 0 0 auto;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: 0.3mm solid var(--color-ink);
+  border-radius: 50%;
+  transform: translateY(0.2mm);
+}
+
+.cv-dot--yellow { background: var(--color-yellow); }
+.cv-dot--orange { background: var(--color-orange); }
+.cv-dot--teal { background: var(--color-teal); }
+.cv-dot--pink { background: var(--color-pink); }
+.cv-dot--blue { background: var(--color-blue); }
+
+/* ---------- Work experience: one rail with a dot per position ---------- */
+.cv-jobs {
+  padding-left: 7mm;
+}
+
+.cv-job {
+  position: relative;
+  padding-bottom: 4.3mm;
+  break-inside: avoid;
+}
+
+/* Older positions: description only, a little tighter. */
+.cv-job--compact {
+  padding-bottom: 3.6mm;
+}
+
+/* Each rail segment starts at the top of its position, so it runs into the dot
+   without a gap; the first one starts at the dot's centre. */
+.cv-job::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5.4mm;
+  width: 0.35mm;
+  background: var(--color-ink);
+}
+
+.cv-job:first-child::before {
+  top: 2.6mm;
+}
+
+.cv-job:last-child::before {
+  bottom: 2mm;
+}
+
+.cv-job__dot {
+  position: absolute;
+  top: 0.9mm;
+  left: -7mm;
+  width: 3.5mm;
+  height: 3.5mm;
+  border-width: 0.4mm;
+  transform: none;
+}
+
+.cv-job__head,
+.cv-edu__head {
+  display: flex;
+  gap: 4mm;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cv-job__role {
+  font: 800 11pt/1.3 var(--cv-sans);
+}
+
+.cv-job__date,
+.cv-edu__period {
+  flex: 0 0 auto;
+  font: 600 8.3pt/1.3 var(--cv-sans);
+}
+
+.cv-job__company {
+  margin-bottom: 0.9mm;
+  font: 600 9.3pt/1.4 var(--cv-sans);
+}
+
+/* Country and work mode: lighter, so the company name stands out. */
+.cv-job__place {
+  font-weight: 400;
+}
+
+.cv-job__points {
+  margin-top: 0.8mm;
+}
+
+.cv-job__point {
+  position: relative;
+  padding-left: 3.4mm;
+}
+
+.cv-job__point::before {
+  content: "";
+  position: absolute;
+  top: 1.55mm;
+  left: 0.5mm;
+  width: 1.1mm;
+  height: 1.1mm;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+.cv-job__tags {
+  margin-top: 1.2mm;
+  font-size: 8.2pt;
+}
+
+.cv-job__tags-label {
+  font-weight: 700;
+}
+
+/* ---------- Education, languages, interests ---------- */
+.cv-edu__item {
+  break-inside: avoid;
+}
+
+.cv-edu__item + .cv-edu__item {
+  margin-top: 5mm;
+}
+
+.cv-edu__school {
+  font: 800 11pt/1.3 var(--cv-sans);
+}
+
+.cv-edu__faculty {
+  font: 600 9.3pt/1.4 var(--cv-sans);
+}
+
+.cv-edu__degree-block {
+  margin-top: 1.4mm;
+}
+
+/* Degrees at one school (Ing., Bc.) read as separate blocks; schools stay further apart. */
+.cv-edu__degree-block + .cv-edu__degree-block {
+  margin-top: 3mm;
+}
+
+.cv-edu__degree {
+  font: 600 9.3pt/1.4 var(--cv-sans);
+}
+
+.cv-edu__field {
+  font-weight: 400;
+}
+
+.cv-edu__text + .cv-edu__text {
+  margin-top: 0.8mm;
+}
+
+.cv-edu__label {
+  font-weight: 700;
+}
+
+.cv-facts__item {
+  display: grid;
+  grid-template-columns: 24mm 1fr;
+  gap: 3mm;
+}
+
+.cv-facts__item + .cv-facts__item {
+  margin-top: 1mm;
+}
+
+.cv-facts__label {
+  font-weight: 700;
+}
+
+/* ---------- Recommendations: the same quotes as on the website ---------- */
+.cv-recs {
+  padding: 5mm 5.5mm 4.5mm;
+  background: var(--color-paper);
+  break-inside: avoid;
+}
+
+.cv-recs__item + .cv-recs__item,
+.cv-recs__all {
+  margin-top: 3.8mm;
+  padding-top: 3.8mm;
+  border-top: 0.3mm dashed var(--color-ink);
+}
+
+.cv-recs__quote {
+  font: 600 9.8pt/1.45 var(--cv-sans);
+}
+
+.cv-recs__author {
+  margin-top: 0.8mm;
+  font-size: 8.4pt;
+  text-align: right;
+}
+
+.cv-recs__name {
+  font-weight: 700;
+}
+
+.cv-recs__all {
+  font-size: 8.4pt;
+  text-align: right;
+}
+
+.cv-recs__all-label {
+  font-weight: 700;
+}

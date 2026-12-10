@@ -13,7 +13,7 @@
   --color-teal: #5dbfa9;
 
   /* Type */
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Inter Ampersand", "Archivo Variable", system-ui, sans-serif; /* Inter only for "&" (fonts.css) */
 
   /*
    * Type scale. Width-based (cqw); on wide screens also capped by the window
@@ -24,7 +24,7 @@
   --text-heading: clamp(24px, min(2.6cqw, calc(3.2 * var(--fit))), 36px); /* card titles */
   --text-card-title: clamp(20px, 1.8cqw, 24px); /* service cards (below the hero, so width-only) */
   --text-stat: clamp(32px, min(3.2cqw, calc(4.2 * var(--fit))), 48px); /* stat numbers */
-  --text-title: clamp(17px, min(1.8cqw, calc(2.8 * var(--fit))), 23px); /* roles */
+  --text-title: clamp(17px, min(1.8cqw, calc(2.8 * var(--fit))), 22px); /* roles (22px max keeps all of them in one line) */
   --text-stat-label: clamp(16px, min(1.35cqw, calc(2 * var(--fit))), 19px);
   --text-body: clamp(15px, min(1.15cqw, calc(1.7 * var(--fit))), 17px); /* running text */
   --text-lead: clamp(16px, min(1.3cqw, calc(1.95 * var(--fit))), 19px); /* opening line of a text */

@@ -1,30 +1,31 @@
 {
   "items": [
     {
-      "category": "fe",
+      "category": "ld",
       "kind": {
-        "sk": "Frontend web",
-        "en": "Frontend website"
+        "sk": "Webová aplikácia",
+        "en": "Web application"
       },
       "name": {
-        "sk": "[Názov projektu]",
-        "en": "[Project name]"
+        "sk": "Národný register zdrojov znečistenia",
+        "en": "National Register of Pollution Sources"
       },
       "result": {
-        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
-        "en": "[Result: e.g. 40% faster loading]"
+        "sk": "Ako product owner som viedol prepis starého vládneho systému Srbska na nový, ktorý je rýchlejší, má výrazne lepšie UX a používa ho viac ako 60 000 aktívnych používateľov.",
+        "en": "As product owner, I led the rewrite of a legacy Serbian government system into a new one that is faster, has significantly better UX and is used by 60,000+ active users."
       },
       "tags": [
         {
-          "label": "Eleventy",
-          "category": "op"
-        },
-        {
-          "label": "Tailwind",
-          "category": "fe"
+          "label": "Product ownership",
+          "category": "ld"
         }
       ],
-      "url": "#"
+      "url": "#",
+      "image": {
+        "src": "/img/projects/pollution-register.png",
+        "width": 800,
+        "height": 737
+      }
     },
     {
       "category": "be",
@@ -33,50 +34,25 @@
         "en": "Full-stack application"
       },
       "name": {
-        "sk": "[Názov projektu]",
-        "en": "[Project name]"
+        "sk": "Everifin",
+        "en": "Everifin"
       },
       "result": {
-        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
-        "en": "[Result: e.g. 40% faster loading]"
+        "sk": "Ako zakladajúci zamestnanec som navrhol architektúru a integračnú vrstvu, ktorá cez PSD2 API napája viac ako 1 100 bánk v EÚ a zjednocuje okamžité platby medzi nimi.",
+        "en": "As a founding employee, I designed the architecture and integration layer that connects 1,100+ EU banks via PSD2 APIs and unifies instant payments between them."
       },
       "tags": [
-        {
-          "label": "TypeScript",
-          "category": "fe"
-        },
         {
           "label": "Node.js",
           "category": "be"
-        }
-      ],
-      "url": "#"
-    },
-    {
-      "category": "ld",
-      "kind": {
-        "sk": "Product ownership",
-        "en": "Product ownership"
-      },
-      "name": {
-        "sk": "[Názov projektu]",
-        "en": "[Project name]"
-      },
-      "result": {
-        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
-        "en": "[Result: e.g. 40% faster loading]"
-      },
-      "tags": [
-        {
-          "label": "Product discovery",
-          "category": "ld"
         },
         {
-          "label": "Backlog",
-          "category": "ld"
+          "label": "Vue.js",
+          "category": "fe"
         }
       ],
-      "url": "#"
+      "url": "#",
+      "wide": true
     },
     {
       "category": "fe",
@@ -85,12 +61,44 @@
         "en": "Frontend application"
       },
       "name": {
-        "sk": "[Názov projektu]",
-        "en": "[Project name]"
+        "sk": "Orange eCare",
+        "en": "Orange eCare"
       },
       "result": {
-        "sk": "[Výsledok: napr. o 40 % rýchlejšie načítanie]",
-        "en": "[Result: e.g. 40% faster loading]"
+        "sk": "Ako senior frontend developer som s tímom navrhol architektúru, ktorá umožňuje ľahko znovu použiť celé funkčné celky v ďalších systémoch Orange, a zlepšil vzhľad aj ovládanie portálu pre zákazníkov.",
+        "en": "As a senior frontend developer, I co-designed an architecture that makes whole functional units easy to reuse across other Orange systems, and improved the look and feel of the portal for customers."
+      },
+      "tags": [
+        {
+          "label": "Micro-frontends",
+          "category": "fe"
+        },
+        {
+          "label": "Web Components",
+          "category": "fe"
+        }
+      ],
+      "url": "#",
+      "wide": true,
+      "image": {
+        "src": "/img/projects/orange-ecare.png",
+        "width": 1200,
+        "height": 647
+      }
+    },
+    {
+      "category": "fe",
+      "kind": {
+        "sk": "Mobilná aplikácia",
+        "en": "Mobile application"
+      },
+      "name": {
+        "sk": "NRG Tracker",
+        "en": "NRG Tracker"
+      },
+      "result": {
+        "sk": "Navrhol a vyvinul som mobilnú aplikáciu, ktorá analyzuje odpočty spotreby energií a v prehľadných reportoch upozorní na neštandardné hodnoty.",
+        "en": "I designed and built a mobile app that analyzes energy meter readings and flags unusual values in clear, easy-to-read reports."
       },
       "tags": [
         {
@@ -102,7 +110,13 @@
           "category": "fe"
         }
       ],
-      "url": "#"
+      "url": "#",
+      "image": {
+        "src": "/img/projects/nrg-tracker.png",
+        "width": 800,
+        "height": 1597,
+        "device": "phone"
+      }
     }
   ]
 }

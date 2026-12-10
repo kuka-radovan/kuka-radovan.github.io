@@ -13,6 +13,7 @@ _site/
 # Local, personal agent settings (shared .claude/settings.json stays tracked)
 .claude/settings.local.json
 CLAUDE.local.md
+Claude outputs/
 
 # Environment and secrets
 .env

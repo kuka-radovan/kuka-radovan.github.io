@@ -11,8 +11,8 @@
         <span class="education__period">{{ item.period }}</span>
       </div>
       <h3 class="education__field">{{ item.field[lang] }}</h3>
-      <p class="education__school">{{ item.school[lang] }}</p>
-      <p class="education__note">{{ item.note[lang] }}</p>
+      <p class="education__school">{% if item.faculty %}{{ item.faculty[lang] }}, {% endif %}{{ item.institution[lang] }}</p>
+      <p class="education__note">{% if item.thesis %}{{ item.thesis.type[lang] }}: {{ item.thesis.title[lang] }}{% else %}{{ item.note[lang] }}{% endif %}</p>
     </article>
     {%- endfor %}
   </div>

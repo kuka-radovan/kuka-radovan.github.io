@@ -4,8 +4,10 @@
   "description": "",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy && npm run check:links",
+    "build": "eleventy && npm run check:links && npm run check:cv",
     "check:links": "linkinator _site --recurse --check-fragments --check-css --skip \"^https://radovankuka\\.com\" --status-code 999:warn --retry --retry-errors --timeout 10000",
+    "cv": "node scripts/cv/build-cv.js",
+    "check:cv": "node scripts/cv/check-cv.js",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:html": "eleventy --quiet && html-validate \"_site/**/*.html\"",
@@ -31,6 +33,8 @@
     "globals": "^17.15.0",
     "html-validate": "^11.27.0",
     "linkinator": "^8.1.0",
+    "nunjucks": "^3.2.4",
+    "playwright-core": "^1.63.0",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0"
   }
