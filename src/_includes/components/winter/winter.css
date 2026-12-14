@@ -1,7 +1,9 @@
 /*
- * Winter (December and January, see winter-season.js): falling snow and snow
- * lying on every card. This file loads after the page has shown, so the flakes
- * and the lying snow fade in instead of popping in.
+ * Winter (December and January, see winter-season.js): falling snow, snow
+ * lying on every card and a string of lights on the photo card. This file
+ * loads after the page has shown, so the flakes fade in instead of popping in;
+ * the lying snow, icicles and lights follow later, as if the falling snow had
+ * settled on the cards.
  */
 .winter__snow {
   position: fixed;
@@ -15,12 +17,23 @@
 
 /*
  * Lying snow on cards and on the education panel (a wrapper around its grid,
- * which clips its content): three drawn SVG pieces (see winter.css.njk). Between the two
- * ends the middle piece repeats; "round" fits whole copies, so its edges always
- * meet the ends. Under the snow hang icicles: tiny ones on the left, bigger ones
- * on the right (the top right of a card is usually free of text). Sizes below
- * match the SVGs.
+ * which clips its content): three drawn SVG pieces (see winter.css.njk). Between
+ * the two ends the middle piece stretches to fill the width. Icicles hang under
+ * the snow on the right (the top right of a card is usually free of text).
+ * Sizes below match the SVGs.
+ *
+ * It comes in three steps, after the flakes have started falling: the snow
+ * settles, the icicles slide out from under it, and last the lights come on.
  */
+[data-winter] {
+  --snow-settles-at: 2.5s;
+  --snow-settle-time: 1.5s;
+  --icicles-slide-at: calc(var(--snow-settles-at) + var(--snow-settle-time));
+  --icicles-slide-time: 1.2s;
+  --lights-on-at: calc(var(--icicles-slide-at) + var(--icicles-slide-time));
+  --lights-on-time: 1s;
+}
+
 [data-winter] :is(.card, .education__panel) {
   --snow-scale: 1;
   --snow-card-edge: 16px; /* where the card's top edge sits in the SVGs: lower puts the snow deeper on the card */
@@ -28,6 +41,7 @@
   --snow-left-width: calc(70px * var(--snow-scale));
   --snow-right-width: calc(130px * var(--snow-scale));
   --snow-height: calc(76px * var(--snow-scale));
+  --snow-top: calc(-1 * var(--snow-card-edge) * var(--snow-scale));
 }
 
 /* Phones: smaller cards with less padding, so smaller snow that sits a little higher. */
@@ -42,7 +56,7 @@
   content: "";
   position: absolute;
   z-index: 3;
-  top: calc(-1 * var(--snow-card-edge) * var(--snow-scale));
+  top: var(--snow-top);
   left: calc(-1 * var(--snow-overhang));
   right: calc(-1 * var(--snow-overhang));
   height: var(--snow-height);
@@ -50,11 +64,29 @@
   background:
     var(--snow-left) left top / var(--snow-left-width) var(--snow-height) no-repeat border-box,
     var(--snow-right) right top / var(--snow-right-width) var(--snow-height) no-repeat border-box,
-    var(--snow-middle) 0 0 / auto calc(34px * var(--snow-scale)) round no-repeat content-box,
-    var(--icicles-left) left top / var(--snow-left-width) var(--snow-height) no-repeat border-box,
-    var(--icicles-right) right top / var(--snow-right-width) var(--snow-height) no-repeat border-box;
+    var(--snow-middle) 0 0 / 100% calc(34px * var(--snow-scale)) no-repeat content-box;
   pointer-events: none;
-  animation: winter-fade-in 1.5s ease-out both;
+  animation: winter-fade-in var(--snow-settle-time) ease-out var(--snow-settles-at) both;
+}
+
+/*
+ * Icicles slide out from under the snow. Their box starts where their tops
+ * meet the snow (26px down the SVG) and clips them, so they move down into
+ * it from above, hidden until then.
+ */
+[data-winter] :is(.card, .education__panel)::after {
+  --icicles-start: calc(26px * var(--snow-scale));
+
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--snow-top) + var(--icicles-start));
+  right: calc(-1 * var(--snow-overhang));
+  width: var(--snow-right-width);
+  height: calc(var(--snow-height) - var(--icicles-start));
+  background: var(--icicles-right) 0 calc(-1 * var(--icicles-start)) / 100% var(--snow-height) no-repeat;
+  pointer-events: none;
+  animation: winter-slide-out var(--icicles-slide-time) ease-out var(--icicles-slide-at) both;
 }
 
 [data-winter] .education__panel {
@@ -62,9 +94,39 @@
 }
 
 /* Snow without icicles: service cards, and the education panel, whose top right holds the dates. */
-[data-winter] :is(.services__card, .education__panel) {
-  --icicles-left: none;
-  --icicles-right: none;
+[data-winter] :is(.services__card, .education__panel)::after {
+  content: none;
+}
+
+/*
+ * The photo card has lights instead of icicles: a string hangs under the snow
+ * from edge to edge, like lights under a snowy roof, its ends hidden behind
+ * the overhangs. The cable with its bulbs (lights.svg) lies over a glow
+ * (lights-glow.svg) in which the bulbs take turns to shine; with reduced motion
+ * the glow is left out. Whole copies of the piece fit the width.
+ */
+[data-winter] .photo-card::after {
+  --lights-height: calc(32px * var(--snow-scale));
+
+  top: calc((26px - var(--snow-card-edge)) * var(--snow-scale)); /* the snow's lower edge, 28px down the SVGs, less half the cable */
+  right: 0;
+  left: 0;
+  width: auto;
+  height: var(--lights-height);
+  background:
+    var(--lights) 0 0 / auto var(--lights-height) round no-repeat,
+    var(--lights-glow) 0 0 / auto var(--lights-height) round no-repeat;
+  animation: winter-fade-in var(--lights-on-time) ease-out var(--lights-on-at) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-winter] :is(.card, .education__panel)::after {
+    animation-name: winter-fade-in;
+  }
+
+  [data-winter] .photo-card::after {
+    background: var(--lights) 0 0 / auto var(--lights-height) round no-repeat;
+  }
 }
 
 /* The phone carousel of recommendations needs room above the cards for their snow. */
@@ -76,5 +138,10 @@
 
 @keyframes winter-fade-in {
   from { opacity: 0; }
+}
+
+/* From a whole SVG height up, just out of the box, down to their place. */
+@keyframes winter-slide-out {
+  from { background-position-y: calc(-1 * var(--snow-height)); }
 }
 

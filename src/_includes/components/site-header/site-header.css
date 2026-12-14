@@ -172,6 +172,18 @@
   border-bottom: 0;
 }
 
+/* Phones only: the language switch moves here from the bar. */
+.site-menu__language {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 4px 0 14px;
+  border-top: var(--border) solid var(--color-ink);
+  font: 700 var(--text-ui-large)/1.3 var(--font-sans);
+  text-transform: uppercase;
+}
+
 .site-menu__arrow {
   transition: transform 0.22s var(--ease-out);
 }
@@ -197,9 +209,13 @@
   }
 }
 
-/* Phones draw thinner borders, so the switch sits 4px from the top and bottom of the bar; the same gap on the right keeps it centered. */
+/* Phones: the bar keeps only the contact button; the language switch moves into the menu. */
 @media (width < 600px) {
-  .site-nav__bar {
-    padding-right: 4px;
+  .lang-switch--bar {
+    display: none;
+  }
+
+  .site-menu__language {
+    display: flex;
   }
 }

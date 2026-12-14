@@ -12,7 +12,8 @@ url("data:image/svg+xml,{{ svg | trim | urlencode | replace("(", "%28") | replac
   --snow-left: {{ svgDataUri("components/winter/snow-left.svg") }};
   --snow-middle: {{ svgDataUri("components/winter/snow-middle.svg") }};
   --snow-right: {{ svgDataUri("components/winter/snow-right.svg") }};
-  --icicles-left: {{ svgDataUri("components/winter/icicles-left.svg") }};
   --icicles-right: {{ svgDataUri("components/winter/icicles-right.svg") }};
+  --lights: {{ svgDataUri("components/winter/lights.svg") }};
+  --lights-glow: {{ svgDataUri("components/winter/lights-glow.svg") }};
 }
 {% include "components/winter/winter.css" %}

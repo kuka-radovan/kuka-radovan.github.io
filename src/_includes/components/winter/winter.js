@@ -11,6 +11,8 @@ const SWAY_SPEED = { min: 0.4, max: 1.2 }; // radians per second
 const SWAY_WIDTH = { min: 8, max: 30 }; // px per second of sideways speed
 const WIND_STRENGTH = 28; // px per second at the strongest gust
 const OUTLINE_WIDTH = 2;
+const BLUE_SHARE = 0.2; // the share of flakes that are all blue; the others are white with a blue shade
+const SHADE_OFFSET = 0.3; // how far, as a share of the radius, the white part moves up and left, leaving a blue crescent
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -29,6 +31,7 @@ const letItSnow = () => {
   const context = canvas.getContext("2d");
   const rootStyle = getComputedStyle(document.documentElement);
   const snowColor = rootStyle.getPropertyValue("--color-snow");
+  const shadowColor = rootStyle.getPropertyValue("--color-snow-shadow");
   const inkColor = rootStyle.getPropertyValue("--color-ink");
 
   const newFlake = (y) => {
@@ -40,6 +43,7 @@ const letItSnow = () => {
       radius: mix(RADIUS, depth),
       speed: mix(FALL_SPEED, depth) * between(0.85, 1.15),
       opacity: mix(OPACITY, depth),
+      blue: Math.random() < BLUE_SHARE,
       swaySpeed: between(SWAY_SPEED.min, SWAY_SPEED.max),
       swayWidth: between(SWAY_WIDTH.min, SWAY_WIDTH.max),
       phase: Math.random() * Math.PI * 2,
@@ -69,11 +73,27 @@ const letItSnow = () => {
     if (flake.y - margin > innerHeight) Object.assign(flake, newFlake(-margin));
   };
 
-  const draw = (flake) => {
-    context.globalAlpha = flake.opacity;
+  const circle = (x, y, radius) => {
     context.beginPath();
-    context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    context.arc(x, y, radius, 0, Math.PI * 2);
+  };
+
+  // A blue disc, then (unless the flake is all blue) a smaller white one moved up and left inside it,
+  // so a blue crescent stays at the bottom right, like the shade on the lying snow. The outline goes on last.
+  const draw = ({ x, y, radius, opacity, blue }) => {
+    context.globalAlpha = opacity;
+    circle(x, y, radius);
+    context.fillStyle = shadowColor;
     context.fill();
+
+    if (!blue) {
+      const offset = radius * SHADE_OFFSET;
+      circle(x - offset, y - offset, radius - offset);
+      context.fillStyle = snowColor;
+      context.fill();
+    }
+
+    circle(x, y, radius);
     context.stroke();
   };
 
@@ -86,7 +106,6 @@ const letItSnow = () => {
     lastTime = time;
 
     context.clearRect(0, 0, innerWidth, innerHeight);
-    context.fillStyle = snowColor;
     context.strokeStyle = inkColor;
     context.lineWidth = OUTLINE_WIDTH;
 

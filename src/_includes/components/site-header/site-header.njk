@@ -2,6 +2,18 @@
 {% css %}{% include "components/button/button.css" %}{% endcss %}
 {% css %}{% include "components/site-header/site-header.css" %}{% endcss %}
 {% js %}{% include "components/site-header/site-header.js" %}{% endjs %}
+{#- Language switch: in the bar, and on phones in the menu instead #}
+{%- macro langSwitch(placement) %}
+<ul class="lang-switch lang-switch--{{ placement }}" aria-label="{{ t.nav.language }}">
+  {%- for code, language in site.languages %}
+  <li>
+    <a class="lang-switch__link" href="{{ language.url }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>
+      {{- code | upper }}<span class="visually-hidden"> {{ language.name }}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
 <header class="site-header">
   <nav class="site-nav" aria-label="{{ t.nav.label }}">
     {#- Small screens: the section links move into a disclosure menu, left of the bar #}
@@ -20,6 +32,10 @@
           <li><a class="site-menu__link" href="{{ item.href }}"><span class="site-nav__marker">{{ item.label }}</span><span class="site-menu__arrow" aria-hidden="true">→</span></a></li>
           {%- endfor %}
         </ul>
+        <div class="site-menu__language">
+          <span aria-hidden="true">{{ t.nav.language }}</span>
+          {{ langSwitch("menu") | indent(10) }}
+        </div>
       </div>
     </details>
 
@@ -32,15 +48,7 @@
 
       <a class="button button--accent site-nav__contact" href="{{ t.nav.contact.href }}">{{ t.nav.contact.label }}</a>
 
-      <ul class="lang-switch" aria-label="{{ t.nav.language }}">
-        {%- for code, language in site.languages %}
-        <li>
-          <a class="lang-switch__link" href="{{ language.url }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>
-            {{- code | upper }}<span class="visually-hidden"> {{ language.name }}</span>
-          </a>
-        </li>
-        {%- endfor %}
-      </ul>
+      {{ langSwitch("bar") | indent(6) }}
     </div>
   </nav>
 </header>
