@@ -4,9 +4,9 @@ eleventyExcludeFromCollections: true
 ---
 {#- Winter look, loaded only in season by winter-season.js. The snow pieces go in as data URIs, so they come with
     this one file. Parentheses are encoded too, so link checkers don't read the SVGs' inner url(#…) references as links. -#}
-{%- macro svgDataUri(file) -%}
+{%- macro svgDataUri(file, strokeWidth = 3) -%}
 {%- set svg %}{% include file %}{% endset -%}
-url("data:image/svg+xml,{{ svg | trim | urlencode | replace("(", "%28") | replace(")", "%29") }}")
+url("data:image/svg+xml,{{ svg | trim | replace('stroke-width="3"', 'stroke-width="' + strokeWidth + '"') | urlencode | replace("(", "%28") | replace(")", "%29") }}")
 {%- endmacro -%}
 [data-winter] {
   --snow-left: {{ svgDataUri("components/winter/snow-left.svg") }};
@@ -17,6 +17,13 @@ url("data:image/svg+xml,{{ svg | trim | urlencode | replace("(", "%28") | replac
   --icicles-right-2: {{ svgDataUri("components/winter/icicles-right-2.svg") }};
   --icicles-right-3: {{ svgDataUri("components/winter/icicles-right-3.svg") }};
   --lights: {{ svgDataUri("components/winter/lights.svg") }};
+  {#- The stamp's snow is drawn at half the cards' size, so twice the stroke gives it the same outline. #}
+  {%- set stampStrokeWidth = 6 %}
+  --stamp-snow-left: {{ svgDataUri("components/winter/snow-left.svg", stampStrokeWidth) }};
+  --stamp-snow-middle: {{ svgDataUri("components/winter/snow-middle.svg", stampStrokeWidth) }};
+  --stamp-snow-right: {{ svgDataUri("components/winter/snow-right.svg", stampStrokeWidth) }};
   --lights-glow: {{ svgDataUri("components/winter/lights-glow.svg") }};
+  --lights-short-swags: {{ svgDataUri("components/winter/lights-short-swags.svg") }};
+  --lights-glow-short-swags: {{ svgDataUri("components/winter/lights-glow-short-swags.svg") }};
 }
 {% include "components/winter/winter.css" %}

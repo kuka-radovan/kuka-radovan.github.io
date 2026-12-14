@@ -14,6 +14,22 @@ const OUTLINE_WIDTH = 2;
 const BLUE_SHARE = 0.2; // the share of flakes that are all blue; the others are white with a blue shade
 const SHADE_OFFSET = 0.3; // how far, as a share of the radius, the white part moves up and left, leaving a blue crescent
 
+// Snow shaken off the "open to work" stamp when it hops. The cap rides up with the stamp; at the top of the hop,
+// as the stamp drops back, the snow comes off its top edge. Most of it just drops, drifting a little outwards; a few
+// small bits pop up first. Air slows it, so it falls like snow, not like stones. Speeds in px per second; up is
+// negative, so a negative "up" falls at once. Sideways speed is more the further out on the stamp the flake starts.
+const STAMP_SNOW_SHAKE = "winter-stamp-snow-shake-off"; // the cap's animation in winter.css; each round starts with a hop
+const SNOW_LEAVES_AFTER = 200; // ms: the top of the hop, 2% of its 10s cycle, when the cap vanishes (winter.css)
+const THROWN_FLAKES = 20;
+const POPPED_SHARE = 0.2;
+const DROPPED = { radius: { min: 2.5, max: 5 }, upSpeed: { min: -40, max: 50 }, sideSpeed: { min: 10, max: 70 } };
+const POPPED = { radius: { min: 1.4, max: 2.4 }, upSpeed: { min: 120, max: 240 }, sideSpeed: { min: 30, max: 120 } };
+const THROWN_FROM = 0.1; // the share of the stamp's height, from its top, that the flakes start in
+const GRAVITY = 900; // px per second squared
+const AIR_DRAG = 3.5; // per second: how fast air slows a flake; it falls at most GRAVITY / AIR_DRAG px per second
+const THROWN_LIFETIME = 0.9; // seconds until a thrown flake is gone
+const THROWN_FADE_FROM = 0.4; // the share of its lifetime after which it starts to fade
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const between = (min, max) => min + Math.random() * (max - min);
@@ -51,6 +67,7 @@ const letItSnow = () => {
   };
 
   let flakes = [];
+  let thrownFlakes = [];
 
   const resize = () => {
     const scale = devicePixelRatio;
@@ -71,6 +88,39 @@ const letItSnow = () => {
     if (flake.x < -margin) flake.x += innerWidth + margin * 2;
     if (flake.x > innerWidth + margin) flake.x -= innerWidth + margin * 2;
     if (flake.y - margin > innerHeight) Object.assign(flake, newFlake(-margin));
+  };
+
+  const throwSnowOff = (stamp) => {
+    const { left, top, width, height } = stamp.querySelector(".open-to-work__svg").getBoundingClientRect();
+    const middle = left + width / 2;
+
+    const thrown = Array.from({ length: THROWN_FLAKES }, () => {
+      const x = between(left, left + width);
+      const outwards = (x - middle) / (width / 2); // -1 at the left edge, 1 at the right
+      const { radius, upSpeed, sideSpeed } = Math.random() < POPPED_SHARE ? POPPED : DROPPED;
+      return {
+        x,
+        y: top + Math.random() * height * THROWN_FROM,
+        speedX: outwards * between(sideSpeed.min, sideSpeed.max),
+        speedY: -between(upSpeed.min, upSpeed.max),
+        radius: between(radius.min, radius.max),
+        opacity: 1,
+        age: 0,
+        blue: Math.random() < BLUE_SHARE,
+      };
+    });
+    thrownFlakes.push(...thrown);
+  };
+
+  const fly = (flake, elapsed) => {
+    flake.speedX -= AIR_DRAG * flake.speedX * elapsed;
+    flake.speedY += (GRAVITY - AIR_DRAG * flake.speedY) * elapsed;
+    flake.x += flake.speedX * elapsed;
+    flake.y += flake.speedY * elapsed;
+    flake.age += elapsed;
+
+    const life = flake.age / THROWN_LIFETIME;
+    flake.opacity = Math.max(0, Math.min(1, (1 - life) / (1 - THROWN_FADE_FROM)));
   };
 
   const circle = (x, y, radius) => {
@@ -114,15 +164,45 @@ const letItSnow = () => {
       draw(flake);
     }
 
+    for (const flake of thrownFlakes) {
+      fly(flake, elapsed);
+      draw(flake);
+    }
+    thrownFlakes = thrownFlakes.filter(({ age }) => age < THROWN_LIFETIME);
+
     requestAnimationFrame(frame);
   };
 
   resize();
   addEventListener("resize", resize);
   requestAnimationFrame(frame);
+
+  return throwSnowOff;
+};
+
+// The cap's animations start when winter.css arrives, a moment after the hop, which starts with the page. When the
+// cap's first shake begins, it takes the hop's start time, so from then on both move together.
+const keepStampSnowInStepWithHop = (stamp) => {
+  const [hop] = stamp.querySelector(".open-to-work__svg").getAnimations();
+  const capAnimations = stamp.getAnimations({ subtree: true }).filter(({ effect }) => effect.pseudoElement === "::before");
+  for (const animation of capAnimations) animation.startTime = hop.startTime;
+};
+
+const start = () => {
+  const throwSnowOff = letItSnow();
+
+  addEventListener("animationstart", ({ target, animationName }) => {
+    if (animationName !== STAMP_SNOW_SHAKE) return;
+    keepStampSnowInStepWithHop(target);
+    setTimeout(throwSnowOff, SNOW_LEAVES_AFTER, target);
+  });
+
+  addEventListener("animationiteration", ({ target, animationName }) => {
+    if (animationName === STAMP_SNOW_SHAKE && !document.hidden) setTimeout(throwSnowOff, SNOW_LEAVES_AFTER, target);
+  });
 };
 
 if (!reducedMotion) {
-  if (document.readyState === "loading") addEventListener("DOMContentLoaded", letItSnow);
-  else letItSnow();
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", start);
+  else start();
 }

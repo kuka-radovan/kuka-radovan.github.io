@@ -38,7 +38,7 @@
   --lights-flicker-time: 0.9s;
 }
 
-[data-winter] :is(.card, .education__panel) {
+[data-winter] :is(.card, .education__panel, .open-to-work) {
   --snow-scale: 1;
   --snow-card-edge: 16px; /* where the card's top edge sits in the SVGs: lower puts the snow deeper on the card */
   --snow-overhang: 10px; /* how far the snow reaches past the card's sides; not scaled, so it covers the rounded corners on phones too */
@@ -62,7 +62,7 @@
   --snow-middle: var(--snow-middle-short);
 }
 
-[data-winter] :is(.card, .education__panel)::before {
+[data-winter] :is(.card, .education__panel, .open-to-work)::before {
   content: "";
   position: absolute;
   z-index: 3;
@@ -163,6 +163,14 @@
     winter-flicker-on var(--lights-flicker-time) step-end var(--lights-switch-on-at) both;
 }
 
+/* Phones: the card is about one piece wide, so its lights hang in three shorter swags of three bulbs instead of two. */
+@media (width < 600px) {
+  [data-winter] .photo-card {
+    --lights: var(--lights-short-swags);
+    --lights-glow: var(--lights-glow-short-swags);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-winter] :is(.card, .education__panel)::after {
     animation: winter-fade-in var(--icicles-slide-time) ease-out var(--icicles-slide-at) both;
@@ -171,6 +179,49 @@
   [data-winter] .photo-card::after {
     background: var(--lights) 0 0 / auto var(--lights-height) round no-repeat;
     animation: winter-fade-in var(--lights-come-time) ease-out var(--lights-come-at) both;
+  }
+}
+
+/*
+ * The "open to work" stamp gets a small cap of the same snow. When the stamp
+ * hops (open-to-work.css), it shakes the snow off: the cap rides up with it
+ * and, as the stamp turns to drop back, vanishes; winter.js lets its flakes
+ * fall from there. A few
+ * seconds later fresh snow settles on it again, ready for the next hop. The
+ * cap's box reaches down to the stamp's bottom, so it turns around the same
+ * point as the stamp. winter.js keeps the two in step, as this file loads
+ * after the hop has begun.
+ */
+[data-winter] .open-to-work {
+  --snow-left: var(--stamp-snow-left);
+  --snow-middle: var(--stamp-snow-middle);
+  --snow-right: var(--stamp-snow-right);
+  --snow-scale: 0.5; /* half the cards' size: the stamp's snow pieces have twice their stroke (see winter.css.njk) */
+  --snow-card-edge: 4px; /* the plate starts a little below the stamp's top */
+  --snow-overhang: 0px; /* the plate sits inside the stamp's box, so the snow already reaches past it */
+}
+
+@media (width <= 600px) {
+  [data-winter] .open-to-work {
+    --snow-scale: 0.375; /* half the cards' size on phones, so the outline matches there too */
+    --snow-card-edge: 10px;
+  }
+}
+
+[data-winter] .open-to-work::before {
+  bottom: 0;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-winter] .open-to-work::before {
+    --first-shake-at: calc(var(--nudge-first-delay) + var(--nudge-cycle)); /* the first hop comes before the snow has settled */
+
+    animation:
+      winter-fade-in var(--snow-settle-time) ease-out var(--snow-settles-at) both,
+      open-to-work-nudge var(--nudge-cycle) var(--ease-out) var(--first-shake-at) infinite,
+      winter-stamp-snow-shake-off var(--nudge-cycle) ease-out var(--first-shake-at) infinite;
   }
 }
 
@@ -224,3 +275,12 @@
   60% { --icicles-3-y: calc(var(--icicles-hidden) / 2); }
 }
 
+/* One hop cycle (see open-to-work-nudge): gone at the top of the hop (2%), back from 40% on. */
+@keyframes winter-stamp-snow-shake-off {
+  1.8% { opacity: 1; }
+
+  2%,
+  40% { opacity: 0; }
+
+  55% { opacity: 1; }
+}

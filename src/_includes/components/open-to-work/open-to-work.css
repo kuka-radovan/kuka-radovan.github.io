@@ -71,10 +71,13 @@
 
 /* A short hop every few seconds draws the eye; the long rest keeps it calm. */
 @media (prefers-reduced-motion: no-preference) {
-  .open-to-work__svg {
+  /* Set on the stamp, so the winter snow on it (winter.css) can follow the hop. */
+  .open-to-work {
     --nudge-cycle: 10s;
     --nudge-first-delay: 2s;
+  }
 
+  .open-to-work__svg {
     animation: open-to-work-nudge var(--nudge-cycle) var(--ease-out) var(--nudge-first-delay) infinite;
     transform-origin: 50% 100%;
   }
