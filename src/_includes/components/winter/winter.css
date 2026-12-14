@@ -27,7 +27,7 @@
  */
 [data-winter] {
   --snow-settles-at: 2.5s;
-  --snow-settle-time: 1.5s;
+  --snow-settle-time: 2.2s;
   --icicles-slide-at: calc(var(--snow-settles-at) + var(--snow-settle-time));
   --icicles-slide-time: 1.7s; /* until the last icicle is done */
   --lights-pause: 1s; /* after the icicles, before the lights come */
@@ -77,6 +77,19 @@
     var(--snow-middle) 0 0 / 100% calc(34px * var(--snow-scale)) no-repeat content-box;
   pointer-events: none;
   animation: winter-fade-in var(--snow-settle-time) ease-out var(--snow-settles-at) both;
+}
+
+/*
+ * The snow piles up: it shows from the bottom up, under a soft edge that rises,
+ * and fades in as it does. A mask four times the snow's height, opaque at the
+ * bottom and clear at the top with a long soft blend between, slides from its
+ * clear part down to its opaque part.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-winter] :is(.card, .education__panel)::before {
+    mask: linear-gradient(to top, #000 25%, transparent 75%) 0 100% / 100% 400% no-repeat;
+    animation: winter-snow-pile-up var(--snow-settle-time) ease-in-out var(--snow-settles-at) backwards;
+  }
 }
 
 /*
@@ -246,6 +259,13 @@
 
 @keyframes winter-fade-in {
   from { opacity: 0; }
+}
+
+@keyframes winter-snow-pile-up {
+  from {
+    mask-position: 0 0;
+    opacity: 0;
+  }
 }
 
 /* Like the icicles: from a whole height up, out of the box, down to their place. */
