@@ -57,15 +57,16 @@
 }
 
 /*
- * Phones: a narrow card, so a taller portrait, higher up and pushed right, out
- * from under the Download CV sticker. The card crops its bottom and right side.
+ * Phones: a narrow card, so a taller portrait, at the card's top and pushed
+ * right, out from under the Download CV sticker. Small enough that the whole
+ * face shows; the card crops only the shoulders.
  */
 @media (width < 600px) {
   .photo-card__img {
-    --portrait-min-height: 110cqw;
-    --portrait-top: calc(var(--card-pad) / 2);
+    --portrait-min-height: 95cqw;
+    --portrait-top: 0px;
 
-    left: 12cqw;
+    left: 8cqw;
     object-position: right top;
   }
 }

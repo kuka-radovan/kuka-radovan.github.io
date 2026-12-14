@@ -143,29 +143,41 @@
  * (lights-glow.svg) in which the bulbs take turns to shine; with reduced motion
  * the glow is left out. Whole copies of the piece fit the width.
  *
+ * The string hangs in three or four swags. A piece is 360px wide with two
+ * swags: from 540px on two pieces fit, four swags. A narrower card holds only
+ * one piece, so it gets the piece with three shorter swags instead. The string
+ * hangs in the photo frame, which fills the card inside its border and is a
+ * container already, so the query measures the exact width the string gets.
+ *
  * The string slides out from under the snow switched off (dull bulbs, no
  * glow), like the icicles. A moment later it flickers and stays lit. With
  * reduced motion it just fades in, lit.
  */
 [data-winter] .photo-card::after {
+  content: none;
+}
+
+[data-winter] .photo-card__frame::after {
   --lights-height: 48px; /* not scaled: on phones the bulbs would be too small to read as lights */
 
+  content: "";
+  position: absolute;
+  z-index: 2;
   top: calc((26px - var(--snow-card-edge)) * var(--snow-scale)); /* the snow's lower edge, 28px down the SVGs, less half the cable */
   right: 0;
   left: 0;
-  width: auto;
   height: var(--lights-height);
   background:
     var(--lights) 0 0 / auto var(--lights-height) round no-repeat,
     var(--lights-glow) 0 0 / auto var(--lights-height) round no-repeat;
+  pointer-events: none;
   animation:
     winter-lights-slide-out var(--lights-come-time) ease-out var(--lights-come-at) both,
     winter-flicker-on var(--lights-flicker-time) step-end var(--lights-switch-on-at) both;
 }
 
-/* Phones: the card is about one piece wide, so its lights hang in three shorter swags of three bulbs instead of two. */
-@media (width < 600px) {
-  [data-winter] .photo-card {
+@container (width < 540px) {
+  [data-winter] .photo-card__frame::after {
     --lights: var(--lights-short-swags);
     --lights-glow: var(--lights-glow-short-swags);
   }
@@ -176,7 +188,7 @@
     animation: winter-fade-in var(--icicles-slide-time) ease-out var(--icicles-slide-at) both;
   }
 
-  [data-winter] .photo-card::after {
+  [data-winter] .photo-card__frame::after {
     background: var(--lights) 0 0 / auto var(--lights-height) round no-repeat;
     animation: winter-fade-in var(--lights-come-time) ease-out var(--lights-come-at) both;
   }
@@ -185,7 +197,7 @@
 /*
  * The "open to work" stamp gets a small cap of the same snow. When the stamp
  * hops (open-to-work.css), it shakes the snow off: the cap rides up with it
- * and, as the stamp turns to drop back, vanishes; winter.js lets its flakes
+ * and, as the stamp turns to drop back, breaks into clumps that winter.js lets
  * fall from there. A few
  * seconds later fresh snow settles on it again, ready for the next hop. The
  * cap's box reaches down to the stamp's bottom, so it turns around the same
@@ -275,11 +287,14 @@
   60% { --icicles-3-y: calc(var(--icicles-hidden) / 2); }
 }
 
-/* One hop cycle (see open-to-work-nudge): gone at the top of the hop (2%), back from 40% on. */
+/*
+ * One hop cycle (see open-to-work-nudge): at the top of the hop (1.8%) the
+ * cap breaks into clumps (winter.js) and fades out under them; back from 40% on.
+ */
 @keyframes winter-stamp-snow-shake-off {
   1.8% { opacity: 1; }
 
-  2%,
+  2.5%,
   40% { opacity: 0; }
 
   55% { opacity: 1; }

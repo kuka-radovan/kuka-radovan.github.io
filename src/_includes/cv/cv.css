@@ -153,12 +153,16 @@ ul {
   background: var(--color-pink);
 }
 
+/*
+ * A bust cut by the tile's bottom edge, with pink around the head. Plain grey,
+ * without the photo's warm tint.
+ */
 .cv-summary__img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  bottom: -3mm;
+  left: -5%;
+  width: 110%;
+  filter: grayscale(1);
 }
 
 .cv-summary__text {
