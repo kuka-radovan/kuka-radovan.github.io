@@ -12,7 +12,6 @@
   justify-content: space-between;
   gap: var(--gap);
   min-height: 360px;
-  overflow: hidden;
 }
 
 .projects__card--wide {
@@ -57,6 +56,14 @@
   padding: 10px 14px;
   border-radius: 14px;
   font: 600 var(--text-body)/1.35 var(--font-sans);
+}
+
+/* Clips the screenshot to the inside of the card, so the card itself clips nothing and its border stays on top. */
+.projects__shot-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - var(--border));
 }
 
 .projects__shot {

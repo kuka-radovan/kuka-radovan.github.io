@@ -1,0 +1,18 @@
+---
+permalink: /winter/winter.css
+eleventyExcludeFromCollections: true
+---
+{#- Winter look, loaded only in season by winter-season.js. The snow pieces go in as data URIs, so they come with
+    this one file. Parentheses are encoded too, so link checkers don't read the SVGs' inner url(#…) references as links. -#}
+{%- macro svgDataUri(file) -%}
+{%- set svg %}{% include file %}{% endset -%}
+url("data:image/svg+xml,{{ svg | trim | urlencode | replace("(", "%28") | replace(")", "%29") }}")
+{%- endmacro -%}
+[data-winter] {
+  --snow-left: {{ svgDataUri("components/winter/snow-left.svg") }};
+  --snow-middle: {{ svgDataUri("components/winter/snow-middle.svg") }};
+  --snow-right: {{ svgDataUri("components/winter/snow-right.svg") }};
+  --icicles-left: {{ svgDataUri("components/winter/icicles-left.svg") }};
+  --icicles-right: {{ svgDataUri("components/winter/icicles-right.svg") }};
+}
+{% include "components/winter/winter.css" %}

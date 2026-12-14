@@ -18,6 +18,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({ "src/files": "files" });
+  // Winter snow script, loaded only in season (see components/winter/winter-season.js); winter.css.njk builds its CSS.
+  eleventyConfig.addPassthroughCopy({ "src/_includes/components/winter/winter.js": "winter/winter.js" });
   // Inter "&" (see src/fonts/README.md): copied as is, its README is not a page.
   eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
   eleventyConfig.ignores.add("src/fonts/**");

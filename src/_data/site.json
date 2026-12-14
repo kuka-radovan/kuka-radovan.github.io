@@ -22,6 +22,7 @@
   "photo": null,
   "cv": "/files/kuka-CV.pdf",
   "openToWork": true,
+  "winterModeEnabled": true,
   "email": "hello@example.com",
   "location": { "sk": "Bratislava, Slovensko", "en": "Bratislava, Slovakia" },
   "social": [

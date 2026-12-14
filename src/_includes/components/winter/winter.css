@@ -1,0 +1,80 @@
+/*
+ * Winter (December and January, see winter-season.js): falling snow and snow
+ * lying on every card. This file loads after the page has shown, so the flakes
+ * and the lying snow fade in instead of popping in.
+ */
+.winter__snow {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: winter-fade-in 1.5s ease-out both;
+}
+
+/*
+ * Lying snow on cards and on the education panel (a wrapper around its grid,
+ * which clips its content): three drawn SVG pieces (see winter.css.njk). Between the two
+ * ends the middle piece repeats; "round" fits whole copies, so its edges always
+ * meet the ends. Under the snow hang icicles: tiny ones on the left, bigger ones
+ * on the right (the top right of a card is usually free of text). Sizes below
+ * match the SVGs.
+ */
+[data-winter] :is(.card, .education__panel) {
+  --snow-scale: 1;
+  --snow-card-edge: 16px; /* where the card's top edge sits in the SVGs: lower puts the snow deeper on the card */
+  --snow-overhang: 6px; /* how far the snow reaches past the card's sides; not scaled, so it covers the rounded corners on phones too */
+  --snow-left-width: calc(70px * var(--snow-scale));
+  --snow-right-width: calc(130px * var(--snow-scale));
+  --snow-height: calc(76px * var(--snow-scale));
+}
+
+/* Phones: smaller cards with less padding, so smaller snow that sits a little higher. */
+@media (width < 600px) {
+  [data-winter] :is(.card, .education__panel) {
+    --snow-scale: 0.6;
+    --snow-card-edge: 22px;
+  }
+}
+
+[data-winter] :is(.card, .education__panel)::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: calc(-1 * var(--snow-card-edge) * var(--snow-scale));
+  left: calc(-1 * var(--snow-overhang));
+  right: calc(-1 * var(--snow-overhang));
+  height: var(--snow-height);
+  padding-inline: var(--snow-left-width) var(--snow-right-width);
+  background:
+    var(--snow-left) left top / var(--snow-left-width) var(--snow-height) no-repeat border-box,
+    var(--snow-right) right top / var(--snow-right-width) var(--snow-height) no-repeat border-box,
+    var(--snow-middle) 0 0 / auto calc(34px * var(--snow-scale)) round no-repeat content-box,
+    var(--icicles-left) left top / var(--snow-left-width) var(--snow-height) no-repeat border-box,
+    var(--icicles-right) right top / var(--snow-right-width) var(--snow-height) no-repeat border-box;
+  pointer-events: none;
+  animation: winter-fade-in 1.5s ease-out both;
+}
+
+[data-winter] .education__panel {
+  position: relative;
+}
+
+/* Snow without icicles: service cards, and the education panel, whose top right holds the dates. */
+[data-winter] :is(.services__card, .education__panel) {
+  --icicles-left: none;
+  --icicles-right: none;
+}
+
+/* The phone carousel of recommendations needs room above the cards for their snow. */
+@container (max-width: 900px) {
+  [data-winter] .recommendations__list {
+    padding-top: 14px; /* the snow's height above the card at phone scale (22px × 0.6) */
+  }
+}
+
+@keyframes winter-fade-in {
+  from { opacity: 0; }
+}
+

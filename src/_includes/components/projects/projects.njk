@@ -19,13 +19,15 @@
         </ul>
         <p class="projects__result">{{ project.result[lang] }}</p>
       </div>
-      {%- if project.image %}
-      <div class="projects__shot projects__shot--image" aria-hidden="true">
-        <img class="projects__image" src="{{ project.image.src }}" width="{{ project.image.width }}" height="{{ project.image.height }}" alt="" loading="lazy" decoding="async">
+      <div class="projects__shot-frame" aria-hidden="true">
+        {%- if project.image %}
+        <div class="projects__shot projects__shot--image">
+          <img class="projects__image" src="{{ project.image.src }}" width="{{ project.image.width }}" height="{{ project.image.height }}" alt="" loading="lazy" decoding="async">
+        </div>
+        {%- else %}
+        <div class="projects__shot">{{ t.screenshot }}</div>
+        {%- endif %}
       </div>
-      {%- else %}
-      <div class="projects__shot" aria-hidden="true">{{ t.screenshot }}</div>
-      {%- endif %}
       {%- if project.url != "#" %}
       <a class="button button--ink projects__link" href="{{ project.url }}">{{ t.caseStudy }}<span class="visually-hidden">: {{ project.name[lang] }}</span></a>
       {%- endif %}

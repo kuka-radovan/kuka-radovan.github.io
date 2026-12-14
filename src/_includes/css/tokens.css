@@ -11,6 +11,7 @@
   --color-blue: #8da2ec;
   --color-cyan: #4fb6d9;
   --color-teal: #5dbfa9;
+  --color-snow: #fff; /* winter look */
 
   /* Type */
   --font-sans: "Inter Ampersand", "Archivo Variable", system-ui, sans-serif; /* Inter only for "&" (fonts.css) */

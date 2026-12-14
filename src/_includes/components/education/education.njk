@@ -3,17 +3,19 @@
 {% css %}{% include "components/education/education.css" %}{% endcss %}
 <section class="section education" id="education" aria-labelledby="education-title">
   <h2 class="section__title" id="education-title">{{ t.title }}</h2>
-  <div class="education__grid">
-    {%- for item in education.items %}
-    <article class="education__item">
-      <div class="education__meta">
-        <span class="education__level">{{ item.level[lang] }}</span>
-        <span class="education__period">{{ item.period }}</span>
-      </div>
-      <h3 class="education__field">{{ item.field[lang] }}</h3>
-      <p class="education__school">{% if item.faculty %}{{ item.faculty[lang] }}, {% endif %}{{ item.institution[lang] }}</p>
-      <p class="education__note">{% if item.thesis %}{{ item.thesis.type[lang] }}: {{ item.thesis.title[lang] }}{% else %}{{ item.note[lang] }}{% endif %}</p>
-    </article>
-    {%- endfor %}
+  <div class="education__panel">
+    <div class="education__grid">
+      {%- for item in education.items %}
+      <article class="education__item">
+        <div class="education__meta">
+          <span class="education__level">{{ item.level[lang] }}</span>
+          <span class="education__period">{{ item.period }}</span>
+        </div>
+        <h3 class="education__field">{{ item.field[lang] }}</h3>
+        <p class="education__school">{% if item.faculty %}{{ item.faculty[lang] }}, {% endif %}{{ item.institution[lang] }}</p>
+        <p class="education__note">{% if item.thesis %}{{ item.thesis.type[lang] }}: {{ item.thesis.title[lang] }}{% else %}{{ item.note[lang] }}{% endif %}</p>
+      </article>
+      {%- endfor %}
+    </div>
   </div>
 </section>
