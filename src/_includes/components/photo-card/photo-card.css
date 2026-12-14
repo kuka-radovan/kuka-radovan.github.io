@@ -1,26 +1,73 @@
-/* Photo card: a cut-out portrait standing on the card's bottom edge. Empty until a photo is set. */
+/*
+ * Photo card: the portrait as a tilted sticker (cut out, with a paper rim and an
+ * ink line drawn into the image), like the other stickers on the page. Empty
+ * until a photo is set.
+ */
 .photo-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   min-height: 360px;
-  padding-bottom: 0;
 }
 
-/* Stacked cards: a lower photo, so the About card comes up closer to the first screen. */
+/*
+ * The frame lies over the card, so the image's own size never sets the card's
+ * height, and clips the portrait at the card's edges. The portrait reaches past
+ * the card's bottom, so the card cuts off the bottom of the bust. On a wide card
+ * it grows with the width too, so it never looks lost in the middle, but only
+ * so far that the card still shows the face and shoulders, not just the eyes.
+ */
+.photo-card__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  border-radius: calc(var(--radius-card) - var(--border));
+}
+
+.photo-card__img {
+  --portrait-top: calc(var(--card-pad) * 2);
+  --portrait-overflow: 10cqh; /* how far the portrait reaches past the card's bottom */
+  --portrait-min-height: 75cqw; /* on wide cards: at least this tall, measured on the card's width */
+  --portrait-min-visible: 0.7; /* the share of the portrait's height the card always shows */
+  --portrait-max-height: calc((100cqh - var(--portrait-top)) / var(--portrait-min-visible));
+
+  position: absolute;
+  top: var(--portrait-top);
+  left: 0;
+  width: 100%;
+  height: min(
+    max(100cqh - var(--portrait-top) + var(--portrait-overflow), var(--portrait-min-height)),
+    var(--portrait-max-height)
+  );
+  object-fit: contain;
+  object-position: center top;
+  transform: rotate(-3deg);
+}
+
+/*
+ * Stacked cards: a lower photo, so the About card comes up closer to the first
+ * screen. The portrait moves right, out from under the Download CV sticker.
+ */
 @media (width < 1000px) {
   .photo-card {
     min-height: 260px;
   }
+
+  .photo-card__img {
+    object-position: 80% top;
+  }
 }
 
-.photo-card__img {
-  flex: 1 1 auto;
-  width: 58%;
-  min-width: 220px;
-  min-height: 0;
-  object-fit: contain;
-  object-position: bottom center;
+/*
+ * Phones: a narrow card, so a taller portrait, higher up and pushed right, out
+ * from under the Download CV sticker. The card crops its bottom and right side.
+ */
+@media (width < 600px) {
+  .photo-card__img {
+    --portrait-min-height: 110cqw;
+    --portrait-top: calc(var(--card-pad) / 2);
+
+    left: 12cqw;
+    object-position: right top;
+  }
 }
 
 /*

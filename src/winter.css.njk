@@ -11,8 +11,11 @@ url("data:image/svg+xml,{{ svg | trim | urlencode | replace("(", "%28") | replac
 [data-winter] {
   --snow-left: {{ svgDataUri("components/winter/snow-left.svg") }};
   --snow-middle: {{ svgDataUri("components/winter/snow-middle.svg") }};
+  --snow-middle-short: {{ svgDataUri("components/winter/snow-middle-short.svg") }};
   --snow-right: {{ svgDataUri("components/winter/snow-right.svg") }};
-  --icicles-right: {{ svgDataUri("components/winter/icicles-right.svg") }};
+  --icicles-right-1: {{ svgDataUri("components/winter/icicles-right-1.svg") }};
+  --icicles-right-2: {{ svgDataUri("components/winter/icicles-right-2.svg") }};
+  --icicles-right-3: {{ svgDataUri("components/winter/icicles-right-3.svg") }};
   --lights: {{ svgDataUri("components/winter/lights.svg") }};
   --lights-glow: {{ svgDataUri("components/winter/lights-glow.svg") }};
 }
