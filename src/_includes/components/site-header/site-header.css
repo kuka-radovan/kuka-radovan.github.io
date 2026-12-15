@@ -37,7 +37,7 @@
   outline: none;
 }
 
-/* Highlighter: a yellow marker stroke grows under the label on hover and focus. */
+/* Highlighter: a yellow marker stroke grows under the label on hover and focus. It is the focus indicator, so the links have no outline. */
 .site-nav__marker {
   margin: 0 -3px;
   padding: 0 3px;
@@ -49,10 +49,11 @@
   background-size: 100% 50%;
 }
 
-:is(.site-nav__link, .site-menu__link):focus-visible {
-  outline: var(--border) solid var(--color-ink);
-  outline-offset: 4px;
-  border-radius: 6px;
+/* High contrast mode drops the marker, so focus falls back to an outline. */
+@media (forced-colors: active) {
+  :is(.site-nav__link, .site-menu__link):focus-visible {
+    outline: var(--border) solid;
+  }
 }
 
 .site-nav__contact {
@@ -90,9 +91,19 @@
   inset: calc((100% - var(--tap-target)) / 2) 0;
 }
 
+/* Inside the link, so the ring stays clear of the switch's own border. */
+.lang-switch__link:focus-visible {
+  outline-offset: calc(-1 * var(--border));
+}
+
 .lang-switch__link[aria-current] {
   background-color: var(--color-ink);
   color: var(--color-paper);
+}
+
+.lang-switch__link[aria-current]:focus-visible {
+  outline-color: var(--color-paper);
+  outline-offset: calc(-2 * var(--border));
 }
 
 /* Disclosure menu (small screens only) */
