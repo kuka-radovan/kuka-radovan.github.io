@@ -1,0 +1,39 @@
+{#-
+  Share image (og:image), saved as PNG by scripts/og/build-og.js (npm run og). Not an
+  Eleventy page: it lives in _includes, so the site build never outputs it.
+  Data: view model from build-og.js (built from src/_data).
+-#}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ site.name }}</title>
+<style>
+@font-face { font-family: "Archivo Variable"; font-weight: 100 900; font-stretch: 62% 125%; src: url("{{ fonts.latin }}");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo Variable"; font-weight: 100 900; font-stretch: 62% 125%; src: url("{{ fonts.latinExt }}");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+{% include "css/tokens.css" %}
+{% include "og/og.css" %}
+</style>
+</head>
+<body style="width: {{ layout.width }}px; height: {{ layout.height }}px">
+<div class="og">
+  <div class="og__text">
+    <h1 class="og__name">
+      <span class="og__first-name">{{ site.firstName }}</span>
+      <span class="og__last-name">{{ site.lastName }}</span>
+    </h1>
+    <ul class="og__roles">
+      {%- for role in roles %}
+      <li class="og__role"><span class="og__role-label{% if loop.first %} og__role-label--main{% endif %}">{{ role }}</span></li>
+      {%- endfor %}
+    </ul>
+    <p class="og__url">{{ domain }}</p>
+  </div>
+  <div class="og__photo">
+    <img class="og__img" src="{{ photo }}" alt="">
+  </div>
+</div>
+</body>
+</html>
