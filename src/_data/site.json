@@ -20,6 +20,7 @@
     "projects": "10+"
   },
   "photo": "/img/portrait.avif",
+  "photoSize": { "width": 843, "height": 1021 },
   "cv": "/files/kuka-CV.pdf",
   "openToWork": true,
   "winterModeEnabled": true,

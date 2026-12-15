@@ -20,3 +20,21 @@
   background-image: radial-gradient(circle at center, var(--color-dot) 1.7px, transparent 2.2px);
   background-size: 18px 18px;
 }
+
+/* Bare page (404): no header or footer; the frame fills the window and the content fills the frame. */
+.page--bare {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.page--bare > .frame {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.page--bare main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}

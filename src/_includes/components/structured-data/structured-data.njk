@@ -1,0 +1,54 @@
+{#-
+  Schema.org data for search engines (JSON-LD): the person the site is about and their work.
+  Home pages only. Every value goes through `dump`, so it is valid, escaped JSON.
+-#}
+{%- set language = site.languages[lang] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ (site.url + "/#person") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
+      "givenName": {{ site.firstName | dump | safe }},
+      "familyName": {{ site.lastName | dump | safe }},
+      "url": {{ (site.url + language.url) | dump | safe }},
+      "image": {{ (site.url + site.photo) | dump | safe }},
+      "description": {{ i18n[lang].description | dump | safe }},
+      "jobTitle": [
+        {%- for role in site.roles %}
+        {{ (role.label[lang] or role.label) | dump | safe }}{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bratislava",
+        "addressCountry": "SK"
+      },
+      "knowsAbout": [
+        {%- for skill in skills.items %}
+        {{ (skill.label[lang] or skill.label) | dump | safe }}{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ],
+      "sameAs": [
+        {%- for link in site.social %}
+        {{ link.url | dump | safe }}{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ (site.url + "/#website") | dump | safe }},
+      "url": {{ (site.url + "/") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
+      "inLanguage": [
+        {%- for code, item in site.languages %}
+        {{ code | dump | safe }}{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ],
+      "about": { "@id": {{ (site.url + "/#person") | dump | safe }} }
+    }
+  ]
+}
+</script>

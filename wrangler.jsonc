@@ -6,6 +6,8 @@
     "directory": "./_site",
     "binding": "ASSETS",
     // Only the Slovak home page needs the language redirect; everything else is served as is.
-    "run_worker_first": ["/"]
+    "run_worker_first": ["/"],
+    // Unknown paths get the nearest 404.html with status 404: /en/… the English one, the rest the Slovak one.
+    "not_found_handling": "404-page"
   }
 }

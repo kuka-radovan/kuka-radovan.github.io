@@ -4,7 +4,7 @@
 <div class="card card--pink photo-card">
   {%- if site.photo %}
   <div class="photo-card__frame">
-    <img class="photo-card__img" src="{{ site.photo }}" alt="{{ i18n[lang].photoAlt }}" fetchpriority="high">
+    <img class="photo-card__img" src="{{ site.photo }}" width="{{ site.photoSize.width }}" height="{{ site.photoSize.height }}" alt="{{ i18n[lang].photoAlt }}" fetchpriority="high">
   </div>
   {%- endif %}
   {%- if site.cv %}

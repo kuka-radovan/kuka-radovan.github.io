@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+{#- One entry per language version; each lists all of them as alternates, like the hreflang links in base.njk #}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for code, language in site.languages %}
+  <url>
+    <loc>{{ site.url + language.url }}</loc>
+    {%- for alternateCode, alternate in site.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ alternateCode }}" href="{{ site.url + alternate.url }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url + site.languages[site.defaultLang].url }}"/>
+  </url>
+{%- endfor %}
+</urlset>

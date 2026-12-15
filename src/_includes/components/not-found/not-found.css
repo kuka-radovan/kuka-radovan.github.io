@@ -1,0 +1,55 @@
+/* Not found (404): a yellow card that fills the frame, with a big "404" (outlined zero) in its center. */
+.not-found {
+  --code-size: clamp(84px, 11cqw, 156px);
+
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.6cqw, 22px);
+  padding: clamp(28px, 5cqw, 72px);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background-color: var(--color-yellow);
+  text-align: center;
+}
+
+.not-found__code {
+  font: 900 var(--code-size)/0.82 var(--font-sans);
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+.not-found__zero {
+  color: transparent;
+  -webkit-text-stroke: clamp(2.5px, 0.03em, 4px) var(--color-ink);
+}
+
+.not-found__title {
+  font: 900 var(--text-heading)/1.05 var(--font-sans);
+  font-stretch: 118%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.not-found__text {
+  max-width: 36ch;
+  font: 600 var(--text-lead)/1.5 var(--font-sans);
+}
+
+.not-found__home {
+  margin-top: var(--space-s);
+  padding-inline: 22px;
+}
+
+.not-found__sparkle {
+  position: absolute;
+  right: clamp(20px, 3.4cqw, 48px);
+  bottom: clamp(20px, 3.4cqw, 48px);
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}

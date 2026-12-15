@@ -1,0 +1,10 @@
+{%- set t = i18n[lang].notFound -%}
+{% css %}{% include "components/button/button.css" %}{% endcss %}
+{% css %}{% include "components/not-found/not-found.css" %}{% endcss %}
+<section class="not-found" aria-labelledby="not-found-title">
+  <p class="not-found__code" aria-hidden="true">4<span class="not-found__zero">0</span>4</p>
+  <h1 class="not-found__title" id="not-found-title">{{ t.title }}</h1>
+  <p class="not-found__text">{{ t.text }}</p>
+  <a class="button button--ink not-found__home" href="{{ site.languages[lang].url }}">{{ t.home }}</a>
+  <svg class="not-found__sparkle" width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9-7.9-2.6 7.9-2.6z"/></svg>
+</section>

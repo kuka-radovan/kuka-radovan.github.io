@@ -1,7 +1,8 @@
-{%- set pageTitle = (title + " | " + site.name) if title and title != site.name else site.name -%}
 {%- set pageLang = lang or site.defaultLang -%}
+{%- set pageTitle = (title + " | " + site.name) if title else i18n[pageLang].title -%}
 {%- set pageDescription = description or i18n[pageLang].description -%}
 {%- set canonicalUrl = site.url + page.url -%}
+{%- set isHome = page.url == site.languages[pageLang].url -%}
 {%- css "global" %}
 {% include "css/tokens.css" %}
 {% include "css/fonts.css" %}
@@ -15,7 +16,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ pageTitle }}</title>
-  {%- if site.winterModeEnabled %}
+  {#- No winter look on bare pages (404) #}
+  {%- if site.winterModeEnabled and not bare %}
   <script>{% include "components/winter/winter-season.js" %}</script>
   {%- endif %}
 
@@ -31,6 +33,9 @@
   <meta name="description" content="{{ pageDescription }}">
   {%- endif %}
   <meta name="author" content="{{ site.name }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
   <link rel="canonical" href="{{ canonicalUrl }}">
 
   {#- Language versions (each page lists all of them, itself included) #}
@@ -38,8 +43,6 @@
   <link rel="alternate" hreflang="{{ code }}" href="{{ site.url + language.url }}">
   {%- endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ site.url + site.languages[site.defaultLang].url }}">
-  {%- if noindex %}
-  <meta name="robots" content="noindex">
   {%- endif %}
 
   <meta name="color-scheme" content="light">
@@ -48,7 +51,7 @@
   {#- Open Graph (Facebook, LinkedIn, Slack, …) #}
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
   {%- if pageDescription %}
   <meta property="og:description" content="{{ pageDescription }}">
   {%- endif %}
@@ -57,26 +60,36 @@
   {%- for code, language in site.languages %}{% if code != pageLang %}
   <meta property="og:locale:alternate" content="{{ language.locale }}">
   {%- endif %}{% endfor %}
-  {%- if image %}
-  <meta property="og:image" content="{{ site.url + image }}">
+  {#- Built by `npm run og` (scripts/og/build-og.js) #}
+  <meta property="og:image" content="{{ site.url + ogImage.url }}">
+  <meta property="og:image:width" content="{{ ogImage.width }}">
+  <meta property="og:image:height" content="{{ ogImage.height }}">
+  <meta property="og:image:alt" content="{{ site.name }}: {% for role in site.roles %}{{ role.label.en or role.label }}{% if not loop.last %}, {% endif %}{% endfor %}">
   <meta name="twitter:card" content="summary_large_image">
-  {%- else %}
-  <meta name="twitter:card" content="summary">
-  {%- endif %}
 
   <link rel="author" type="text/plain" href="/humans.txt">
+  {%- if isHome %}
+  {% include "components/structured-data/structured-data.njk" %}
+  {%- endif %}
 </head>
 <body>
-  <div class="page">
+  {#- `bare` pages (404) show only their content in the frame: no header, footer or back-to-top #}
+  <div class="page{% if bare %} page--bare{% endif %}">
     <div class="frame">
+      {%- if not bare %}
       {% include "components/site-header/site-header.njk" %}
+      {%- endif %}
       <main>
         {{ content | safe }}
       </main>
+      {%- if not bare %}
       {% include "components/site-footer/site-footer.njk" %}
+      {%- endif %}
     </div>
   </div>
+  {%- if not bare %}
   {% include "components/back-to-top/back-to-top.njk" %}
+  {%- endif %}
   <script type="module">{% getBundle "js" %}</script>
 </body>
 </html>
