@@ -1,7 +1,11 @@
 {
   "name": "radovankuka",
   "compatibility_date": "2026-12-15",
+  "main": "./worker/index.js",
   "assets": {
-    "directory": "./_site"
+    "directory": "./_site",
+    "binding": "ASSETS",
+    // Only the Slovak home page needs the language redirect; everything else is served as is.
+    "run_worker_first": ["/"]
   }
 }

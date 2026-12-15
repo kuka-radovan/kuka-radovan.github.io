@@ -9,6 +9,10 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
+    files: ["worker/**/*.js"],
+    languageOptions: { globals: globals.worker },
+  },
+  {
     files: ["eleventy.config.js", "eslint.config.js", "scripts/**/*.js"],
     languageOptions: { globals: globals.node },
   },
