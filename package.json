@@ -15,16 +15,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kuka-radovan/kuka-radovan.github.io.git"
+    "url": "git+https://github.com/kuka-radovan/personal-website.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/kuka-radovan/kuka-radovan.github.io/issues"
+    "url": "https://github.com/kuka-radovan/personal-website/issues"
   },
-  "homepage": "https://github.com/kuka-radovan/kuka-radovan.github.io#readme",
+  "homepage": "https://github.com/kuka-radovan/personal-website#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@eslint/js": "^10.0.1",

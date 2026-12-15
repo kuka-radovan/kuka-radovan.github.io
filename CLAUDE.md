@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-The personal site (Eleventy 3 + Nunjucks), `kuka-radovan/kuka-radovan.github.io`, served at radovankuka.com.
+The personal site (Eleventy 3 + Nunjucks), `kuka-radovan/personal-website`, served at radovankuka.sk.
 
 ## Commands
 
