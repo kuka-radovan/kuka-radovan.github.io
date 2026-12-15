@@ -36,6 +36,7 @@
   --lights-switch-delay: 0.4s; /* the string hangs dark this long before it flickers on */
   --lights-switch-on-at: calc(var(--lights-come-at) + var(--lights-come-time) + var(--lights-switch-delay));
   --lights-flicker-time: 0.9s;
+  --lights-blink-every: 8s; /* once lit, the string blinks twice at the end of each such cycle */
 }
 
 [data-winter] :is(.card, .education__panel, .open-to-work) {
@@ -163,8 +164,8 @@
  * container already, so the query measures the exact width the string gets.
  *
  * The string slides out from under the snow switched off (dull bulbs, no
- * glow), like the icicles. A moment later it flickers and stays lit. With
- * reduced motion it just fades in, lit.
+ * glow), like the icicles. A moment later it flickers and stays lit, and
+ * every few seconds it blinks twice. With reduced motion it just fades in, lit.
  */
 [data-winter] .photo-card::after {
   content: none;
@@ -186,7 +187,8 @@
   pointer-events: none;
   animation:
     winter-lights-slide-out var(--lights-come-time) ease-out var(--lights-come-at) both,
-    winter-flicker-on var(--lights-flicker-time) step-end var(--lights-switch-on-at) both;
+    winter-flicker-on var(--lights-flicker-time) step-end var(--lights-switch-on-at) both,
+    winter-lights-blink var(--lights-blink-every) step-end calc(var(--lights-switch-on-at) + var(--lights-flicker-time)) infinite;
 }
 
 @container (width < 540px) {
@@ -288,6 +290,23 @@
   100% {
     filter: none;
     background-size: auto var(--lights-height), auto var(--lights-height);
+  }
+}
+
+/* Lit most of the cycle, then off, on, off, on: a short double blink. */
+@keyframes winter-lights-blink {
+  0%,
+  90%,
+  96%,
+  100% {
+    filter: none;
+    background-size: auto var(--lights-height), auto var(--lights-height);
+  }
+
+  88%,
+  93% {
+    filter: saturate(0.3) brightness(0.85);
+    background-size: auto var(--lights-height), 0 0;
   }
 }
 
