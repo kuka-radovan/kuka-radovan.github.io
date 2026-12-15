@@ -134,50 +134,26 @@
 .experience__job--pink { --accent: var(--color-pink); }
 .experience__job--blue { --accent: var(--color-blue); }
 
-/* Collapsing: the grid row animates between the full height and zero. */
-.experience__older {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 0.6s var(--ease-out);
-}
-
-.experience__clip {
-  min-height: 0;
-  overflow: hidden;
-  transition:
-    opacity 0.35s 0.12s,
-    transform 0.6s 0.12s var(--ease-out);
-}
-
 .experience__more {
   display: flex;
   justify-content: center;
+  margin-top: var(--space-s);
 }
 
 /* Collapsed from the first paint, so loading the page does not jump. */
 .experience__older[data-collapsed] {
-  grid-template-rows: 0fr;
+  display: none;
 }
 
-.experience__older[data-collapsed] .experience__clip {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition-delay: 0s;
-}
-
-.experience__older[data-collapsed] + .experience__more {
-  margin-top: var(--space-s);
+/* While it opens or closes, JS sets the height; the jobs are cut off at the bottom edge. */
+.experience__older[data-animating] {
+  overflow: clip;
 }
 
 /* Without JavaScript all jobs stay visible and the button has nothing to do. */
 @media (scripting: none) {
   .experience__older[data-collapsed] {
-    grid-template-rows: 1fr;
-  }
-
-  .experience__older[data-collapsed] .experience__clip {
-    opacity: 1;
-    transform: none;
+    display: block;
   }
 
   .experience__more {

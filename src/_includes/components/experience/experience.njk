@@ -54,13 +54,11 @@
     </ol>
     {%- if olderCount > 0 %}
     <div class="experience__older" id="experience-older" data-collapsed>
-      <div class="experience__clip">
-        <ol class="experience__list" start="{{ experience.visibleCount + 1 }}">
-          {%- for entry in jobs %}{% if loop.index0 >= experience.visibleCount %}
-          {{- job(entry, lang, skills.categories) }}
-          {%- endif %}{% endfor %}
-        </ol>
-      </div>
+      <ol class="experience__list" start="{{ experience.visibleCount + 1 }}">
+        {%- for entry in jobs %}{% if loop.index0 >= experience.visibleCount %}
+        {{- job(entry, lang, skills.categories) }}
+        {%- endif %}{% endfor %}
+      </ol>
     </div>
 
     <div class="experience__more">
