@@ -5,7 +5,7 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy && npm run check:links && npm run check:cv",
-    "check:links": "linkinator _site --recurse --check-fragments --check-css --skip \"^https://radovankuka\\.com\" --status-code 999:warn --retry --retry-errors --timeout 10000",
+    "check:links": "linkinator _site --recurse --check-fragments --check-css --skip \"^https://radovankuka\\.sk\" --status-code 999:warn --retry --retry-errors --timeout 10000",
     "cv": "node scripts/cv/build-cv.js",
     "check:cv": "node scripts/cv/check-cv.js",
     "lint:js": "eslint .",
