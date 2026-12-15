@@ -5,6 +5,9 @@ node_modules/
 _site/
 .cache/
 
+# Wrangler local state (wrangler dev)
+.wrangler/
+
 # Agent skills: installed copies (restore: npx skills install).
 # skills-lock.json is committed.
 .agents/
