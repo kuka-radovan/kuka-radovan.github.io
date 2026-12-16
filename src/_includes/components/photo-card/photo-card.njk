@@ -3,8 +3,10 @@
 {% css %}{% include "components/photo-card/photo-card.css" %}{% endcss %}
 <div class="card card--pink photo-card">
   {%- if site.photo %}
+  {#- Shown at most ~310px wide below 1000px and ~460px above (object-fit: contain), so 1x–1.75x screens get the small file #}
+  {%- set smallPhoto = "/img/portrait-560.avif 560w" %}
   <div class="photo-card__frame">
-    <img class="photo-card__img" src="{{ site.photo }}" width="{{ site.photoSize.width }}" height="{{ site.photoSize.height }}" alt="{{ i18n[lang].photoAlt }}" fetchpriority="high">
+    <img class="photo-card__img" src="{{ site.photo }}" srcset="{{ smallPhoto }}, {{ site.photo }} {{ site.photoSize.width }}w" sizes="(max-width: 999px) 310px, 460px" width="{{ site.photoSize.width }}" height="{{ site.photoSize.height }}" alt="{{ i18n[lang].photoAlt }}" fetchpriority="high">
   </div>
   {%- endif %}
   {%- if site.cv %}
