@@ -24,7 +24,7 @@
   "cv": "/files/kuka-CV.pdf",
   "openToWork": true,
   "winterModeEnabled": false,
-  "email": "hello@example.com",
+  "email": "hello@radovankuka.sk",
   "location": { "sk": "Bratislava, Slovensko", "en": "Bratislava, Slovakia" },
   "social": [
     { "label": "GitHub", "url": "https://github.com/kuka-radovan" },
