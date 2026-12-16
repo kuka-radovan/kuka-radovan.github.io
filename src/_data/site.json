@@ -23,7 +23,7 @@
   "photoSize": { "width": 843, "height": 1021 },
   "cv": "/files/kuka-CV.pdf",
   "openToWork": true,
-  "winterModeEnabled": true,
+  "winterModeEnabled": false,
   "email": "hello@example.com",
   "location": { "sk": "Bratislava, Slovensko", "en": "Bratislava, Slovakia" },
   "social": [
