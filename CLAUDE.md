@@ -12,6 +12,8 @@ There are no tests or formatter. To check a change, run `npm run build` and look
 
 `npm run lint` runs ESLint on JS, Stylelint on `src/**/*.css` (BEM class names enforced) and html-validate on the built `_site/` HTML. Each also runs alone: `lint:js`, `lint:css`, `lint:html`.
 
+`npm run lighthouse` builds the site, serves `_site/` locally (Brotli, like Cloudflare) and runs Lighthouse on `/` and `/en/`, mobile and desktop, in a temporary headless Chrome (installed Google Chrome or `CHROME_PATH`). It fails when any category is below 100 and lists the scored audits that failed. HTML reports go to `.cache/lighthouse/`.
+
 ## Website architecture
 
 **No client framework, no CSS build.** CSS and JS are inlined into each page through Eleventy bundles (`eleventy.config.js`):

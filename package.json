@@ -12,7 +12,8 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:html": "eleventy --quiet && html-validate \"_site/**/*.html\"",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
-    "og": "node scripts/og/build-og.js"
+    "og": "node scripts/og/build-og.js",
+    "lighthouse": "eleventy --quiet && node scripts/lighthouse/run-lighthouse.js"
   },
   "repository": {
     "type": "git",
@@ -33,6 +34,7 @@
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "html-validate": "^11.27.0",
+    "lighthouse": "^13.8.0",
     "linkinator": "^8.1.0",
     "nunjucks": "^3.2.4",
     "playwright-core": "^1.63.0",
