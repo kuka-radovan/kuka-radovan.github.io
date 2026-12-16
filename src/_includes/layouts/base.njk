@@ -15,6 +15,8 @@
   {#- Order follows head best practice: charset, viewport, title, preloads, styles, then metadata #}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {#- Stops iOS Safari from turning date ranges in the experience list into phone links #}
+  <meta name="format-detection" content="telephone=no">
   <title>{{ pageTitle }}</title>
   {#- No winter look on bare pages (404) #}
   {%- if site.winterModeEnabled and not bare %}
