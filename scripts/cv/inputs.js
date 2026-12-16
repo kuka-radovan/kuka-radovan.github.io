@@ -8,8 +8,10 @@ import { fileURLToPath } from "node:url";
 export const root = fileURLToPath(new URL("../../", import.meta.url));
 export const hashFile = join(root, "scripts/cv/cv.sha256");
 
+const siteData = "src/_data/site.json";
+
 const files = [
-  "src/_data/site.json",
+  siteData,
   "src/_data/experience.json",
   "src/_data/education.json",
   "src/_data/skills.json",
@@ -24,6 +26,17 @@ const files = [
   "scripts/cv/build-cv.js",
 ];
 
+// site.email is the website's alias and never goes into the CV, so changing it must not mark the PDF stale.
+function cvRelevantSiteData() {
+  const site = JSON.parse(readFileSync(join(root, siteData), "utf8"));
+  delete site.email;
+  return JSON.stringify(site);
+}
+
+function contents(file) {
+  return file === siteData ? cvRelevantSiteData() : readFileSync(join(root, file));
+}
+
 export function inputsHash() {
   const hash = createHash("sha256");
   const fonts = readdirSync(join(root, "scripts/cv/fonts")).filter((f) => f.endsWith(".ttf")).sort();
@@ -31,7 +44,7 @@ export function inputsHash() {
   const all = [...files, ...fonts.map((f) => `scripts/cv/fonts/${f}`), ...ampersand.map((f) => `src/fonts/${f}`)];
   for (const file of all) {
     hash.update(file);
-    hash.update(readFileSync(join(root, file)));
+    hash.update(contents(file));
   }
   return hash.digest("hex");
 }
