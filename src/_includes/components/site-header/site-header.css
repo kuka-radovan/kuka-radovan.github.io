@@ -226,6 +226,11 @@
     display: none;
   }
 
+  /* The contact button ends the bar, so its right gap matches the gap above and below it. */
+  .site-nav__bar {
+    padding-right: calc((var(--site-header-height) - 2 * var(--border) - var(--tap-target)) / 2);
+  }
+
   .site-menu__language {
     display: flex;
   }
